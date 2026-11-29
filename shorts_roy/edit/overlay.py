@@ -33,7 +33,7 @@ add(4.95,6.62,"Name",pop+"ROY SULLIVAN"); add(5.05,6.62,"Sub","Park Ranger · Vi
 years=[(6.62,9.50,"1942"),(9.50,12.76,"1969"),(12.76,15.30,"1970"),(15.30,18.70,"1972"),(20.98,24.34,"1973"),(24.34,27.80,"1976"),(27.80,30.55,"1977")]
 for a,b,y in years: add(a,min(a+1.6,b),"Year",pop+y)
 # strike counter: increments on each strike, stays until the survived beat
-hits=[8.52,11.42,14.74,17.20,23.92,25.50,29.44]
+hits=[8.52,11.42,14.74,17.80,23.92,25.50,29.44]
 for i,h in enumerate(hits):
     end = hits[i+1] if i+1<len(hits) else 33.48
     add(h,end,"Count",(pop if True else "")+"⚡ "+f"STRIKES: {i+1}")
