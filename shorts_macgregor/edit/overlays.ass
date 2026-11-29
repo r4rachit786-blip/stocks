@@ -1,0 +1,64 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,DejaVu Sans,78,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,7,4,2,60,60,560,1
+Style: Title,DejaVu Sans,118,&H0000E5FF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,2,0,1,10,6,8,40,40,260,1
+Style: Year,DejaVu Sans,140,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,4,0,1,10,6,8,40,40,300,1
+Style: Name,DejaVu Sans,92,&H0000E5FF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,8,5,2,40,40,820,1
+Style: Sub,DejaVu Sans,58,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,6,4,2,40,40,740,1
+Style: Count,DejaVu Sans,70,&H0000E5FF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,7,4,9,40,50,150,1
+Style: Score,DejaVu Sans,96,&H0000E5FF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,9,6,8,40,40,330,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.05,0:00:03.90,Title,,0,0,0,,{\fscx40\fscy40\t(0,90,\fscx112\fscy112)\t(90,160,\fscx100\fscy100)}WEIRD DUDES\NOF HISTORY
+Dialogue: 1,0:00:03.96,0:00:07.26,Name,,0,0,0,,{\fscx40\fscy40\t(0,90,\fscx112\fscy112)\t(90,160,\fscx100\fscy100)}GREGOR MACGREGOR
+Dialogue: 1,0:00:04.06,0:00:07.26,Sub,,0,0,0,,Scottish soldier · 1822
+Dialogue: 1,0:00:10.00,0:00:12.42,Year,,0,0,0,,{\fscx40\fscy40\t(0,90,\fscx112\fscy112)\t(90,160,\fscx100\fscy100)}POYAIS\N{\fs70}(NOT REAL)
+Dialogue: 1,0:00:27.86,0:00:30.96,Year,,0,0,0,,{\fscx40\fscy40\t(0,90,\fscx112\fscy112)\t(90,160,\fscx100\fscy100)}NO CITY\NNO COUNTRY
+Dialogue: 1,0:00:42.50,0:00:43.47,Score,,0,0,0,,{\fscx40\fscy40\t(0,90,\fscx112\fscy112)\t(90,160,\fscx100\fscy100)}WINNER:\NGREGOR MACGREGOR
+Dialogue: 0,0:00:07.32,0:00:07.82,Cap,,0,0,0,,HE ARRIVES IN
+Dialogue: 0,0:00:07.82,0:00:08.46,Cap,,0,0,0,,LONDON WITH BIG
+Dialogue: 0,0:00:08.46,0:00:09.12,Cap,,0,0,0,,NEWS.
+Dialogue: 0,0:00:09.12,0:00:09.62,Cap,,0,0,0,,HE'S THE PRINCE
+Dialogue: 0,0:00:09.62,0:00:10.50,Cap,,0,0,0,,OF POYAIS
+Dialogue: 0,0:00:10.50,0:00:11.34,Cap,,0,0,0,,A COUNTRY THAT
+Dialogue: 0,0:00:11.34,0:00:12.48,Cap,,0,0,0,,DOESN'T EXIST.
+Dialogue: 0,0:00:12.48,0:00:13.28,Cap,,0,0,0,,A PARADISE IN
+Dialogue: 0,0:00:13.28,0:00:14.34,Cap,,0,0,0,,CENTRAL AMERICA
+Dialogue: 0,0:00:14.34,0:00:15.06,Cap,,0,0,0,,RIVERS FULL OF
+Dialogue: 0,0:00:15.06,0:00:15.58,Cap,,0,0,0,,GOLD
+Dialogue: 0,0:00:15.58,0:00:16.24,Cap,,0,0,0,,A CAPITAL WITH
+Dialogue: 0,0:00:16.24,0:00:17.16,Cap,,0,0,0,,AN OPERA HOUSE.
+Dialogue: 0,0:00:17.16,0:00:17.86,Cap,,0,0,0,,HE PRINTS POYAIS
+Dialogue: 0,0:00:17.86,0:00:18.36,Cap,,0,0,0,,MONEY
+Dialogue: 0,0:00:18.36,0:00:19.68,Cap,,0,0,0,,SELLS POYAIS LAND
+Dialogue: 0,0:00:19.68,0:00:20.58,Cap,,0,0,0,,EVEN POYAIS GOVERNMENT
+Dialogue: 0,0:00:20.58,0:00:21.50,Cap,,0,0,0,,BONDS.
+Dialogue: 0,0:00:21.50,0:00:22.04,Cap,,0,0,0,,HUNDREDS OF PEOPLE
+Dialogue: 0,0:00:22.04,0:00:22.78,Cap,,0,0,0,,SIGN UP AND
+Dialogue: 0,0:00:22.78,0:00:23.58,Cap,,0,0,0,,SAIL ACROSS THE
+Dialogue: 0,0:00:23.58,0:00:24.30,Cap,,0,0,0,,OCEAN.
+Dialogue: 0,0:00:24.30,0:00:25.56,Cap,,0,0,0,,THEY LAND AND
+Dialogue: 0,0:00:25.56,0:00:27.82,Cap,,0,0,0,,FIND JUNGLE.
+Dialogue: 0,0:00:31.02,0:00:31.40,Cap,,0,0,0,,MOST OF THE
+Dialogue: 0,0:00:31.40,0:00:32.10,Cap,,0,0,0,,SETTLERS NEVER MADE
+Dialogue: 0,0:00:32.10,0:00:32.98,Cap,,0,0,0,,IT HOME.
+Dialogue: 0,0:00:32.98,0:00:33.80,Cap,,0,0,0,,AND MACGREGOR
+Dialogue: 0,0:00:33.80,0:00:34.32,Cap,,0,0,0,,HE TRIES THE
+Dialogue: 0,0:00:34.32,0:00:35.04,Cap,,0,0,0,,SAME TRICK IN
+Dialogue: 0,0:00:35.04,0:00:35.74,Cap,,0,0,0,,FRANCE.
+Dialogue: 0,0:00:35.74,0:00:36.34,Cap,,0,0,0,,HE GETS ARRESTED
+Dialogue: 0,0:00:36.34,0:00:37.72,Cap,,0,0,0,,AND WALKS FREE.
+Dialogue: 0,0:00:37.72,0:00:38.24,Cap,,0,0,0,,HE DIED IN
+Dialogue: 0,0:00:38.24,0:00:39.44,Cap,,0,0,0,,VENEZUELA AS AN
+Dialogue: 0,0:00:39.44,0:00:40.56,Cap,,0,0,0,,HONOURED GENERAL.
+Dialogue: 0,0:00:40.56,0:00:41.26,Cap,,0,0,0,,THE GREATEST CON
+Dialogue: 0,0:00:41.26,0:00:42.54,Cap,,0,0,0,,MAN IN HISTORY.
+Dialogue: 0,0:00:42.54,0:00:43.10,Cap,,0,0,0,,GOT AWAY WITH
+Dialogue: 0,0:00:43.10,0:00:43.40,Cap,,0,0,0,,IT.
