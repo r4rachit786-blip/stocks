@@ -8,10 +8,10 @@ WrapStyle: 2
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Cap,DejaVu Sans,78,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,7,4,2,60,60,560,1
 Style: Title,DejaVu Sans,118,&H0000E5FF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,2,0,1,10,6,8,40,40,260,1
-Style: Year,DejaVu Sans,150,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,4,0,1,10,6,8,40,40,170,1
+Style: Year,DejaVu Sans,140,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,4,0,1,10,6,8,40,40,300,1
 Style: Name,DejaVu Sans,92,&H0000E5FF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,8,5,2,40,40,820,1
 Style: Sub,DejaVu Sans,58,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,6,4,2,40,40,740,1
-Style: Count,DejaVu Sans,84,&H0000E5FF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,7,4,9,40,50,170,1
+Style: Count,DejaVu Sans,70,&H0000E5FF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,7,4,9,40,50,150,1
 Style: Score,DejaVu Sans,96,&H0000E5FF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,9,6,8,40,40,330,1
 
 [Events]
@@ -26,20 +26,17 @@ Dialogue: 1,0:00:15.30,0:00:16.90,Year,,0,0,0,,{\fscx40\fscy40\t(0,90,\fscx112\f
 Dialogue: 1,0:00:20.98,0:00:22.58,Year,,0,0,0,,{\fscx40\fscy40\t(0,90,\fscx112\fscy112)\t(90,160,\fscx100\fscy100)}1973
 Dialogue: 1,0:00:24.34,0:00:25.94,Year,,0,0,0,,{\fscx40\fscy40\t(0,90,\fscx112\fscy112)\t(90,160,\fscx100\fscy100)}1976
 Dialogue: 1,0:00:27.80,0:00:29.40,Year,,0,0,0,,{\fscx40\fscy40\t(0,90,\fscx112\fscy112)\t(90,160,\fscx100\fscy100)}1977
-Dialogue: 1,0:00:08.52,0:00:11.42,Count,,0,0,0,,{\fscx40\fscy40\t(0,90,\fscx112\fscy112)\t(90,160,\fscx100\fscy100)}STRIKES: 1
-Dialogue: 1,0:00:11.42,0:00:14.74,Count,,0,0,0,,{\fscx40\fscy40\t(0,90,\fscx112\fscy112)\t(90,160,\fscx100\fscy100)}STRIKES: 2
-Dialogue: 1,0:00:14.74,0:00:17.20,Count,,0,0,0,,{\fscx40\fscy40\t(0,90,\fscx112\fscy112)\t(90,160,\fscx100\fscy100)}STRIKES: 3
-Dialogue: 1,0:00:17.20,0:00:23.92,Count,,0,0,0,,{\fscx40\fscy40\t(0,90,\fscx112\fscy112)\t(90,160,\fscx100\fscy100)}STRIKES: 4
-Dialogue: 1,0:00:23.92,0:00:25.50,Count,,0,0,0,,{\fscx40\fscy40\t(0,90,\fscx112\fscy112)\t(90,160,\fscx100\fscy100)}STRIKES: 5
-Dialogue: 1,0:00:25.50,0:00:29.44,Count,,0,0,0,,{\fscx40\fscy40\t(0,90,\fscx112\fscy112)\t(90,160,\fscx100\fscy100)}STRIKES: 6
-Dialogue: 1,0:00:29.44,0:00:33.48,Count,,0,0,0,,{\fscx40\fscy40\t(0,90,\fscx112\fscy112)\t(90,160,\fscx100\fscy100)}STRIKES: 7
+Dialogue: 1,0:00:08.52,0:00:11.42,Count,,0,0,0,,{\fscx40\fscy40\t(0,90,\fscx112\fscy112)\t(90,160,\fscx100\fscy100)}⚡ STRIKES: 1
+Dialogue: 1,0:00:11.42,0:00:14.74,Count,,0,0,0,,{\fscx40\fscy40\t(0,90,\fscx112\fscy112)\t(90,160,\fscx100\fscy100)}⚡ STRIKES: 2
+Dialogue: 1,0:00:14.74,0:00:17.20,Count,,0,0,0,,{\fscx40\fscy40\t(0,90,\fscx112\fscy112)\t(90,160,\fscx100\fscy100)}⚡ STRIKES: 3
+Dialogue: 1,0:00:17.20,0:00:23.92,Count,,0,0,0,,{\fscx40\fscy40\t(0,90,\fscx112\fscy112)\t(90,160,\fscx100\fscy100)}⚡ STRIKES: 4
+Dialogue: 1,0:00:23.92,0:00:25.50,Count,,0,0,0,,{\fscx40\fscy40\t(0,90,\fscx112\fscy112)\t(90,160,\fscx100\fscy100)}⚡ STRIKES: 5
+Dialogue: 1,0:00:25.50,0:00:29.44,Count,,0,0,0,,{\fscx40\fscy40\t(0,90,\fscx112\fscy112)\t(90,160,\fscx100\fscy100)}⚡ STRIKES: 6
+Dialogue: 1,0:00:29.44,0:00:33.48,Count,,0,0,0,,{\fscx40\fscy40\t(0,90,\fscx112\fscy112)\t(90,160,\fscx100\fscy100)}⚡ STRIKES: 7
 Dialogue: 1,0:00:36.88,0:00:39.90,Score,,0,0,0,,{\fscx40\fscy40\t(0,90,\fscx112\fscy112)\t(90,160,\fscx100\fscy100)}ROY 7\NLIGHTNING 0
 Dialogue: 0,0:00:02.56,0:00:02.92,Cap,,0,0,0,,THIS MAN GOT
 Dialogue: 0,0:00:02.92,0:00:03.64,Cap,,0,0,0,,STRUCK BY LIGHTNING
 Dialogue: 0,0:00:03.64,0:00:05.02,Cap,,0,0,0,,SEVEN TIMES!
-Dialogue: 0,0:00:05.02,0:00:05.56,Cap,,0,0,0,,ROY SULLIVAN
-Dialogue: 0,0:00:05.56,0:00:06.52,Cap,,0,0,0,,PARK RANGER
-Dialogue: 0,0:00:06.52,0:00:06.70,Cap,,0,0,0,,VIRGINIA
 Dialogue: 0,0:00:07.68,0:00:08.52,Cap,,0,0,0,,LOOKOUT TOWER
 Dialogue: 0,0:00:08.52,0:00:08.80,Cap,,0,0,0,,ZAP!
 Dialogue: 0,0:00:08.80,0:00:09.58,Cap,,0,0,0,,LOST A TOENAIL

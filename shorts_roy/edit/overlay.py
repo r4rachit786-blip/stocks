@@ -16,10 +16,10 @@ WrapStyle: 2
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Cap,DejaVu Sans,78,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,7,4,2,60,60,560,1
 Style: Title,DejaVu Sans,118,&H0000E5FF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,2,0,1,10,6,8,40,40,260,1
-Style: Year,DejaVu Sans,150,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,4,0,1,10,6,8,40,40,170,1
+Style: Year,DejaVu Sans,140,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,4,0,1,10,6,8,40,40,300,1
 Style: Name,DejaVu Sans,92,&H0000E5FF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,8,5,2,40,40,820,1
 Style: Sub,DejaVu Sans,58,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,6,4,2,40,40,740,1
-Style: Count,DejaVu Sans,84,&H0000E5FF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,7,4,9,40,50,170,1
+Style: Count,DejaVu Sans,70,&H0000E5FF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,7,4,9,40,50,150,1
 Style: Score,DejaVu Sans,96,&H0000E5FF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,9,6,8,40,40,330,1
 
 [Events]
@@ -36,7 +36,7 @@ for a,b,y in years: add(a,min(a+1.6,b),"Year",pop+y)
 hits=[8.52,11.42,14.74,17.20,23.92,25.50,29.44]
 for i,h in enumerate(hits):
     end = hits[i+1] if i+1<len(hits) else 33.48
-    add(h,end,"Count",(pop if True else "")+f"STRIKES: {i+1}")
+    add(h,end,"Count",(pop if True else "")+"⚡ "+f"STRIKES: {i+1}")
 add(36.88,39.90,"Score",pop+r"ROY 7\NLIGHTNING 0")
 # captions: 1-3 words, skip title
 skip_until=2.5; cur=[]; caps=[]
@@ -53,6 +53,7 @@ for i,c in enumerate(caps):
     if txt.startswith(("1942","1969","1970","1972","1973","1976","1977")): txt=txt.split(" ",1)[1] if " " in txt else ""
     if not txt.strip(",. "): continue
     if a>=36.88: continue  # scoreboard carries the ending
+    if 4.9<=a<6.62: continue  # name card carries it
     add(a,b,"Cap",txt,0)
 open(f"{E}/overlays.ass","w").write(hdr+"\n".join(ev)+"\n")
 print(len(ev),"events")
