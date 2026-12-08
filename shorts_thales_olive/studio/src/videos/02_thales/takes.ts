@@ -60,7 +60,7 @@ export const TAKES: Take[] = [
     K(R.rush, ['farmer1', 'farmer2'], 'FS', 30, 14, 42, {arc: -15}),
     K(T('rush', 'runs'), ['farmer1', 'farmer2', 'farmer3'], 'WS', 38, 10, 44, {move: 'arc', lead: 0.3, dur: 0.9}),
     K(T('sign', 'every'), 'prop:lane', 'WS', -20, 10, 44, {move: 'arc', lead: 0.2, dur: 1.0, arc: 30}),
-    K(T('sign', 'door'), 'prop:tag3', 'MCU', 0, 3, 38, {move: 'dolly', lead: 0.4, dur: 0.6, push: 1.06})]},
+    K(T('sign', 'door'), 'prop:tag3', 'MS', 0, 3, 40, {move: 'dolly', lead: 0.4, dur: 0.6, push: 1.06})]},
   {name: 'name', why: 'THE hard cut: Thales in the last press door, smug, on "Thales."', keys: [
     K(R.name, 'thales', 'CU', -12, 2, 36, {push: 1.06})]},
   {name: 'roof', why: 'winter-night flashback: from the laughing crowd crane up to Thales on his roof on "roof", tilt to the sky on "sky", stars form an olive branch on "coming"', keys: [
