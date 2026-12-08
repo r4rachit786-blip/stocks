@@ -17,6 +17,7 @@ import {Character, setCharTint} from '../chars/rig';
 import {setFaceLight, sunOffset} from '../chars/faceLight';   // engine v2: face light (no-op in the lite tier)
 import {WORDS, CAPS} from '@story/timeline';
 import {INTERIOR} from '@story/look';
+import * as STORY_LOOK from '@story/look';
 import {AUDIO, SetBefore, SetAfter, useSetData} from '@story/set';
 import {moodAt} from '../kits/grocery/store';
 export {TOTAL};
@@ -41,14 +42,18 @@ const shaftTex = (() => { if (typeof document === 'undefined') return null as an
   const v = g.createLinearGradient(0, 0, 0, 256); v.addColorStop(0, 'rgba(255,255,255,0.9)'); v.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = v; g.fillRect(0, 0, 64, 256);
   g.globalCompositeOperation = 'destination-in'; const h = g.createLinearGradient(0, 0, 64, 0); h.addColorStop(0, 'rgba(0,0,0,0)'); h.addColorStop(0.5, 'rgba(0,0,0,1)'); h.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = h; g.fillRect(0, 0, 64, 256);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
-const LAMPS: V3[] = [[0, 2.95, -10], [0, 2.95, -6], [0, 2.95, -2], [0, 2.95, 1.5]];
+/** ENGINE v1.2: the light rig's set-specific positions come from the story (optional RIG export in '@story/look'); defaults = grocery/downtown */
+type Rig = {clampX: [number, number]; clampZ: [number, number]; lamps: V3[]; shafts: [number, number][]; pool: V3; poolLamp: V3; nightPt: V3; dayPt: V3};
+const RIG: Rig = {clampX: [-40, 40], clampZ: [2, 16], lamps: [[0, 2.95, -10], [0, 2.95, -6], [0, 2.95, -2], [0, 2.95, 1.5]], shafts: [[-0.9, -3], [0.7, -7], [0.2, 0]],
+  pool: [2.6, 0, 2.7], poolLamp: [2.6, 3.0, 2.3], nightPt: [2.6, 2.6, 4.6], dayPt: [0, 2.8, 1.5], ...((STORY_LOOK as any).RIG ?? {})};
+const LAMPS: V3[] = RIG.lamps;
 
 const Lights: React.FC<{f: number; extra: string[]; at: THREE.Vector3}> = ({f, extra, at}) => {
   const k = moodAt(f), spotT = useMemo(() => new THREE.Object3D(), []), keyT = useMemo(() => new THREE.Object3D(), []), poolT = useMemo(() => new THREE.Object3D(), []);
-  const sh = shotAt(f), wk = !!INTERIOR && INTERIOR.shots.includes(sh.name), ox = wk ? INTERIOR.centre[0] : Math.max(-40, Math.min(40, at.x)), oz = wk ? INTERIOR.centre[1] : Math.max(2, Math.min(16, at.z));
+  const sh = shotAt(f), wk = !!INTERIOR && INTERIOR.shots.includes(sh.name), ox = wk ? INTERIOR.centre[0] : Math.max(RIG.clampX[0], Math.min(RIG.clampX[1], at.x)), oz = wk ? INTERIOR.centre[1] : Math.max(RIG.clampZ[0], Math.min(RIG.clampZ[1], at.z));
   const sw = extra.includes('sunsweep') ? (sh.t - 0.5) * 2 : 0;   // time-lapse: the sun swings across the street
   const P = LOOK_PREM, IN = wk ? P.interior : null;   // PREMIUM: the workshop is an interior lit by its practical lamp
-  keyT.position.set(ox, 0, oz); poolT.position.set(...(IN ? INTERIOR.pool : [2.6, 0, 2.7]) as V3);
+  keyT.position.set(ox, 0, oz); poolT.position.set(...(IN ? INTERIOR.pool : RIG.pool) as V3);
   const L0 = LOOK_LIGHT[todAt(f)];   // LOOK rig
   const L = {...L0, hemiI: L0.hemiI * XV('fill', 1), ambI: L0.ambI * XV('fill', 1), sunI: L0.sunI * XV('sun', 1)};   // XV: A/B overrides only
   { const ev = XV('ev', 1); L.sunI *= ev; L.hemiI *= ev; L.ambI *= ev; L.rimI *= ev; L.bounceI *= ev; }
@@ -75,9 +80,9 @@ const Lights: React.FC<{f: number; extra: string[]; at: THREE.Vector3}> = ({f, e
     <directionalLight position={[0, -2, 6]} intensity={L.bounceI * (1 - k)} color={L.bounce} />
     {spot && <spotLight position={[0.3, 3.4, 1.6]} target={spotT} angle={0.38} penumbra={0.9} intensity={70} color={'#fff0d4'} castShadow shadow-bias={-0.0004} />}
     {/* practical lamp pool for the blue evening */}
-    {k > 0.02 && <spotLight position={[2.6, 3.0, 2.3]} target={poolT} angle={0.62} penumbra={1} decay={1.6} distance={9} intensity={22 * k} color={'#ffb35e'} />}
-    {k > 0.02 && <pointLight position={[2.6, 2.6, 4.6]} intensity={4 * k} distance={7} color={'#7f9cff'} />}
-    {k < 0.98 && <pointLight position={[0, 2.8, 1.5]} intensity={5 * (1 - k)} distance={9} color={'#ffcf8a'} />}
+    {k > 0.02 && <spotLight position={RIG.poolLamp} target={poolT} angle={0.62} penumbra={1} decay={1.6} distance={9} intensity={22 * k} color={'#ffb35e'} />}
+    {k > 0.02 && <pointLight position={RIG.nightPt} intensity={4 * k} distance={7} color={'#7f9cff'} />}
+    {k < 0.98 && <pointLight position={RIG.dayPt} intensity={5 * (1 - k)} distance={9} color={'#ffcf8a'} />}
     {wk && !IN && <pointLight position={INTERIOR.warm} intensity={14} distance={9} decay={1.4} color={'#ffd9a0'} />}
     {IN && <spotLight position={INTERIOR.lamp} target={poolT} angle={0.95} penumbra={0.85} intensity={IN.lamp} distance={8} decay={1.5} color={'#ffcf8a'} castShadow shadow-bias={-0.0004} shadow-radius={4} />}
     {IN && <pointLight position={INTERIOR.lampPt} intensity={4} distance={5} decay={1.6} color={'#ffcf8a'} />}
@@ -106,7 +111,7 @@ const FX: React.FC<{f: number; people: {p: V3}[]; carts: {p: V3}[]; cam: THREE.V
       <mesh geometry={plane} material={mats.halo} rotation={[0, ry(p.p), 0]} position={[p.p[0] - Math.sin(ry(p.p)) * 0.12, 0.95, p.p[2] - Math.cos(ry(p.p)) * 0.12]} scale={[1.7, 2.3, 1]} renderOrder={-1} />
     </group>)}
     {LAMPS.map((l, i) => <mesh key={'l' + i} geometry={plane} material={mats.lamp} position={[l[0], l[1] - 0.12, l[2] + 0.2]} rotation={[0, ry(l), 0]} scale={1.3} />)}
-    {[[-0.9, -3], [0.7, -7], [0.2, 0]].map(([x, z], i) => <mesh key={'s' + i} geometry={plane} material={mats.shaft} position={[x, 1.8, z]} rotation={[0, 0.5, 0.28]} scale={[0.9, 4, 1]} />)}
+    {RIG.shafts.map(([x, z], i) => <mesh key={'s' + i} geometry={plane} material={mats.shaft} position={[x, 1.8, z]} rotation={[0, 0.5, 0.28]} scale={[0.9, 4, 1]} />)}
   </>);
 };
 

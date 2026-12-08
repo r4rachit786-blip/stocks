@@ -26,15 +26,16 @@ const LIMB = '#3a2a2c';                 // stick limbs (reference: dark sticks +
 const LIMB_INK = 0.0105;                // limb/hand/foot outline (was 9 mm)
 
 export type Who = 'goldman' | 'woman' | 'man' | 'grandma' | 'youngman' | 'youngwoman' | 'shopper' | 'shopper2' | 'kid' | 'magee' | 'preacher' | 'rancher' | 'cop'
-  | 'nurse' | 'teacher' | 'banker' | 'oldman' | 'paperboy' | 'mechanic' | 'baker' | 'mary';
+  | 'nurse' | 'teacher' | 'banker' | 'oldman' | 'paperboy' | 'mechanic' | 'baker' | 'mary'
+  | 'thales' | 'mocker' | 'presser1' | 'presser2' | 'farmer1' | 'farmer2' | 'farmer3' | 'elder';
 export type View = 'front' | 'side' | 'back';
 type HairStyle = 'part' | 'bob' | 'bun' | 'slick' | 'kid' | 'wave';
 type HatKind = 'fedora' | 'cloche' | 'cap' | 'boater';
-type Outfit = 'suit' | 'vest' | 'overalls' | 'dress' | 'kid';
+type Outfit = 'suit' | 'vest' | 'overalls' | 'dress' | 'kid' | 'tunic';
 export type Look = {
   skin: string; hair: string; hairStyle: HairStyle; hat?: HatKind; hatCol?: string; hatBand?: string;
   outfit: Outfit; main: string; second: string; accent: string; pants?: string; apron?: boolean; dots?: string; lace?: boolean;
-  glasses?: boolean; mustache?: boolean; bigArms?: boolean; scale?: number; headK?: number; wide?: number; shoe?: string;
+  glasses?: boolean; mustache?: boolean; beard?: boolean; bigArms?: boolean; scale?: number; headK?: number; wide?: number; shoe?: string;
 };
 // 1930s Oklahoma cast, palette kept to the set's oranges / teals / creams
 export const LOOKS: Record<Who, Look> = {
@@ -59,6 +60,15 @@ export const LOOKS: Record<Who, Look> = {
   mechanic: {skin: '#eac8a8', hair: '#2a1f1a', hairStyle: 'part', hat: 'cap', hatCol: '#2a5f9a', outfit: 'overalls', main: '#ece0c6', second: '#2a5f9a', accent: '#f2b234', bigArms: true, wide: 1.1, shoe: '#3a2620'},
   baker: {skin: '#fbeadb', hair: '#8a4a2a', hairStyle: 'wave', outfit: 'dress', main: '#e88aa0', second: '#f4ead6', accent: '#b2391f', dots: '#fbe3ea', apron: true, shoe: '#4a2418'},
   mary: {skin: '#f8e6d6', hair: '#5a2e1e', hairStyle: 'bun', hat: 'boater', hatCol: '#3a2a3a', hatBand: '#d8a040', outfit: 'dress', main: '#a8382e', second: '#f4ead6', accent: '#3a2a3a', shoe: '#2a1d1a'},
+  // ---- 02_thales: Miletus, ~600 BC (tunic = chiton + himation sash, sandals)
+  thales: {skin: '#f0d0b0', hair: '#bdb8b2', hairStyle: 'part', outfit: 'tunic', main: '#9a7a56', second: '#e8dcc0', accent: '#6a4a2c', mustache: true, beard: true, shoe: '#7a4a2a'},
+  mocker: {skin: '#eec6a2', hair: '#2a1f1a', hairStyle: 'slick', outfit: 'tunic', main: '#2f7f86', second: '#f4ead6', accent: '#c8432a', shoe: '#5a3a22'},
+  presser1: {skin: '#e2b48e', hair: '#2a1f1a', hairStyle: 'part', hat: 'cap', hatCol: '#7a5a3a', outfit: 'tunic', main: '#c8602e', second: '#efe4cc', accent: '#5a3a22', bigArms: true, mustache: true, beard: true, wide: 1.15, shoe: '#5a3a22'},
+  presser2: {skin: '#f0d0b2', hair: '#4a2a1e', hairStyle: 'part', outfit: 'tunic', main: '#5b7fb5', second: '#efe4cc', accent: '#8a3a2a', mustache: true, wide: 1.08, shoe: '#5a3a22'},
+  farmer1: {skin: '#dcae8c', hair: '#3a2a22', hairStyle: 'part', hat: 'cap', hatCol: '#a8703a', outfit: 'tunic', main: '#e8b040', second: '#f4ead6', accent: '#7a3b22', bigArms: true, wide: 1.12, shoe: '#5a3a22'},
+  farmer2: {skin: '#f2d6bd', hair: '#5a3a28', hairStyle: 'part', outfit: 'tunic', main: '#7aa04a', second: '#f4ead6', accent: '#5a3a22', mustache: true, shoe: '#5a3a22'},
+  farmer3: {skin: '#f8e6d6', hair: '#2a1f1a', hairStyle: 'bun', outfit: 'dress', main: '#c8432a', second: '#f4ead6', accent: '#e8b040', apron: true, shoe: '#5a3a22'},
+  elder: {skin: '#f4dcc6', hair: '#eceae6', hairStyle: 'part', outfit: 'tunic', main: '#e8dcc0', second: '#2f6f9a', accent: '#c8932a', beard: true, mustache: true, scale: 0.95, shoe: '#5a3a22'},
 };
 
 // ---------- SHAPE language per character (see review_shape/SHAPE_GUIDE.md) ----------
@@ -88,6 +98,14 @@ export const SHAPES: Record<Who, Shape> = {   // FACES: all heads are balls now 
   mechanic:   {w: 1.05, h: 0.97, jaw: 0.14, sq: 2.45, sk: -0.02, lean: 0.0, tilt: 0.12},
   baker:      {w: 1.02, h: 0.98, jaw: 0.02, sq: 2.05, sk: 0.03, lean: 0.01, tilt: 0.0},
   mary:       {w: 1.0, h: 0.99, jaw: -0.05, sq: 2.05, sk: -0.02, lean: -0.018, tilt: -0.12},
+  thales:     {w: 0.99, h: 1.0, jaw: -0.03, sq: 2.2, sk: -0.04, lean: 0.022, tilt: 0.0},    // ball, dreamy philosopher
+  mocker:     {w: 1.0, h: 1.0, jaw: -0.04, sq: 2.15, sk: 0.04, lean: -0.022, tilt: 0.0},
+  presser1:   {w: 1.05, h: 0.97, jaw: 0.14, sq: 2.45, sk: -0.02, lean: 0.0, tilt: 0.12},
+  presser2:   {w: 1.03, h: 0.98, jaw: 0.08, sq: 2.3, sk: 0.02, lean: -0.015, tilt: 0.0},
+  farmer1:    {w: 1.05, h: 0.97, jaw: 0.12, sq: 2.4, sk: 0.02, lean: 0.0, tilt: -0.14},
+  farmer2:    {w: 1.01, h: 0.98, jaw: 0.04, sq: 2.15, sk: -0.03, lean: 0.012, tilt: 0.0},
+  farmer3:    {w: 1.01, h: 0.98, jaw: 0.0, sq: 2.05, sk: 0.03, lean: 0.01, tilt: 0.0},
+  elder:      {w: 1.01, h: 0.97, jaw: 0.1, sq: 2.05, sk: -0.03, lean: 0.024, tilt: 0.0},
 };
 type Pt = [number, number];
 /** filled brush stroke along a quadratic curve p0-c-p1 with width w0 -> wm (middle) -> w1 (pointed or blunt ends) */
@@ -348,6 +366,7 @@ export function sackFor(who: Who, view: View): Sack {
   const fr = side ? 0.1 : 0, bk = side ? 0.07 : 0;
   switch (L.outfit) {
     case 'suit': return {t: wt / 2, m: wb / 2 * 1.04, my: 0.6, b: wb / 2 * 0.95, us: 0.2, ub: 0.07, hem: 0.006, lean: ln, fr, bk};
+    case 'tunic': return {t: wt / 2 * 0.92, m: wb / 2 * 1.02, my: 0.8, b: wb / 2 * 1.04, us: 0.22, ub: 0.05, hem: 0.012, lean: ln, fr: side ? 0.08 : 0, bk: side ? 0.05 : 0};
     case 'dress': return {t: wt / 2 * 0.88, m: wb / 2 * 0.98, my: 0.97, b: wb / 2, us: 0.24, ub: 0.03, hem: 0.016, lean: ln, fr: side ? 0.06 : 0, bk: side ? 0.05 : 0};
     case 'overalls': return {t: wt / 2 * 1.04, m: wb / 2 * 1.05, my: 0.45, b: wb / 2 * 0.9, us: 0.17, ub: 0.14, hem: 0.004, lean: ln, fr: side ? 0.12 : 0, bk};
     case 'vest': return {t: wt / 2 * 0.98, m: wb / 2 * 1.02, my: 0.58, b: wb / 2 * 0.9, us: 0.26, ub: 0.16, hem: 0.004, lean: ln, fr, bk};
@@ -450,6 +469,22 @@ export function bodyTex(who: Who, view: View): PartTex {
         if (L.lace) { g.beginPath(); g.ellipse(cx + (side ? 0.03 : 0), top + 0.11, 0.022, 0.028, 0, 0, 7); fillInk(g, L.accent, 0.005); g.beginPath(); g.ellipse(cx + (side ? 0.03 : 0), top + 0.11, 0.011, 0.015, 0, 0, 7); g.fillStyle = '#fff6e0'; g.fill(); }
         else for (const y of [top + 0.13, top + 0.19, top + 0.25]) { g.beginPath(); g.arc(cx + (side ? 0.04 : 0), y, 0.009, 0, 7); fillInk(g, L.second, 0.004); }
       } else { g.beginPath(); g.ellipse(0, top + 0.02, 0.09, 0.04, 0, 0, Math.PI); fillInk(g, L.second, 0.006); }
+    } else if (L.outfit === 'tunic') {
+      // chiton: vertical drape folds, key-pattern hem band, rope belt; himation sash over the left shoulder
+      for (const x of [-0.13, -0.06, 0.02, 0.1]) lineP([[x * 0.85, top + 0.12], [x * 1.2, bot - 0.03]], 0.004, 'rgba(36,23,38,.24)');
+      g.fillStyle = L.second; g.fillRect(-0.5, bot - 0.06, 1, 0.07); lineP([[-0.5, bot - 0.06], [0.5, bot - 0.06]], 0.005);
+      g.beginPath(); for (let x = -0.34; x < 0.34; x += 0.04) { g.moveTo(x, bot - 0.012); g.lineTo(x, bot - 0.045); g.lineTo(x + 0.025, bot - 0.045); g.lineTo(x + 0.025, bot - 0.025); g.lineTo(x + 0.012, bot - 0.025); }
+      g.lineWidth = 0.005; g.strokeStyle = L.accent; g.stroke();
+      lineP([[-0.5, -0.2], [0.5, -0.2]], 0.022, INK); lineP([[-0.5, -0.2], [0.5, -0.2]], 0.014, L.accent);
+      if (!back) { lineP([[(side ? 0.1 : 0.03), -0.2], [(side ? 0.12 : 0.06), -0.12]], 0.01, L.accent); }
+      // sash
+      g.beginPath();
+      if (back) { g.moveTo(0.18, top - 0.02); g.lineTo(0.3, top + 0.05); g.lineTo(-0.2, -0.05); g.lineTo(-0.3, -0.12); g.closePath(); }
+      else if (side) { g.moveTo(-0.06, top - 0.02); g.lineTo(0.06, top - 0.02); g.lineTo(0.3, -0.02); g.lineTo(0.3, 0.08); g.lineTo(-0.1, -0.08); g.closePath(); }
+      else { g.moveTo(-0.2, top - 0.02); g.lineTo(-0.08, top - 0.02); g.lineTo(0.3, -0.1); g.lineTo(0.3, 0.02); g.lineTo(0.12, -0.02); g.closePath(); }
+      fillInk(g, L.second, thin);
+      g.save(); g.clip(); for (let k = 0; k < 4; k++) lineP([[-0.3 + k * 0.05, top - 0.1], [0.3 + k * 0.05, 0.1]], 0.004, 'rgba(36,23,38,.22)'); g.restore();
+      if (!back) { g.beginPath(); g.ellipse(side ? 0.06 : 0, top + 0.02, 0.07, 0.035, 0, 0, Math.PI); fillInk(g, L.skin, 0.006); }
     } else if (L.outfit === 'kid') {
       // striped shirt, shorts, suspenders
       for (let y = top + 0.04; y < -0.1; y += 0.07) { g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(-0.5, y, 1, 0.025); }
@@ -724,7 +759,11 @@ export function mouthTex(m: MouthK, v: Vis): PartTex {
 /** per-character face accessories that move with the face: glasses, mustache, blush (anchor = head centre) */
 export function accTex(who: Who): PartTex {
   const L = LOOKS[who];
-  return mk(`acc2:${who}`, 0.44, 0.32, 0.22, 0.16, 1200, (g) => {
+  return mk(`acc2:${who}`, 0.44, L.beard ? 0.52 : 0.32, 0.22, 0.16, 1200, (g) => {
+    if (L.beard) { const bc = L.hair === '#eceae6' || L.hair === '#bdb8b2' ? (L.hair === '#bdb8b2' ? '#a8a29c' : '#d6d2cc') : L.hair;
+      const P = () => { g.moveTo(-0.15, 0.0); g.bezierCurveTo(-0.16, 0.12, -0.1, 0.25, 0, 0.3); g.bezierCurveTo(0.1, 0.25, 0.16, 0.12, 0.15, 0.0); g.quadraticCurveTo(0.11, 0.1, 0.06, 0.095); g.quadraticCurveTo(0, 0.12, -0.06, 0.095); g.quadraticCurveTo(-0.11, 0.1, -0.15, 0.0); g.closePath(); };
+      g.beginPath(); P(); fillInk(g, bc, 0.008);
+      for (const [x0, x1] of [[-0.08, -0.05], [0.0, 0.0], [0.08, 0.05], [-0.04, -0.02], [0.04, 0.02]]) { g.beginPath(); g.moveTo(x0, 0.13); g.quadraticCurveTo((x0 + x1) / 2 + 0.01, 0.2, x1, 0.26); g.lineWidth = 0.004; g.strokeStyle = 'rgba(36,23,38,.4)'; g.stroke(); } }
     g.fillStyle = 'rgba(232,110,100,.14)'; for (const s of [-1, 1]) { g.beginPath(); ell(g, s * 0.128, 0.058, 0.03, 0.018); g.fill(); }
     if (L.mustache) { const P = () => { g.moveTo(0, 0.045); g.bezierCurveTo(-0.02, 0.03, -0.065, 0.03, -0.07, 0.065); g.quadraticCurveTo(-0.035, 0.062, 0, 0.07); g.quadraticCurveTo(0.035, 0.062, 0.07, 0.065); g.bezierCurveTo(0.065, 0.03, 0.02, 0.03, 0, 0.045); g.closePath(); };
       g.beginPath(); P(); fillInk(g, L.hair === '#dedbe4' ? '#bfbac6' : L.hair, 0.007); }

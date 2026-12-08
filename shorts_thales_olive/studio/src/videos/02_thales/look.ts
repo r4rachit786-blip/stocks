@@ -1,0 +1,30 @@
+// 02_thales light story. Winter = day rig + a cool mood (grey-blue light, bare trees); sundown = golden; spring = clean day;
+// the rooftop flashback and the ending are night (mood 1: blue moonlight, oil lamp pool on the roof, stars).
+import type {Tod} from '../../engine/look/look';
+import {SHOT_REAL as R} from './timeline';
+import {shotAt} from '../../engine/core/clock';
+import {ROOF_SPOT, HOUSE} from '../../engine/kits/greek/greekData';
+import type {V3} from '../../engine/core/clock';
+
+export const TOD: [number, Tod][] = [[0, 'day'], [R.sundown, 'golden'], [R.spring, 'day']];
+export const INTERIOR = {shots: [] as string[], centre: [0, 0] as [number, number], pool: [0, 0, 0] as [number, number, number],
+  lamp: [0, 2.3, 0] as [number, number, number], lampPt: [0, 2.25, 0] as [number, number, number], cool: [0, 2.2, 0] as [number, number, number], warm: [0, 2.7, 0] as [number, number, number]};
+
+/** per beat: [mood (0 = none, 1 = blue night), winter (0..1)] */
+export const BEAT: Record<string, [number, number]> = {
+  hook: [0.16, 1], yousee: [0.2, 1], broke: [0.14, 1], coins: [0.12, 1], owner: [0.14, 1], deals: [0.14, 1],
+  sundown: [0.12, 1], laugh: [0.22, 1], home: [0.3, 1],
+  spring: [0, 0], rush: [0, 0], sign: [0, 0], name: [0, 0],
+  roof: [1, 1], pay: [0, 0], rich: [0, 0], end: [1, 0],
+};
+/** night mood 0..1 */
+export const MOOD = (f: number) => (BEAT[shotAt(f).name] ?? [0, 0])[0];
+export const WINTER = (f: number) => (BEAT[shotAt(f).name] ?? [0, 0])[1];
+
+/** ENGINE v1.2 light rig positions for this set (see render/Video.tsx RIG) */
+export const RIG = {
+  clampX: [-80, 60] as [number, number], clampZ: [-30, 20] as [number, number],
+  lamps: [] as V3[], shafts: [] as [number, number][],
+  pool: ROOF_SPOT, poolLamp: [ROOF_SPOT[0] + 1.2, ROOF_SPOT[1] + 2.6, ROOF_SPOT[2] + 2.2] as V3,
+  nightPt: [HOUSE.x + 2, HOUSE.h + 2.2, HOUSE.z + 4.5] as V3, dayPt: [0, 2.8, 1.5] as V3,
+};

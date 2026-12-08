@@ -1,0 +1,343 @@
+// ENGINE kit greek: an Ionian olive town in the studio's toon look (lookToon + harmonised vertex colours, ink pass outlines).
+// Static geometry is merged into one mesh per material and built once (same Build pattern as kits/downtown).
+// Animated parts read a per-frame `GreekThings` from the story's stage: season (bare -> laden trees), THALES tags popping on the
+// press doors, coins, chests, olive piles, stars + the olive-branch constellation, the sky (day / sundown / night by tod + mood).
+import React, {useMemo} from 'react';
+import * as THREE from 'three';
+import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import {lookColor, lookToon, lookHex, type Tod} from '../../look/look';
+import {pop, cl, type V3} from '../../core/clock';
+import {PRESS_X, PRESS_Z, PRESS_W, PRESS_D, PRESS_H, DOOR_W, DOOR_H, NEAR_Z, HOUSE, ROOF_SPOT, STALLS, FOUNTAIN, STOA_Z, TREES, tagOf, GREEK_LAMPS} from './greekData';
+
+const INK = '#241726', FONT = '"Archivo Black", Impact, sans-serif';
+const cv = (w: number, h: number) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+const tex = (c: HTMLCanvasElement, rep = false) => { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; if (rep) t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; };
+const R = (s: number) => () => ((s = (s * 16807 + 11) % 2147483647) / 2147483647);
+const toon = lookToon;
+
+// ---------------- per-frame story state ----------------
+export type Coins = {p: V3; n: number; t?: number; spread?: number};
+export type Chest = {p: V3; ry?: number; open?: number; fill?: number; s?: number};
+export type GreekThings = {
+  winter?: number;            // 0 = spring colour, 1 = winter (bare trees, brown hills, grey-blue light)
+  bloom?: number;             // 0..1 trees burst into leaf (staggered per tree)
+  olives?: number;            // 0..1 olives appear on the leafy trees
+  tags?: number[];            // per press: frames since its THALES tag popped (< 0 = no tag yet)
+  coins?: Coins[];            // coin stacks / handfuls
+  chests?: Chest[];
+  piles?: {p: V3; s: number}[];   // olive heaps / full baskets on the ground
+  stars?: number;             // 0..1 star field
+  constel?: number;           // 0..1 olive-branch constellation draws in
+  lamps?: number;             // 0..1 oil lamps lit
+  table?: undefined; horse?: undefined;   // (downtown-kit fields the generic logic checker reads; unused here)
+};
+
+// ---------------- geometry builder ----------------
+const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _c = new THREE.Color();
+const BOX = new THREE.BoxGeometry(1, 1, 1), CYL = new THREE.CylinderGeometry(1, 1, 1, 14), SPH = new THREE.SphereGeometry(1, 14, 10), TAPER = new THREE.CylinderGeometry(0.6, 1, 1, 12);
+const BLOB = new THREE.IcosahedronGeometry(1, 2), PRISM = (() => { const s = new THREE.Shape(); s.moveTo(-0.5, 0); s.lineTo(0.5, 0); s.lineTo(0, 1); s.closePath(); const g = new THREE.ExtrudeGeometry(s, {depth: 1, bevelEnabled: false}); g.translate(0, 0, -0.5); return g; })();
+function fin(g: THREE.BufferGeometry, col: string, mat: THREE.Matrix4, uvScale = 1) {
+  const c = (g.index ? g.toNonIndexed() : g.clone()); c.applyMatrix4(mat);
+  const n = c.attributes.position.count, P = c.attributes.position, N = c.attributes.normal, colA = new Float32Array(n * 3); _c.copy(lookColor(col));
+  for (let i = 0; i < n; i++) colA.set([_c.r, _c.g, _c.b], i * 3);
+  c.setAttribute('color', new THREE.BufferAttribute(colA, 3));
+  const uv = c.attributes.uv as THREE.BufferAttribute;
+  if (uv) for (let i = 0; i < n; i++) { const nx = Math.abs(N.getX(i)), ny = Math.abs(N.getY(i)), x = P.getX(i), y = P.getY(i), z = P.getZ(i);
+    if (ny > 0.7) uv.setXY(i, x / uvScale, z / uvScale); else if (nx > 0.7) uv.setXY(i, z / uvScale, y / uvScale); else uv.setXY(i, x / uvScale, y / uvScale); }
+  for (const k of Object.keys(c.attributes)) if (!['position', 'normal', 'uv', 'color'].includes(k)) c.deleteAttribute(k);
+  return c;
+}
+class Build {
+  B: Record<string, THREE.BufferGeometry[]> = {}; base = new THREE.Matrix4();
+  at(p: V3, s: V3, r: V3 = [0, 0, 0]) { _m.compose(new THREE.Vector3(...p), _q.setFromEuler(_e.set(...r)), new THREE.Vector3(...s)); return this.base.clone().multiply(_m); }
+  add(k: string, g: THREE.BufferGeometry, col: string, p: V3, s: V3, r?: V3, uvs = 1) { (this.B[k] ??= []).push(fin(g, col, this.at(p, s, r), uvs)); }
+  box(k: string, col: string, p: V3, s: V3, r?: V3, uvs = 1) { this.add(k, BOX, col, p, s, r, uvs); }
+}
+
+// ---------------- painted textures ----------------
+function paintStucco() { const N = 256, c = cv(N, N), g = c.getContext('2d')!, r = R(3); g.fillStyle = '#ffffff'; g.fillRect(0, 0, N, N);
+  for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(120,96,80,${0.02 + r() * 0.05})`; g.beginPath(); g.arc(r() * N, r() * N, 2 + r() * 14, 0, 7); g.fill(); }
+  for (let i = 0; i < 14; i++) { g.strokeStyle = 'rgba(80,60,50,.18)'; g.lineWidth = 1.2; g.beginPath(); let x = r() * N, y = r() * N; g.moveTo(x, y); for (let k = 0; k < 4; k++) { x += (r() - 0.5) * 30; y += r() * 20; g.lineTo(x, y); } g.stroke(); }
+  return tex(c, true); }
+function paintTiles() { const N = 256, c = cv(N, N), g = c.getContext('2d')!, r = R(9); g.fillStyle = '#ffffff'; g.fillRect(0, 0, N, N);
+  for (let row = 0; row < 8; row++) for (let k = 0; k < 9; k++) { const x = k * 32 - (row % 2) * 16, y = row * 32; g.fillStyle = `rgba(110,40,20,${0.08 + r() * 0.14})`; g.beginPath(); g.ellipse(x + 16, y + 18, 15, 16, 0, Math.PI, 0); g.fill();
+    g.strokeStyle = 'rgba(60,20,12,.45)'; g.lineWidth = 3; g.beginPath(); g.arc(x + 16, y + 30, 15, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); }
+  return tex(c, true); }
+function paintPaving() { const N = 256, c = cv(N, N), g = c.getContext('2d')!, r = R(17); g.fillStyle = '#ffffff'; g.fillRect(0, 0, N, N);
+  for (let row = 0; row < 6; row++) { let x = -r() * 40; const h = 256 / 6; while (x < N) { const w = 34 + r() * 40; g.fillStyle = `rgba(${150 + r() * 40},${120 + r() * 30},${100 + r() * 20},${0.12 + r() * 0.12})`; g.fillRect(x + 2, row * h + 2, w - 4, h - 4);
+    g.strokeStyle = 'rgba(60,40,36,.35)'; g.lineWidth = 2.5; g.strokeRect(x + 2, row * h + 2, w - 4, h - 4); x += w; } }
+  return tex(c, true); }
+function paintDirt() { const N = 256, c = cv(N, N), g = c.getContext('2d')!, r = R(23); g.fillStyle = '#ffffff'; g.fillRect(0, 0, N, N);
+  for (let i = 0; i < 1400; i++) { g.fillStyle = `rgba(${90 + r() * 60},${60 + r() * 40},${40 + r() * 30},${0.04 + r() * 0.1})`; g.beginPath(); g.ellipse(r() * N, r() * N, 1 + r() * 5, 1 + r() * 3, r() * 3, 0, 7); g.fill(); }
+  return tex(c, true); }
+function paintWood() { const c = cv(128, 256), g = c.getContext('2d')!, r = R(5); g.fillStyle = '#ffffff'; g.fillRect(0, 0, 128, 256);
+  for (let k = 0; k < 4; k++) { g.fillStyle = `rgba(80,40,20,${0.05 + r() * 0.12})`; g.fillRect(k * 32, 0, 32, 256); g.strokeStyle = 'rgba(40,20,12,.6)'; g.lineWidth = 3; g.beginPath(); g.moveTo(k * 32, 0); g.lineTo(k * 32, 256); g.stroke();
+    for (let l = 0; l < 6; l++) { g.strokeStyle = 'rgba(60,30,16,.18)'; g.lineWidth = 1.5; g.beginPath(); const x = k * 32 + 4 + r() * 24; g.moveTo(x, 0); g.bezierCurveTo(x + 6, 80, x - 6, 160, x + 3, 256); g.stroke(); } }
+  return tex(c, true); }
+/** the THALES name plank painted on the press doors */
+function paintTag() { const c = cv(512, 160), g = c.getContext('2d')!; g.fillStyle = '#f4ead6'; g.fillRect(0, 0, 512, 160);
+  g.lineWidth = 14; g.strokeStyle = '#c8432a'; g.strokeRect(14, 14, 484, 132); g.lineWidth = 6; g.strokeStyle = INK; g.strokeRect(3, 3, 506, 154);
+  g.fillStyle = '#b2391f'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `900 96px ${FONT}`; g.fillText('THALES', 256, 86);
+  return tex(c); }
+function paintSign(kind: number) { const c = cv(256, 128), g = c.getContext('2d')!; g.fillStyle = '#e8d2a8'; g.fillRect(0, 0, 256, 128); g.lineWidth = 8; g.strokeStyle = INK; g.strokeRect(4, 4, 248, 120);
+  // painted amphora + olive sprig pictogram (a press house sign without words)
+  g.fillStyle = ['#c8602e', '#2f6f86', '#7aa04a', '#e8b040', '#8a3a5a', '#5b7fb5'][kind % 6]; g.beginPath(); g.ellipse(90, 70, 26, 34, 0, 0, 7); g.fill(); g.fillRect(80, 20, 20, 22); g.lineWidth = 4; g.strokeStyle = INK; g.beginPath(); g.ellipse(90, 70, 26, 34, 0, 0, 7); g.stroke();
+  g.strokeStyle = '#4a6a2a'; g.lineWidth = 6; g.beginPath(); g.moveTo(140, 90); g.quadraticCurveTo(180, 50, 220, 40); g.stroke();
+  for (let k = 0; k < 4; k++) { g.fillStyle = '#6a8a3a'; g.beginPath(); g.ellipse(155 + k * 18, 70 - k * 8, 12, 5, -0.6, 0, 7); g.fill(); g.fillStyle = '#3a2a4a'; g.beginPath(); g.arc(160 + k * 18, 84 - k * 8, 5, 0, 7); g.fill(); }
+  return tex(c); }
+
+// ---------------- static town ----------------
+function pressHouse(b: Build, x: number, i: number) {
+  const z = PRESS_Z, w = PRESS_W, d = PRESS_D, h = PRESS_H + (i % 2) * 0.35, wall = ['#f2e8d8', '#eadcc4', '#f4ecdc', '#e8d6bc'][i % 4];
+  b.box('stucco', wall, [x, h / 2, z - d / 2], [w, h, d], undefined, 2);
+  b.box('col', '#c9b28e', [x, 0.2, z + 0.02], [w + 0.08, 0.4, 0.1]);                    // plinth
+  b.add('tile', PRISM, '#c4643a', [x, h, z - d / 2], [w + 0.5, 1.2, d + 0.5], [0, Math.PI / 2, 0], 1);   // pitched roof (ridge along z)
+  b.box('tile', '#b85a32', [x, h + 0.05, z + 0.25], [w + 0.5, 0.12, 0.5]);
+  // door: dark opening, wooden frame + leaf half open, lintel
+  b.box('col', '#3a2622', [x, DOOR_H / 2, z + 0.01], [DOOR_W, DOOR_H, 0.06]);
+  for (const s of [-1, 1]) b.box('wood', '#8a5a32', [x + s * (DOOR_W / 2 + 0.1), DOOR_H / 2, z + 0.08], [0.2, DOOR_H + 0.1, 0.18]);
+  b.box('wood', '#7a4a2a', [x, DOOR_H + 0.12, z + 0.1], [DOOR_W + 0.6, 0.24, 0.22]);
+  b.box('wood', '#9a6a3a', [x - DOOR_W / 2 + 0.05, DOOR_H / 2, z + 0.42], [0.1, DOOR_H - 0.1, 0.78], [0, 0.1, 0]);
+  // small window + shutters
+  const wx = x + (i % 2 ? -1.6 : 1.6);
+  b.box('col', '#2a2430', [wx, 1.75, z + 0.01], [0.7, 0.8, 0.05]);
+  for (const s of [-1, 1]) b.box('wood', ['#2f6f86', '#5b7fb5', '#2f7f86'][i % 3], [wx + s * 0.55, 1.75, z + 0.05], [0.36, 0.86, 0.06]);
+  // the press itself out front: stone basin + upright + beam + weight stone (reads as "olive press")
+  const px = x + (i % 2 ? 1.6 : -1.6), pz = z + 1.3;
+  b.add('stone', CYL, '#b8ae9c', [px, 0.35, pz], [0.85, 0.7, 0.85]); b.add('col', CYL, '#6a5a4a', [px, 0.71, pz], [0.65, 0.04, 0.65]);
+  b.add('stone', CYL, '#a89e8c', [px, 0.95, pz], [0.45, 0.4, 0.45], [Math.PI / 2, 0, 0]);
+  b.box('wood', '#7a4a2a', [px - 0.95, 1.1, pz], [0.18, 2.2, 0.18]);
+  b.box('wood', '#8a5a32', [px - 0.1, 1.75, pz], [2.2, 0.16, 0.16], [0, 0, -0.08]);
+  // amphorae by the wall
+  for (let k = 0; k < 3; k++) { const ax = x + (i % 2 ? -2.1 : 2.1) + (k - 1) * 0.0, az = z + 0.35 + k * 0.42; b.add('col', SPH, '#c8602e', [ax, 0.38, az], [0.2, 0.34, 0.2]); b.add('col', CYL, '#b8542a', [ax, 0.76, az], [0.07, 0.12, 0.07]); }
+}
+function house(b: Build) {
+  const {x, z, w, d, h} = HOUSE;
+  b.box('stucco', '#f4ecdc', [x, h / 2, z], [w, h, d], undefined, 2);
+  b.box('col', '#d8c8a8', [x, h + 0.18, z], [w + 0.2, 0.12, d + 0.2]);                // flat roof slab
+  for (const [px, pz, sx, sz] of [[0, d / 2, w + 0.2, 0.2], [0, -d / 2, w + 0.2, 0.2], [w / 2, 0, 0.2, d + 0.2], [-w / 2, 0, 0.2, d + 0.2]] as [number, number, number, number][])
+    b.box('stucco', '#efe4d0', [x + px, h + 0.45, z + pz], [sx, 0.55, sz], undefined, 2);   // parapet
+  b.box('col', '#3a2622', [x + 0.8, 1.1, z + d / 2 + 0.01], [1.3, 2.2, 0.06]);
+  b.box('wood', '#2f6f86', [x + 0.8, 1.1, z + d / 2 + 0.05], [1.15, 2.05, 0.06]);
+  b.box('wood', '#7a4a2a', [x + 0.8, 2.3, z + d / 2 + 0.1], [1.8, 0.2, 0.2]);
+  b.box('col', '#c9b28e', [x + 0.8, 0.07, z + d / 2 + 0.45], [1.8, 0.14, 0.8]);           // doorstep
+  b.box('col', '#2a2430', [x - 1.6, 1.8, z + d / 2 + 0.01], [0.7, 0.8, 0.05]);
+  // ladder to the roof
+  for (const s of [-0.25, 0.25]) b.box('wood', '#8a5a32', [x + w / 2 + 0.25, (h + 0.9) / 2, z + 1.2 + s], [0.08, h + 0.9, 0.08], [0, 0, -0.12]);
+  for (let k = 0; k < 8; k++) b.box('wood', '#8a5a32', [x + w / 2 + 0.25 + 0.05 - k * 0.055, 0.35 + k * 0.45, z + 1.2], [0.06, 0.06, 0.55]);
+  // roof furniture: stool, scroll basket, a small table with a bronze bowl + scrolls (the stargazer's corner)
+  const [rx, ry, rz] = ROOF_SPOT;
+  b.box('wood', '#8a5a32', [rx + 0.95, ry + 0.36, rz + 0.2], [0.7, 0.06, 0.5]); for (const [a, c] of [[-0.3, -0.2], [0.3, -0.2], [-0.3, 0.2], [0.3, 0.2]]) b.box('wood', '#6a3a22', [rx + 0.95 + a, ry + 0.17, rz + 0.2 + c], [0.05, 0.34, 0.05]);
+  b.add('col', CYL, '#e8dcc0', [rx + 0.85, ry + 0.43, rz + 0.15], [0.05, 0.42, 0.05], [0, 0, Math.PI / 2]); b.add('col', CYL, '#e8dcc0', [rx + 1.05, ry + 0.43, rz + 0.3], [0.05, 0.36, 0.05], [0, 0.4, Math.PI / 2]);
+  b.add('col', SPH, '#c8932a', [rx + 1.15, ry + 0.43, rz + 0.05], [0.12, 0.06, 0.12]);
+  // potted plants on the doorstep
+  for (const s of [-1, 1]) { b.add('col', CYL, '#c8602e', [x + 0.8 + s * 1.2, 0.3, z + d / 2 + 0.4], [0.22, 0.6, 0.22]); b.add('leaf', BLOB, '#5a8a3a', [x + 0.8 + s * 1.2, 0.8, z + d / 2 + 0.4], [0.32, 0.36, 0.32]); }
+}
+function agora(b: Build) {
+  // stoa colonnade at the back
+  for (let x = 23; x <= 47; x += 2.4) { b.add('stucco', CYL, '#f2ead8', [x, 2.2, STOA_Z], [0.28, 4.4, 0.28]); b.box('stucco', '#ece2ce', [x, 0.12, STOA_Z], [0.75, 0.24, 0.75]); b.box('stucco', '#ece2ce', [x, 4.45, STOA_Z], [0.7, 0.2, 0.7]); }
+  b.box('stucco', '#efe6d2', [35, 4.85, STOA_Z - 1.2], [26, 0.6, 3.2]); b.add('tile', PRISM, '#c4643a', [35, 5.15, STOA_Z - 1.2], [3.8, 1.0, 26.6], [0, Math.PI / 2, 0]);
+  b.box('stucco', '#e6d8bc', [35, 2.4, STOA_Z - 2.6], [26, 4.8, 0.3], undefined, 2);
+  // fountain
+  const [fx, , fz] = FOUNTAIN; b.add('stone', CYL, '#c4baa8', [fx, 0.3, fz], [1.3, 0.6, 1.3]); b.add('col', CYL, '#4f8fb0', [fx, 0.58, fz], [1.12, 0.04, 1.12]);
+  b.add('stone', TAPER, '#b8ae9c', [fx, 1.1, fz], [0.22, 1.1, 0.22]); b.add('stone', CYL, '#c4baa8', [fx, 1.7, fz], [0.5, 0.14, 0.5]);
+  // stalls: counter, posts, goods (the awning cloth is its own striped material)
+  STALLS.forEach((s, i) => { const [x, , z] = s.p, f = z > 0 ? -1 : 1;
+    b.box('wood', '#9a6a3a', [x, 0.5, z], [3.0, 1.0, 1.1]); b.box('wood', '#7a4a2a', [x, 1.02, z], [3.2, 0.08, 1.3]);
+    for (const a of [-1.45, 1.45]) for (const c of [-0.5, 0.9]) b.box('wood', '#6a3a22', [x + a, 1.25, z + c * f], [0.1, 2.5, 0.1]);
+    for (let k = 0; k < 5; k++) { const gx = x - 1.1 + k * 0.55;
+      if (s.goods === 'jars') { b.add('col', SPH, ['#c8602e', '#b85a32', '#d8743a'][k % 3], [gx, 1.3, z], [0.17, 0.26, 0.17]); b.add('col', CYL, '#a84a2a', [gx, 1.58, z], [0.06, 0.1, 0.06]); }
+      else if (s.goods === 'fish') b.add('col', SPH, ['#9ab0c0', '#b8c4cc'][k % 2], [gx, 1.12, z], [0.24, 0.06, 0.09], [0, 0.4 * (k % 2 ? 1 : -1), 0]);
+      else if (s.goods === 'bread') b.add('col', SPH, '#d8a04a', [gx, 1.14, z], [0.2, 0.1, 0.14]);
+      else b.box('col', ['#c8432a', '#2f6f86', '#e8b040', '#7aa04a', '#8a3a5a'][k], [gx, 1.14, z], [0.45, 0.14, 0.7]); } });
+  // potted cypress + low wall around the square
+  for (const [x, z] of [[24, 8.5], [46, 8.5], [24, -8], [46, -8]]) { b.add('col', CYL, '#c8602e', [x, 0.35, z], [0.35, 0.7, 0.35]); b.add('leaf', BLOB, '#3f6a3a', [x, 2.0, z], [0.55, 1.6, 0.55]); }
+}
+function lane(b: Build) {
+  PRESS_X.forEach((x, i) => pressHouse(b, x, i));
+  // filler houses between / beyond the presses so the lane reads as a street
+  for (const x of [-21, 21]) { b.box('stucco', '#efe2cc', [x, 1.8, PRESS_Z - 3], [5, 3.6, 6], undefined, 2); b.add('tile', PRISM, '#c4643a', [x, 3.6, PRESS_Z - 3], [5.5, 1.2, 6.5], [0, Math.PI / 2, 0]); }
+  // near side: low whitewashed wall + houses (seen in reverse angles)
+  b.box('stucco', '#f0e6d4', [0, 0.65, NEAR_Z + 0.25], [36, 1.3, 0.5], undefined, 2); b.box('col', '#d8c8a8', [0, 1.33, NEAR_Z + 0.25], [36.2, 0.1, 0.6]);
+  for (const x of [-12, -6, 6, 12]) { b.add('col', CYL, '#c8602e', [x, 1.6, NEAR_Z + 0.25], [0.2, 0.4, 0.2]); b.add('leaf', BLOB, '#5a8a3a', [x, 2.0, NEAR_Z + 0.25], [0.3, 0.3, 0.3]); }
+}
+function ground(b: Build) {
+  b.box('dirt', '#d2b48a', [-10, -0.06, 0], [260, 0.12, 200], undefined, 4);
+  b.box('pave', '#e0cfb2', [0, -0.0, 3.2], [40, 0.02, 11.4], undefined, 3);          // the press lane
+  b.box('pave', '#e6d6ba', [35, -0.0, -0.8], [26, 0.02, 18.5], undefined, 3);         // agora
+  b.box('pave', '#d8c6a6', [-25, -0.0, 1.8], [12, 0.02, 4.2], undefined, 3);           // in front of the house
+  b.box('dirt', '#c8a67a', [-52, -0.005, 3], [36, 0.02, 3.2], undefined, 3);            // grove path
+  // stone field walls along the grove
+  for (const z of [GROVE_Z0, GROVE_Z1]) for (let x = -74; x < -38; x += 1.2) b.add('stone', BLOB, ['#b8ae9c', '#a89e8c', '#c4baa8'][Math.abs(Math.round(x * 3)) % 3], [x, 0.3, z], [0.62, 0.38, 0.45]);
+}
+const GROVE_Z0 = -31, GROVE_Z1 = 15;
+function hills(b: Build) {
+  const r = R(41);
+  for (let i = 0; i < 26; i++) { const a = -1.2 + i * 0.1 + r() * 0.05, d = 110 + r() * 40, x = Math.sin(a) * d - 10, z = -Math.cos(a) * d;
+    b.add('hill', BLOB, ['#b8a070', '#a89868', '#c4ac7a'][i % 3], [x, -4, z], [22 + r() * 16, 14 + r() * 14, 16 + r() * 8]); }
+  for (let i = 0; i < 12; i++) { const x = -110 + i * 12 + r() * 4, z = -70 - r() * 10; b.add('hill', BLOB, '#a8a070', [x, -2, z], [14 + r() * 6, 8 + r() * 5, 10]); }
+  // cypress silhouettes on the near hills
+  for (let i = 0; i < 18; i++) { const x = -90 + r() * 150, z = -48 - r() * 20; b.add('leaf', BLOB, '#3f5a3a', [x, 3.5, z], [0.9, 4, 0.9]); }
+}
+
+// ---------------- olive trees (static trunks + animated canopies / olives) ----------------
+type Blob = {p: V3; s: V3; tree: number; d: number};
+function treeTrunks(b: Build) {
+  const blobs: Blob[] = [], olives: Blob[] = [];
+  TREES.forEach(([x, z, k, seed], ti) => { const r = R(seed + 3);
+    // gnarled split trunk: two leaning tapered limbs + root flare, then 4-5 branches
+    b.add('bark', TAPER, '#7a6a5a', [x, 0.55 * k, z], [0.32 * k, 1.1 * k, 0.32 * k], [0, 0, (r() - 0.5) * 0.2]);
+    b.add('bark', CYL, '#6a5a4a', [x, 0.06, z], [0.5 * k, 0.12, 0.5 * k]);
+    const tops: V3[] = [];
+    for (let j = 0; j < 5; j++) { const a = j * 1.3 + r() * 0.8, lean = 0.45 + r() * 0.35, len = (1.0 + r() * 0.7) * k;
+      const bx = x + Math.sin(a) * Math.sin(lean) * len / 2, bz = z + Math.cos(a) * Math.sin(lean) * len / 2, by = 1.05 * k + Math.cos(lean) * len / 2;
+      b.add('bark', TAPER, '#7a6a5a', [bx, by, bz], [0.1 * k, len, 0.1 * k], [Math.cos(a) * lean, 0, -Math.sin(a) * lean]);
+      const tp: V3 = [x + Math.sin(a) * Math.sin(lean) * len, 1.05 * k + Math.cos(lean) * len, z + Math.cos(a) * Math.sin(lean) * len]; tops.push(tp);
+      for (let q = 0; q < 2; q++) { const a2 = a + (q - 0.5) * 1.2, l2 = 0.6 * k; b.add('bark', TAPER, '#8a7a68', [tp[0] + Math.sin(a2) * l2 * 0.3, tp[1] + l2 * 0.4, tp[2] + Math.cos(a2) * l2 * 0.3], [0.05 * k, l2, 0.05 * k], [Math.cos(a2) * 0.6, 0, -Math.sin(a2) * 0.6]); } }
+    const d = (x - TREES[0][0]) / -40 * 0.5 + r() * 0.25;   // burst order: from the lane side outward
+    for (const t of tops) { blobs.push({p: [t[0], t[1] + 0.3 * k, t[2]], s: [0.78 * k, 0.55 * k, 0.78 * k], tree: ti, d});
+      for (let o = 0; o < 6; o++) { const a = r() * 6.28, e = (r() - 0.3) * 1.2; olives.push({p: [t[0] + Math.cos(a) * Math.cos(e) * 0.95 * k, t[1] + 0.35 * k + Math.sin(e) * 0.7 * k, t[2] + Math.sin(a) * Math.cos(e) * 0.95 * k], s: [0.085, 0.11, 0.085], tree: ti, d}); } }
+    blobs.push({p: [x, 1.05 * k + 1.15 * k, z], s: [0.95 * k, 0.65 * k, 0.95 * k], tree: ti, d});
+  });
+  return {blobs, olives};
+}
+
+const _o = new THREE.Object3D();
+function setInst(m: THREE.InstancedMesh, list: Blob[], k: (b: Blob) => number) {
+  list.forEach((b, i) => { const s = k(b); _o.position.set(...b.p); _o.scale.set(b.s[0] * s + 1e-4, b.s[1] * s + 1e-4, b.s[2] * s + 1e-4); _o.updateMatrix(); m.setMatrixAt(i, _o.matrix); });
+  m.instanceMatrix.needsUpdate = true;
+}
+
+// ---------------- sky ----------------
+const SKY_DAY = ['#3f7fcf', '#8ab8e6', '#e4eef2'], SKY_WINTER = ['#6a88b0', '#a8bcd0', '#e2e6e8'], SKY_GOLD = ['#3f52b0', '#c48aa8', '#ffc884'], SKY_NIGHT = ['#070b26', '#16205a', '#33407a'];
+const skyMat = () => new THREE.ShaderMaterial({side: THREE.BackSide, depthWrite: false, fog: false,
+  uniforms: {cTop: {value: new THREE.Color()}, cMid: {value: new THREE.Color()}, cBot: {value: new THREE.Color()}},
+  vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }',
+  fragmentShader: 'uniform vec3 cTop; uniform vec3 cMid; uniform vec3 cBot; varying vec3 vP; void main(){ float h = clamp(vP.y,0.,1.); vec3 c = mix(cBot, cMid, smoothstep(0.0,0.22,h)); c = mix(c, cTop, smoothstep(0.18,0.75,h)); gl_FragColor = vec4(c,1.); }'});
+function paintClouds() { const c = cv(2048, 256), g = c.getContext('2d')!, r = R(12); g.clearRect(0, 0, 2048, 256);
+  for (let i = 0; i < 26; i++) { const x = r() * 2048, y = 60 + r() * 130, s = 0.6 + r() * 1.3; g.fillStyle = 'rgba(255,255,255,.92)';
+    for (let k = 0; k < 6; k++) { g.beginPath(); g.ellipse(x + k * 30 * s, y - Math.sin(k / 5 * Math.PI) * 16 * s, 40 * s, 22 * s, 0, 0, 7); g.fill(); }
+    g.fillStyle = 'rgba(170,180,215,.45)'; g.fillRect(x - 36 * s, y + 8 * s, 220 * s, 9 * s); }
+  return tex(c, true); }
+/** olive-branch constellation: a stem + leaf pairs + olives as stars (local coords, ~1 unit = 1 m at the given scale) */
+const CONSTEL: {pts: [number, number][]; lines: [number, number][]} = (() => {
+  const pts: [number, number][] = [], lines: [number, number][] = [];
+  for (let i = 0; i <= 6; i++) pts.push([-1 + i * 0.36, -0.55 + Math.sin(i * 0.5) * 0.35]);
+  for (let i = 0; i < 6; i++) lines.push([i, i + 1]);
+  for (let i = 1; i <= 5; i++) { const [x, y] = pts[i]; for (const s of [-1, 1]) { pts.push([x + 0.12, y + s * 0.32]); lines.push([i, pts.length - 1]); } }
+  for (const i of [2, 4]) { const [x, y] = pts[i]; pts.push([x + 0.05, y - 0.2]); lines.push([i, pts.length - 1]); }
+  return {pts, lines};
+})();
+
+// ---------------- materials (shared) ----------------
+function useGreekMats() {
+  return useMemo(() => {
+    const tagTex = paintTag();
+    return {
+      col: toon({vertexColors: true}), stucco: toon({vertexColors: true, map: paintStucco()}), tile: toon({vertexColors: true, map: paintTiles()}),
+      pave: toon({vertexColors: true, map: paintPaving()}), dirt: toon({vertexColors: true, map: paintDirt()}), wood: toon({vertexColors: true, map: paintWood()}),
+      stone: toon({vertexColors: true}), bark: toon({vertexColors: true}), leaf: toon({vertexColors: true}), hill: toon({vertexColors: true}),
+      canopy: toon({color: '#6f8f4a'}), olive: toon({color: '#3a2a4a'}, 0.6), gold: toon({color: '#f2b234'}, 1.5), chest: toon({vertexColors: true, map: paintWood()}),
+      tag: new THREE.MeshToonMaterial({map: tagTex}), signs: PRESS_X.map((_, i) => toon({map: paintSign(i)})),
+      awn: STALLS.map((s) => { const c = cv(256, 64), g = c.getContext('2d')!; for (let k = 0; k < 8; k++) { g.fillStyle = k % 2 ? s.awn[1] : lookHex(s.awn[0]); g.fillRect(k * 32, 0, 32, 64); } g.fillStyle = INK; g.fillRect(0, 58, 256, 6); return toon({map: tex(c), side: THREE.DoubleSide}); }),
+      glow: new THREE.MeshBasicMaterial({color: '#ffd490', transparent: true, opacity: 0.0, depthWrite: false, blending: THREE.AdditiveBlending, fog: false}),
+      flame: new THREE.MeshBasicMaterial({color: new THREE.Color(2.2, 1.5, 0.6), fog: false}),
+    };
+  }, []);
+}
+export type GreekMats = ReturnType<typeof useGreekMats>;
+export const useGreek = useGreekMats;
+
+// ---------------- the town (static, built once) ----------------
+export const GreekTown: React.FC<{m: GreekMats; f: number; tod: Tod; mood: number; th: GreekThings}> = ({m, tod, mood, th}) => {
+  const built = useMemo(() => {
+    const b = new Build(); lane(b); house(b); agora(b); ground(b); hills(b);
+    const {blobs, olives} = treeTrunks(b);
+    const out: THREE.Mesh[] = [];
+    for (const [k, list] of Object.entries(b.B)) { const geo = mergeGeometries(list)!; const mesh = new THREE.Mesh(geo, (m as any)[k]); mesh.castShadow = !['dirt', 'pave', 'hill'].includes(k); mesh.receiveShadow = true; mesh.frustumCulled = false; out.push(mesh); }
+    const can = new THREE.InstancedMesh(BLOB, m.canopy, blobs.length), oli = new THREE.InstancedMesh(SPH, m.olive, olives.length);
+    can.castShadow = true; can.receiveShadow = true; oli.castShadow = false; can.frustumCulled = oli.frustumCulled = false;
+    // per-instance leaf tones
+    const cc = new THREE.Color(); blobs.forEach((bl, i) => { cc.copy(lookColor(['#6f8f4a', '#7f9a52', '#5f8044', '#8aa060'][i % 4])); can.setColorAt(i, cc); }); can.instanceColor!.needsUpdate = true;
+    // sky dome + clouds band + sea
+    const sky = new THREE.Mesh(new THREE.SphereGeometry(220, 32, 16), skyMat()); sky.renderOrder = -10;
+    const clouds = new THREE.Mesh(new THREE.CylinderGeometry(200, 200, 60, 48, 1, true), new THREE.MeshBasicMaterial({map: paintClouds(), transparent: true, side: THREE.BackSide, fog: false, depthWrite: false}));
+    (clouds.material as THREE.MeshBasicMaterial).map!.repeat.set(2, 1); clouds.position.y = 48; clouds.renderOrder = -9;
+    const sea = new THREE.Mesh(new THREE.PlaneGeometry(600, 120), toon({color: '#3f7f9a'})); sea.rotation.x = -Math.PI / 2; sea.position.set(0, -0.5, -150);
+    // stars: random points on the upper dome + the constellation
+    const r = R(99), N = 900, sp = new Float32Array(N * 3); for (let i = 0; i < N; i++) { const a = r() * 6.283, e = Math.asin(0.08 + r() * 0.92); sp.set([Math.cos(a) * Math.cos(e) * 200, Math.sin(e) * 200, Math.sin(a) * Math.cos(e) * 200], i * 3); }
+    const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(sp, 3));
+    const stars = new THREE.Points(sg, new THREE.PointsMaterial({color: '#fff6e0', size: 1.4, sizeAttenuation: false, transparent: true, opacity: 0, fog: false, depthWrite: false}));
+    return {out, can, oli, blobs, olives, sky, clouds, sea, stars};
+  }, [m]);
+  // season + sky colours
+  const w = th.winter ?? 0, bloom = th.bloom ?? 0, ol = th.olives ?? 0;
+  setInst(built.can, built.blobs, (b) => pop(cl((bloom - b.d * 0.6) / 0.35)));
+  setInst(built.oli, built.olives, (b) => pop(cl((ol - b.d * 0.5) / 0.3)) * (bloom > 0.05 ? 1 : 0));
+  (m.hill.color as THREE.Color).set('#ffffff').lerp(new THREE.Color('#e6d0b0'), w).lerp(new THREE.Color('#d8f0b8'), (1 - w) * 0.35);
+  const base = tod === 'golden' ? SKY_GOLD : w > 0.5 ? SKY_WINTER : SKY_DAY, U = (built.sky.material as THREE.ShaderMaterial).uniforms;
+  (['cTop', 'cMid', 'cBot'] as const).forEach((k, i) => U[k].value.set(base[i]).lerp(new THREE.Color(SKY_NIGHT[i]), mood));
+  (built.clouds.material as THREE.MeshBasicMaterial).opacity = (1 - mood) * (w > 0.5 ? 0.95 : 0.85); (built.clouds.material as THREE.MeshBasicMaterial).color.set(tod === 'golden' ? '#ffd8c0' : '#ffffff').lerp(new THREE.Color('#40507a'), mood);
+  (built.stars.material as THREE.PointsMaterial).opacity = th.stars ?? 0;
+  return <group>
+    {built.out.map((o, i) => <primitive key={i} object={o} />)}
+    <primitive object={built.can} /><primitive object={built.oli} />
+    <primitive object={built.sky} /><primitive object={built.clouds} /><primitive object={built.sea} /><primitive object={built.stars} />
+    {PRESS_X.map((x, i) => <mesh key={'s' + i} geometry={PLANE} material={m.signs[i]} position={[x + (i % 2 ? 1.0 : -1.0), DOOR_H + 0.62, PRESS_Z + 0.05]} scale={[0.95, 0.48, 1]} />)}
+    {STALLS.map((s, i) => { const f = s.p[2] > 0 ? -1 : 1; return <mesh key={'a' + i} geometry={PLANE} material={m.awn[i]} position={[s.p[0], 2.45, s.p[2] + 0.2 * f]} rotation={[-Math.PI / 2 + 0.28 * f, 0, 0]} scale={[3.4, 1.9, 1]} />; })}
+    <Tags m={m} tags={th.tags ?? []} />
+    <Constellation k={th.constel ?? 0} />
+  </group>;
+};
+const PLANE = new THREE.PlaneGeometry(1, 1);
+
+/** THALES name planks: pop (overshoot scale + small swing) when the tag's frame counter passes 0 */
+const Tags: React.FC<{m: GreekMats; tags: number[]}> = ({m, tags}) => <>{tags.map((lf, i) => { if (lf < 0 || i >= PRESS_X.length) return null;
+  const s = pop(lf / 8), sw = Math.sin(lf * 0.5) * Math.exp(-lf / 10) * 0.12, p = tagOf(i);
+  return <mesh key={i} geometry={PLANE} material={m.tag} position={p} rotation={[0, 0, sw]} scale={[1.7 * s, 0.53 * s, 1]} />; })}</>;
+
+/** the olive-branch constellation, high in the sky above the house (toward -z), lines draw in with k */
+const CPOS = new THREE.Vector3(-24, 40, -46), CSCALE = 11;
+const cMats = (() => ({line: new THREE.LineBasicMaterial({color: '#ffe8b0', transparent: true, opacity: 0, fog: false, depthWrite: false}),
+  star: new THREE.MeshBasicMaterial({color: new THREE.Color(2.4, 2.1, 1.5), transparent: true, opacity: 0, fog: false, depthWrite: false})}))();
+const Constellation: React.FC<{k: number}> = ({k}) => {
+  const geo = useMemo(() => { const g = new THREE.BufferGeometry(), a = new Float32Array(CONSTEL.lines.length * 6); g.setAttribute('position', new THREE.BufferAttribute(a, 3)); return g; }, []);
+  if (k <= 0) return null;
+  const n = CONSTEL.lines.length, a = geo.attributes.position.array as Float32Array;
+  CONSTEL.lines.forEach(([i, j], li) => { const u = cl(k * n * 1.2 - li * 1.0), p = CONSTEL.pts[i], q = CONSTEL.pts[j];
+    a.set([p[0], p[1], 0, p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u, 0], li * 6); });
+  geo.attributes.position.needsUpdate = true; cMats.line.opacity = cl(k * 3) * 0.85; cMats.star.opacity = cl(k * 4);
+  return <group position={CPOS} scale={CSCALE} rotation={[0.35, 0, 0]}>
+    <lineSegments geometry={geo} material={cMats.line} />
+    {CONSTEL.pts.map((p, i) => <mesh key={i} geometry={SPHS} material={cMats.star} position={[p[0], p[1], 0]} scale={i < 7 ? 0.035 : 0.05} />)}
+  </group>;
+};
+const SPHS = new THREE.SphereGeometry(1, 8, 6);
+export const CONSTEL_POS = CPOS;
+
+/** story props: coins (gold discs, stacked or a loose handful), chests (lid opens, gold heap rises), olive piles / full baskets */
+const COIN = new THREE.CylinderGeometry(0.06, 0.06, 0.018, 16);
+export const GreekProps: React.FC<{m: GreekMats; th: GreekThings; mood: number}> = ({m, th, mood}) => <>
+  {(th.coins ?? []).filter((c) => c.p[1] > 0.5).map((c, i) => <group key={'b' + i} position={[c.p[0], 0, c.p[2]]}>
+    <mesh geometry={CYL} material={m.wood} position={[0, (c.p[1] - 0.04) / 2, 0]} scale={[0.32, c.p[1] - 0.04, 0.32]} castShadow receiveShadow />
+    <mesh geometry={CYL} material={m.stone} position={[0, c.p[1] - 0.02, 0]} scale={[0.26, 0.05, 0.26]} /></group>)}
+  {(th.coins ?? []).map((c, i) => <group key={'c' + i} position={c.p}>{Array.from({length: c.n}).map((_, k) => { const sp = c.spread ?? 0, a = k * 2.4;
+    return <mesh key={k} geometry={COIN} material={m.gold} position={[Math.cos(a) * sp * Math.sqrt(k / c.n), sp ? 0.01 * (k % 3) : k * 0.02, Math.sin(a) * sp * Math.sqrt(k / c.n)]} rotation={[sp ? 0.3 * Math.sin(k) : 0, 0, sp ? 0.25 * Math.cos(k * 1.7) : 0]} castShadow />; })}</group>)}
+  {(th.chests ?? []).map((c, i) => { const s = c.s ?? 1, o = c.open ?? 0, fl = c.fill ?? 0;
+    return <group key={'h' + i} position={c.p} rotation={[0, c.ry ?? 0, 0]} scale={s}>
+      <mesh geometry={BOX} material={m.wood} position={[0, 0.25, 0]} scale={[0.9, 0.5, 0.55]} castShadow receiveShadow />
+      <mesh geometry={BOX} material={m.gold} position={[0, 0.25, 0.28]} scale={[0.92, 0.07, 0.02]} />
+      <mesh geometry={BOX} material={m.gold} position={[0, 0.3, 0.285]} scale={[0.1, 0.12, 0.02]} />
+      <group position={[0, 0.5, -0.27]} rotation={[-o * 1.9, 0, 0]}><mesh geometry={BOX} material={m.wood} position={[0, 0.05, 0.275]} scale={[0.92, 0.1, 0.56]} castShadow /></group>
+      {fl > 0 && <mesh geometry={SPH} material={m.gold} position={[0, 0.45 + 0.05 * fl, 0]} scale={[0.4, 0.14 * fl + 0.01, 0.22]} />}
+      {fl > 0 && Array.from({length: 7}).map((_, k) => <mesh key={k} geometry={COIN} material={m.gold} position={[-0.3 + k * 0.1, 0.5 + 0.1 * fl + 0.03 * Math.sin(k * 2), 0.05 * Math.cos(k * 3)]} rotation={[0.6 * Math.sin(k), 0, 0.5 * Math.cos(k)]} />)}
+    </group>; })}
+  {(th.piles ?? []).map((p, i) => <group key={'p' + i} position={p.p} scale={p.s}>
+    <mesh geometry={CYL} material={m.wood} position={[0, 0.2, 0]} scale={[0.32, 0.4, 0.32]} castShadow />
+    <mesh geometry={SPH} material={m.olive} position={[0, 0.4, 0]} scale={[0.3, 0.12, 0.3]} />
+  </group>)}
+  {/* oil lamps: flame + glow, lit with the night */}
+  <LampGlows m={m} k={th.lamps ?? mood} />
+</>;
+const LampGlows: React.FC<{m: GreekMats; k: number}> = ({m, k}) => { if (k < 0.02) return null; m.glow.opacity = 0.55 * k;
+  return <>{GREEK_LAMPS.map((p, i) => <group key={i} position={p}><mesh geometry={SPHS} material={m.flame} scale={[0.05, 0.09, 0.05]} /><mesh geometry={SPHS} material={m.glow} scale={0.6} /></group>)}</>; };
