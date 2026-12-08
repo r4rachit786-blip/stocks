@@ -21,7 +21,7 @@ const walk = (keys: Key[], lf: number): V3 => { const [x, z] = pathAt(keys, lf);
 
 export function stage(f: number): Stage {
   const s = shotAt(f), lf = s.lf, n = s.name, P: PersonP[] = [];
-  const th: GreekThings = {winter: WINTER(f), bloom: 0, olives: 0, tags: [], coins: [], chests: [], piles: [], stars: 0, constel: 0, lamps: MOOD(f) > 0.5 ? 1 : 0};
+  const th: GreekThings = {winter: WINTER(f), bloom: 0, olives: 0, tags: [], coins: [], chests: [], piles: [], stars: 0, constel: 0, lamps: MOOD(f) > 0.5 ? 1 : ['sundown', 'laugh', 'home'].includes(n) ? 0.6 : 0};
   const tagged = () => { th.tags = tagsAt(f); };
   const allTags = () => { th.tags = PRESS_X.map(() => 999); };
   const spring = () => { th.bloom = 1; th.olives = 1; };
@@ -41,7 +41,7 @@ export function stage(f: number): Stage {
       break;
     // 8.16 And Thales is a philosopher, famous for one thing: being broke.
     case 'broke':
-      P.push({who: 'thales', p: [DOORSTEP[0], 0.14, DOORSTEP[2] + 0.25], ...seq(lf, [[0, 'think', 'neutral'], [W('broke', 'famous'), 'idle', 'happy'], [W('broke', 'broke') - 3, 'shrug', 'fake']]), gaze: 'cam'});
+      P.push({who: 'thales', p: [DOORSTEP[0], 0, DOORSTEP[2] + 0.75], ...seq(lf, [[0, 'think', 'neutral'], [W('broke', 'famous'), 'idle', 'happy'], [W('broke', 'broke') - 3, 'shrug', 'fake']]), gaze: 'cam'});
       th.coins!.push({p: [DOORSTEP[0] + 0.9, 0.16, DOORSTEP[2] + 0.4], n: 1});
       break;
     // 11.46 So when he walks into town and starts handing out coins, everyone stops.
@@ -50,7 +50,7 @@ export function stage(f: number): Stage {
       P.push({who: 'thales', p: walk([[0, 25.5, 3.0], [hand, 30.8, 2.0]], lf), ...seq(lf, [[0, 'walk', 'happy'], [hand, 'present', 'smug']]), gaze: [32.4, 1.1, 1.6]});
       P.push({who: 'farmer1', p: [32.3, 0, 1.4], basket: true, ...seq(lf, [[0, 'idle', 'neutral'], [hand + 6, 'present', 'surprised'], [stop, 'idle', 'shock']])});
       P.push({who: 'mocker', p: [36.8, 0, 3.6], ...seq(lf, [[0, 'walk', 'neutral'], [stop - 2, 'idle', 'surprised']]), gaze: [31, 1.1, 2]});
-      P.push({who: 'farmer3', p: [34.5, 0, -2.6], ...seq(lf, [[0, 'idle', 'happy'], [stop, 'idle', 'shock']]), gaze: [31, 1.1, 2]});
+      P.push({who: 'farmer3', p: [32.4, 0, -3.4], ...seq(lf, [[0, 'idle', 'happy'], [stop, 'idle', 'shock']]), gaze: [31, 1.1, 2]});
       P.push({who: 'elder', p: [39.5, 0, 0.5], ...seq(lf, [[0, 'idle', 'neutral'], [stop + 2, 'lookSide', 'surprised']]), gaze: [31, 1.1, 2], bg: true});
       P.push({who: 'farmer2', p: [28.6, 0, -2.8], ...seq(lf, [[0, 'talk', 'happy'], [stop, 'idle', 'shock']]), gaze: [31, 1.1, 2], bg: true});
       th.coins!.push({p: [31.6, 0.02, 1.9], n: lf > hand + 8 ? 5 : 0, spread: 0.25});
@@ -137,7 +137,7 @@ export function stage(f: number): Stage {
     // 48.98 Now every farmer who laughed is standing in his line, coins in hand, and Thales charges whatever he wants.
     case 'pay': {
       spring(); allTags();
-      const x = PRESS_X[3], ch = W('pay', 'charges');
+      const x = PRESS_X[2], ch = W('pay', 'charges');
       P.push({who: 'thales', p: [x + 0.9, 0.0, DZ - 0.1], ...seq(lf, [[0, 'idle', 'smug'], [ch, 'present', 'smug'], [ch + 24, 'cross', 'smug']]), gaze: [x + 2.5, 1.2, DZ + 1.4]});
       const line: PersonP['who'][] = ['mocker', 'farmer1', 'farmer3', 'farmer2', 'elder', 'presser2'];
       line.forEach((w, i) => P.push({who: w, p: [x + 2.4 + i * 1.25, 0, DZ + 1.3 + i * 0.12], basket: i > 0, ...seq(lf, [[0, 'tired', i === 0 ? 'worried' : 'sad'], [ch + 6, i === 0 ? 'shrug' : 'slump', i === 0 ? 'shock' : 'tired']]),

@@ -17,6 +17,8 @@ export const BEAT: Record<string, [number, number]> = {
   spring: [0, 0], rush: [0, 0], sign: [0, 0], name: [0, 0],
   roof: [1, 1], pay: [0, 0], rich: [0, 0], end: [1, 0],
 };
+/** background blur scale (engine default 0.47); house rule: shallow focus, the background goes soft */
+export const DOF = 0.8;
 /** night mood 0..1 */
 export const MOOD = (f: number) => (BEAT[shotAt(f).name] ?? [0, 0])[0];
 export const WINTER = (f: number) => (BEAT[shotAt(f).name] ?? [0, 0])[1];

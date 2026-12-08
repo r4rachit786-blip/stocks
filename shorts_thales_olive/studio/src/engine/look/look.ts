@@ -6,6 +6,7 @@ import {getInputProps} from 'remotion';
 import type {GradeParams} from './ink';
 import {patchToon, type ColourOpts} from './premium';
 import {TOD} from '@story/look';
+import * as STORY_LOOK from '@story/look';
 
 /** A/B switch for look experiments: render with --props='{"exp":"noink+nobloom"}'. X('noink') is true for that render only. */
 const _exp = (() => { try { return String((getInputProps() as any)?.exp ?? ''); } catch { return ''; } })().split('+');
@@ -191,7 +192,7 @@ export const LOOK_BLACK: [number, number, number] = [10 / 255, 9 / 255, 20 / 255
 export const LOOK_BLOOM = V4 ? {intensity: 0.55, threshold: 0.82, smoothing: 0.25, radius: 0.75} : {intensity: 0.33, threshold: 0.92, smoothing: 0.25, radius: 0.75};
 export const LOOK_NOISE = 0.035;            // overlay grain opacity
 /** background blur relative to the camera solver's cInf. Colour v2: 0.6 -> 0.47 (the judge measured the background blur ~22 % above RC) */
-export const LOOK_DOF = {cInfScale: V5 ? 0.6 : XV('dof', 0.47)};
+export const LOOK_DOF = {cInfScale: V5 ? 0.6 : XV('dof', (STORY_LOOK as any).DOF ?? 0.47)};   // ENGINE v1.2: a story may set DOF (shallow-focus house rule)
 export const LOOK_BG: Record<Tod, string> = <any>{day: '#c3d6ec', golden: '#f2c6a8', workshop: '#c3d6ec'};
 
 

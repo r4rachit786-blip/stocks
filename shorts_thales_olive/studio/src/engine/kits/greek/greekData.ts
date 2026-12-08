@@ -16,7 +16,7 @@ export const NEAR_Z = 9.5;              // near-side walls of the lane (facing -
 
 export const HOUSE = {x: -25, z: -3, w: 6.5, d: 6, h: 3.1};
 export const ROOF_Y = HOUSE.h + 0.12;   // walking height on the roof
-export const DOORSTEP: V3 = [HOUSE.x + 0.8, 0, HOUSE.z + 0.9];
+export const DOORSTEP: V3 = [HOUSE.x + 0.8, 0, HOUSE.z + HOUSE.d / 2 + 0.45];
 export const ROOF_SPOT: V3 = [HOUSE.x - 0.4, ROOF_Y, HOUSE.z - 1.0];
 
 export const AGORA = {x: 35, z: 0};
@@ -35,6 +35,7 @@ export const TREES: [number, number, number, number][] = (() => {
   const o: [number, number, number, number][] = []; let s = 7; const r = () => ((s = (s * 16807 + 11) % 2147483647) / 2147483647);
   for (let x = GROVE.x1 - 2; x > GROVE.x0; x -= 5.2) for (let z = GROVE.z0; z < GROVE.z1; z += 5.0) {
     if (Math.abs(z - 3) < 2.2) continue;
+    if (x > -52 && z > 3) continue;   // keep the camera corridor south of the grove path clear
     o.push([x + (r() - 0.5) * 1.6, z + (r() - 0.5) * 1.6, 0.85 + r() * 0.4, Math.floor(r() * 1000)]);
   }
   return o;

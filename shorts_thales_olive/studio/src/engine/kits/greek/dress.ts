@@ -1,0 +1,133 @@
+// ENGINE kit greek: set dressing (Ricks Clips rule: "dress every corner with props; scatter ~2,000 small clumps of dry grass or
+// small stones"). Lathe amphorae, olive baskets, sacks, crates, firewood, rugs, lanterns, pergola, laundry, a hillside town whose
+// windows light up at night, and instanced grass / stone scatter that avoids the paths. Everything is generated from code.
+import * as THREE from 'three';
+import type {V3} from '../../core/clock';
+import {PRESS_X, PRESS_Z, PRESS_W, DOOR_W, DOOR_H, NEAR_Z, HOUSE, ROOF_SPOT, STALLS, STOA_Z, FOUNTAIN, TREES} from './greekData';
+
+const R = (s: number) => () => ((s = (s * 16807 + 11) % 2147483647) / 2147483647);
+type Add = (k: string, g: THREE.BufferGeometry, col: string, p: V3, s: V3, r?: V3, uvs?: number) => void;
+type Box = (k: string, col: string, p: V3, s: V3, r?: V3, uvs?: number) => void;
+
+// ---- lathe / shaped geometry ----
+const lathe = (pts: [number, number][], seg = 18) => new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(r, y)), seg);
+export const AMPHORA = lathe([[0.0, 0], [0.07, 0.0], [0.1, 0.06], [0.2, 0.25], [0.24, 0.45], [0.22, 0.6], [0.12, 0.74], [0.07, 0.8], [0.065, 0.92], [0.09, 0.95], [0.0, 0.96]]);
+export const PITHOS = lathe([[0, 0], [0.18, 0], [0.32, 0.2], [0.4, 0.5], [0.36, 0.85], [0.24, 1.0], [0.26, 1.06], [0, 1.06]]);   // big storage jar
+export const POT = lathe([[0, 0], [0.12, 0], [0.18, 0.1], [0.2, 0.26], [0.17, 0.36], [0.2, 0.4], [0, 0.4]]);
+export const BOWL = lathe([[0, 0], [0.1, 0], [0.2, 0.06], [0.25, 0.14], [0.24, 0.15], [0, 0.04]]);
+export const BASKET = lathe([[0, 0], [0.2, 0], [0.26, 0.08], [0.3, 0.3], [0.31, 0.32], [0.0, 0.3]], 16);
+const CYL = new THREE.CylinderGeometry(1, 1, 1, 12), SPH = new THREE.SphereGeometry(1, 12, 8), BOXG = new THREE.BoxGeometry(1, 1, 1);
+const BLOB = new THREE.IcosahedronGeometry(1, 1), ROCK = new THREE.IcosahedronGeometry(1, 0);
+/** grass clump: 7 thin blades fanned out, base at y = 0, height 1 */
+export const CLUMP = (() => { const parts: THREE.BufferGeometry[] = []; for (let i = 0; i < 7; i++) { const g = new THREE.ConeGeometry(0.05, 1, 3, 1, true); g.translate(0, 0.5, 0);
+  const a = (i / 7) * Math.PI * 2, t = 0.25 + (i % 3) * 0.12; g.rotateZ(Math.cos(a) * t); g.rotateX(Math.sin(a) * t); g.scale(1, 0.7 + (i % 4) * 0.12, 1); parts.push(g.toNonIndexed()); }
+  const m = new THREE.BufferGeometry(); const pos: number[] = [], nor: number[] = [];
+  for (const p of parts) { pos.push(...(p.attributes.position.array as any)); nor.push(...(p.attributes.normal.array as any)); }
+  m.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); m.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); return m; })();
+export {ROCK};
+
+const amph = (add: Add, p: V3, s = 1, col = '#c8602e', tilt = 0) => { add('col', AMPHORA, col, p, [s, s, s], [tilt, 0, tilt * 0.6]);
+  for (const sx of [-1, 1]) add('col', new THREE.TorusGeometry(0.06, 0.018, 6, 10, Math.PI), col, [p[0] + sx * 0.1 * s, p[1] + 0.78 * s, p[2]], [s, s, s], [0, 0, sx * 1.2]); };
+const basket = (add: Add, p: V3, s = 1, full = true) => { add('wicker', BASKET, '#c89a5a', p, [s, s, s]); if (full) for (let k = 0; k < 9; k++) { const a = k * 2.4, d = k ? 0.17 : 0; add('col', SPH, ['#3a3426', '#4a4a2a', '#2e2a2a', '#5a5a30'][k % 4], [p[0] + Math.cos(a) * d * s, p[1] + (0.31 + (k ? 0 : 0.04)) * s, p[2] + Math.sin(a) * d * s], [0.08 * s, 0.07 * s, 0.08 * s]); } };
+const sack = (add: Add, p: V3, s = 1, ry = 0) => { add('cloth', SPH, '#d8c098', [p[0], p[1] + 0.25 * s, p[2]], [0.26 * s, 0.3 * s, 0.22 * s], [0, ry, 0.1]); add('col', CYL, '#8a6a3a', [p[0], p[1] + 0.55 * s, p[2]], [0.06 * s, 0.06 * s, 0.06 * s]); };
+const crate = (box: Box, p: V3, s = 1, ry = 0) => box('crate', '#b8864e', [p[0], p[1] + 0.25 * s, p[2]], [0.6 * s, 0.5 * s, 0.5 * s], [0, ry, 0]);
+const logs = (add: Add, p: V3, ry = 0) => { for (let i = 0; i < 9; i++) { const row = i < 4 ? 0 : i < 7 ? 1 : 2, k = i < 4 ? i : i < 7 ? i - 4 : i - 7, n = [4, 3, 2][row];
+  const lx = (k - (n - 1) / 2) * 0.2; add('bark', CYL, ['#7a5a3a', '#8a6a48', '#6a4a2a'][i % 3], [p[0] + Math.cos(ry) * lx, p[1] + 0.1 + row * 0.18, p[2] - Math.sin(ry) * lx], [0.09, 0.9, 0.09], [Math.PI / 2, ry, 0]); } };
+const potPlant = (add: Add, p: V3, s = 1, flower = '') => { add('col', POT, '#c8602e', p, [s, s, s]); add('leaf', BLOB, '#5a8a3a', [p[0], p[1] + 0.5 * s, p[2]], [0.24 * s, 0.24 * s, 0.24 * s]);
+  if (flower) for (let i = 0; i < 4; i++) add('col', SPH, flower, [p[0] + Math.cos(i * 1.6) * 0.15 * s, p[1] + 0.62 * s, p[2] + Math.sin(i * 1.6) * 0.15 * s], [0.05 * s, 0.05 * s, 0.05 * s]); };
+const bench = (box: Box, p: V3, ry = 0, w = 1.6) => { box('wood', '#9a6a3a', [p[0], 0.45, p[2]], [w, 0.08, 0.38], [0, ry, 0]); for (const s of [-1, 1]) box('wood', '#6a3a22', [p[0] + Math.cos(ry) * s * (w / 2 - 0.15), 0.21, p[2] - Math.sin(ry) * s * (w / 2 - 0.15)], [0.08, 0.42, 0.32], [0, ry, 0]); };
+
+/** lantern positions (hanging by doors) -> fx glows + small emissive globes */
+export const LANTERNS: V3[] = [];
+/** windows of the hillside town and the lane houses: emissive quads that light up at night */
+export const WINDOWS: {p: V3; s: [number, number]; ry: number}[] = [];
+
+export function dress(add: Add, box: Box) {
+  const r = R(301);
+  // ---------- press lane ----------
+  PRESS_X.forEach((x, i) => {
+    const side = i % 2 ? 1 : -1, z = PRESS_Z;   // side = where the window is; the press sits on the other side
+    // big storage jars + amphora rows against the wall, olive baskets + sacks by the press, a bench, firewood
+    for (let k = 0; k < 3; k++) add('col', PITHOS, ['#c8602e', '#b85a32', '#d0703a'][k], [x + side * (1.3 + k * 0.55), 0, z + 0.45 + (k % 2) * 0.12], [0.75, 0.75 + k * 0.05, 0.75]);
+    for (let k = 0; k < 4; k++) amph(add, [x + side * (2.45 - (k % 2) * 0.05), 0, z + 0.4 + k * 0.32], 0.8 + (k % 3) * 0.08, ['#c8602e', '#a84a2a', '#d8743a', '#b85a32'][k], (k === 3 ? 0.35 : 0));
+    for (let k = 0; k < 3; k++) basket(add, [x - side * (0.6 + k * 0.5), 0, z + 2.1 + (k % 2) * 0.35], 0.9, k !== 1);
+    sack(add, [x - side * 2.3, 0, z + 0.5], 1, 0.3); sack(add, [x - side * 2.0, 0, z + 0.75], 0.85, -0.4); crate(box, [x - side * 2.35, 0, z + 1.1], 1, 0.2); crate(box, [x - side * 2.35, 0.5, z + 1.1], 0.8, -0.2);
+    if (i % 3 === 0) logs(add, [x + side * 1.3, 0, z + 1.6], 0.1); else bench(box, [x + side * 1.5, 0, z + 1.5], 0, 1.4);
+    // lintel lanterns + hanging garlic / herbs + a canvas awning strip over the door
+    LANTERNS.push([x + DOOR_W / 2 + 0.35, 2.05, z + 0.35]);
+    box('col', '#2a2430', [x + DOOR_W / 2 + 0.35, 2.32, z + 0.2], [0.04, 0.3, 0.04]);
+    for (let k = 0; k < 5; k++) add('cloth', SPH, '#f0e6d0', [x - DOOR_W / 2 - 0.3 - k * 0.12, 2.0 - (k % 2) * 0.12, z + 0.12], [0.06, 0.08, 0.06]);
+    box('cloth', ['#c8432a', '#2f6f86', '#e8b040', '#5b7fb5', '#7aa04a', '#c8602e'][i], [x, DOOR_H + 1.02, z + 0.45], [DOOR_W + 1.4, 0.04, 0.8], [0.3, 0, 0]);
+    // wall base: stone course strip
+    box('stonec', '#c9b8a0', [x, 0.32, z + 0.03], [PRESS_W - 0.1, 0.64, 0.08], undefined, 1);
+  });
+  // lane: a few loose items on the street, a cart with an amphora load, a donkey trough, chickens' grain scatter
+  { const cx = 6, cz = 6.4; box('wood', '#8a5a32', [cx, 0.62, cz], [2.0, 0.1, 1.1]); for (const s of [-1, 1]) add('wood', CYL, '#6a3a22', [cx - 0.3, 0.45, cz + s * 0.62], [0.45, 0.06, 0.45], [Math.PI / 2, 0, 0]);
+    box('wood', '#7a4a2a', [cx + 1.6, 0.6, cz], [1.6, 0.06, 0.06]); for (let k = 0; k < 4; k++) amph(add, [cx - 0.6 + k * 0.4, 0.67, cz + (k % 2 ? 0.2 : -0.2)], 0.7, '#c8602e', 0.5 - (k % 2)); for (const s of [-1, 1]) box('wood', '#8a5a32', [cx, 0.85, cz + s * 0.55], [2.0, 0.35, 0.05]); }
+  box('stone', '#b8ae9c', [-8, 0.25, 7.8], [1.6, 0.5, 0.6]); box('col', '#4f8fb0', [-8, 0.46, 7.8], [1.4, 0.04, 0.45]);
+  for (const x of [-17, -11, -4, 4, 11, 17]) potPlant(add, [x, 0, NEAR_Z - 0.35], 1.1, x % 2 ? '#d0532f' : '#f2b234');
+  // near wall: laundry line + benches + jars
+  for (const x0 of [-14, 8]) { for (const s of [0, 4]) add('wood', CYL, '#6a3a22', [x0 + s, 1.1, NEAR_Z + 0.25], [0.05, 2.2, 0.05]); add('col', CYL, '#e8dcc0', [x0 + 2, 2.1, NEAR_Z + 0.25], [0.01, 4, 0.01], [0, 0, Math.PI / 2]);
+    for (let k = 0; k < 4; k++) box('cloth', ['#f4ead6', '#2f6f86', '#c8432a', '#e8b040'][k], [x0 + 0.5 + k * 0.95, 1.75, NEAR_Z + 0.25], [0.7, 0.65, 0.02], [0, 0, (k - 1.5) * 0.03]); }
+  bench(box, [-3, 0, NEAR_Z - 0.5], 0, 1.8); bench(box, [13, 0, NEAR_Z - 0.5], 0, 1.4);
+  for (let k = 0; k < 5; k++) amph(add, [1.4 + k * 0.42, 0, NEAR_Z - 0.4], 0.85, ['#c8602e', '#b85a32', '#d0703a'][k % 3]);
+
+  // ---------- Thales's house: pergola with vines, courtyard pots, scroll shelf, wind chimes; the roof: rug, brazier, gnomon, scroll baskets ----------
+  { const {x, z, w, d, h} = HOUSE, fz = z + d / 2;
+    for (const px of [-2.6, 0.2, 3.0]) add('wood', CYL, '#7a4a2a', [x + px, 1.25, fz + 2.2], [0.07, 2.5, 0.07]);
+    for (const pz of [0.4, 1.3, 2.2]) box('wood', '#8a5a32', [x + 0.2, 2.52, fz + pz], [6.2, 0.08, 0.08]);
+    for (let k = 0; k < 26; k++) add('leaf', BLOB, ['#4a7034', '#56803c', '#3f6630'][k % 3], [x - 2.7 + r() * 5.8, 2.62 + r() * 0.2, fz + 0.2 + r() * 2.2], [0.35 + r() * 0.2, 0.18, 0.35 + r() * 0.2]);
+    for (let k = 0; k < 8; k++) add('col', SPH, '#6a3a6a', [x - 2.4 + r() * 5, 2.38, fz + 0.4 + r() * 1.8], [0.08, 0.14, 0.08]);   // grape bunches
+    potPlant(add, [x - 2.4, 0, fz + 0.4], 1.2, '#d0532f'); potPlant(add, [x + 2.9, 0, fz + 0.5], 1.0, '#f2b234'); amph(add, [x - 1.9, 0, fz + 0.35], 0.9);
+    bench(box, [x - 1.4, 0, fz + 1.6], 0, 1.5); for (let k = 0; k < 3; k++) add('col', CYL, '#e8dcc0', [x - 1.8 + k * 0.3, 0.52, fz + 1.6], [0.04, 0.3, 0.04], [0, 0.3 * k, Math.PI / 2]);   // scrolls on the bench
+    box('wood', '#8a5a32', [x - 3.0, 0.8, z], [0.3, 1.6, 1.4]); for (let k = 0; k < 9; k++) add('col', CYL, '#e8dcc0', [x - 3.05, 0.45 + Math.floor(k / 3) * 0.45, z - 0.45 + (k % 3) * 0.45], [0.05, 0.25, 0.05], [Math.PI / 2, 0, 0]);
+    // roof
+    const [rx, ry, rz] = ROOF_SPOT;
+    box('rug', '#ffffff', [rx + 0.3, ry + 0.012, rz + 0.5], [2.6, 0.02, 1.8]);
+    add('bronze', BOWL, '#b8742a', [rx - 1.2, ry + 0.35, rz - 0.6], [1.6, 1.6, 1.6]); add('wood', CYL, '#3a2622', [rx - 1.2, ry + 0.17, rz - 0.6], [0.06, 0.34, 0.06]); add('ember', SPH, '#ff9a40', [rx - 1.2, ry + 0.48, rz - 0.6], [0.2, 0.05, 0.2]);
+    add('bronze', CYL, '#c8932a', [rx + 1.9, ry + 0.02, rz - 0.9], [0.45, 0.04, 0.45]); add('bronze', CYL, '#c8932a', [rx + 1.9, ry + 0.4, rz - 0.9], [0.02, 0.8, 0.02], [0.4, 0, 0]);   // gnomon / sundial
+    for (let k = 0; k < 3; k++) basket(add, [rx - 1.5 + k * 0.5, ry, rz + 1.6], 0.7, false);
+    for (let k = 0; k < 6; k++) add('col', CYL, '#e8dcc0', [rx - 1.5 + (k % 3) * 0.5, ry + 0.25, rz + 1.6 + (k > 2 ? 0.05 : -0.05)], [0.04, 0.3, 0.04], [0.4, k, 0.3]);
+    potPlant(add, [x + w / 2 - 0.5, ry, z - d / 2 + 0.5], 0.9, '#f2b234'); potPlant(add, [x - w / 2 + 0.5, ry, z + d / 2 - 0.5], 0.9, '');
+    LANTERNS.push([rx + 0.9, ry + 0.55, rz + 0.2], [x + 2.2, 2.1, fz + 0.2]);
+    logs(add, [x + w / 2 + 1.0, 0, z - 1.5], Math.PI / 2); }
+
+  // ---------- agora: crowds of goods, rugs on the ground with pottery, banners, more stalls' clutter ----------
+  STALLS.forEach((s, i) => { const [x, , z] = s.p, f = z > 0 ? -1 : 1;
+    for (let k = 0; k < 4; k++) basket(add, [x - 1.2 + k * 0.8, 0, z + f * 0.95], 0.85, k % 2 === 0);
+    crate(box, [x + 1.9, 0, z], 1, 0.3); crate(box, [x + 1.9, 0.5, z + 0.05], 0.8, -0.1); sack(add, [x - 1.95, 0, z + 0.1], 1, 0.5);
+    for (let k = 0; k < 6; k++) add('cloth', SPH, ['#f0e6d0', '#c8602e', '#7aa04a'][k % 3], [x - 1.2 + k * 0.48, 2.05, z - f * 0.3], [0.07, 0.11, 0.07]);   // hanging goods
+    LANTERNS.push([x + 1.45, 2.2, z + 0.9 * f]); });
+  for (const [x, z] of [[31, 1.8], [39.5, -1.2]] as [number, number][]) { box('rug', '#ffffff', [x, 0.012, z], [2.2, 0.02, 1.5]);
+    for (let k = 0; k < 6; k++) (k % 2 ? amph : (a: Add, p: V3, s: number) => a('col', POT, '#c8602e', p, [s * 1.2, s * 1.2, s * 1.2]))(add, [x - 0.8 + (k % 3) * 0.8, 0.02, z - 0.4 + Math.floor(k / 3) * 0.8], 0.6); }
+  for (let x = 24; x <= 46; x += 4.8) box('cloth', ['#c8432a', '#2f6f86', '#e8b040'][Math.round(x) % 3], [x, 3.4, STOA_Z + 0.2], [0.9, 1.6, 0.03]);   // banners on the stoa
+  for (let k = 0; k < 10; k++) amph(add, [24 + k * 2.4 + 0.9, 0, STOA_Z + 0.7], 0.85, ['#c8602e', '#b85a32', '#d0703a'][k % 3]);
+  for (const a of [0, 1.6, 3.2, 4.8]) potPlant(add, [FOUNTAIN[0] + Math.cos(a) * 1.8, 0, FOUNTAIN[2] + Math.sin(a) * 1.8], 0.9, '#d0532f');
+
+  // ---------- grove: stone walls already; add olive baskets, ladders, a hut, scattered fallen branches ----------
+  { box('stucco', '#e8dcc0', [-60, 1.1, 8], [3, 2.2, 2.5], undefined, 2); box('tile', '#c4643a', [-60, 2.35, 8], [3.4, 0.25, 2.9]); box('col', '#3a2622', [-60, 0.9, 9.26], [0.8, 1.6, 0.04]);
+    for (let k = 0; k < 4; k++) basket(add, [-58.2 + k * 0.55, 0, 9.5], 0.85, false); logs(add, [-62.2, 0, 9.4], 0);
+    for (let k = 0; k < 30; k++) { const x = -72 + r() * 32, z = -28 + r() * 40; if (Math.abs(z - 3) < 2.4) continue; add('bark', CYL, '#7a6a5a', [x, 0.04, z], [0.03, 0.6 + r() * 0.5, 0.03], [Math.PI / 2, r() * 3, 0]); } }
+
+  // ---------- hillside town behind the lane (lights at night) ----------
+  for (let k = 0; k < 90; k++) { const a = -0.9 + r() * 1.8, d = 40 + r() * 34, x = Math.sin(a) * d - 4, z = -Math.cos(a) * d - 8, y = Math.max(0, (d - 40) * 0.28), w = 2 + r() * 2.5, h = 1.8 + r() * 1.6;
+    box('stucco', ['#f2e8d8', '#eadcc4', '#f4ecdc', '#e8d6bc'][k % 4], [x, y + h / 2, z], [w, h, 2.4], [0, -a, 0], 2); box('tile', '#c4643a', [x, y + h + 0.12, z], [w + 0.3, 0.24, 2.7], [0, -a, 0]);
+    if (r() < 0.7) WINDOWS.push({p: [x + Math.cos(a) * 0.01 + Math.sin(a) * 1.22, y + h * 0.55, z + Math.cos(a) * 1.22], s: [0.4, 0.5], ry: -a}); }
+  // ---------- distant fields / terraces ----------
+  for (let k = 0; k < 40; k++) { const x = -110 + r() * 160, z = -36 - r() * 14; add('leaf', BLOB, ['#6f8f4a', '#5f8044', '#8aa060'][k % 3], [x, 1.0, z], [1.2 + r(), 1.0 + r() * 0.5, 1.2]); add('bark', CYL, '#7a6a5a', [x, 0.3, z], [0.12, 0.6, 0.12]); }
+}
+
+/** scatter points (grass / stones), avoiding paths, buildings and the camera corridors in front of the presses */
+export function scatter(n: number, seed: number, near = false): {p: V3; s: number; ry: number}[] {
+  const r = R(seed), o: {p: V3; s: number; ry: number}[] = [];
+  const blocked = (x: number, z: number) => (x > -20 && x < 20 && z > PRESS_Z - 6 && z < NEAR_Z + 0.6) || (x > 22 && x < 48 && z > STOA_Z - 3 && z < 9) ||
+    (Math.abs(x - HOUSE.x) < HOUSE.w / 2 + 0.3 && z > HOUSE.z - HOUSE.d / 2 - 0.3 && z < HOUSE.z + HOUSE.d / 2 + 3) || (x > -31 && x < -19 && z > -0.3 && z < 4) ||
+    (x < -36 && Math.abs(z - 3) < 1.4) || (x > -62 && x < -58 && z > 6.5 && z < 9.6) || TREES.some((t) => Math.hypot(t[0] - x, t[1] - z) < 0.5);
+  let guard = 0;
+  while (o.length < n && guard++ < n * 20) {
+    const x = near ? -80 + r() * 140 : -90 + r() * 160, z = near ? -32 + r() * 52 : -40 + r() * 70;
+    if (blocked(x, z)) continue;
+    o.push({p: [x, 0, z], s: 0.25 + r() * 0.35, ry: r() * 6.28});
+  }
+  return o;
+}

@@ -7,6 +7,7 @@ import * as THREE from 'three';
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import {lookColor, lookToon, lookHex, type Tod} from '../../look/look';
 import {pop, cl, type V3} from '../../core/clock';
+import {dress, scatter, CLUMP, ROCK, LANTERNS, WINDOWS} from './dress';
 import {PRESS_X, PRESS_Z, PRESS_W, PRESS_D, PRESS_H, DOOR_W, DOOR_H, NEAR_Z, HOUSE, ROOF_SPOT, STALLS, FOUNTAIN, STOA_Z, TREES, tagOf, GREEK_LAMPS} from './greekData';
 
 const INK = '#241726', FONT = '"Archivo Black", Impact, sans-serif';
@@ -74,6 +75,35 @@ function paintWood() { const c = cv(128, 256), g = c.getContext('2d')!, r = R(5)
   for (let k = 0; k < 4; k++) { g.fillStyle = `rgba(80,40,20,${0.05 + r() * 0.12})`; g.fillRect(k * 32, 0, 32, 256); g.strokeStyle = 'rgba(40,20,12,.6)'; g.lineWidth = 3; g.beginPath(); g.moveTo(k * 32, 0); g.lineTo(k * 32, 256); g.stroke();
     for (let l = 0; l < 6; l++) { g.strokeStyle = 'rgba(60,30,16,.18)'; g.lineWidth = 1.5; g.beginPath(); const x = k * 32 + 4 + r() * 24; g.moveTo(x, 0); g.bezierCurveTo(x + 6, 80, x - 6, 160, x + 3, 256); g.stroke(); } }
   return tex(c, true); }
+function paintWeave() { const c = cv(128, 128), g = c.getContext('2d')!; g.fillStyle = '#ffffff'; g.fillRect(0, 0, 128, 128);
+  for (let y = 0; y < 128; y += 8) for (let x = 0; x < 128; x += 16) { g.fillStyle = 'rgba(90,50,20,.28)'; g.fillRect(x + ((y / 8) % 2) * 8, y, 8, 8); }
+  g.strokeStyle = 'rgba(60,30,10,.5)'; g.lineWidth = 1.5; for (let y = 0; y < 128; y += 8) { g.beginPath(); g.moveTo(0, y); g.lineTo(128, y); g.stroke(); } return tex(c, true); }
+function paintCanvas() { const c = cv(128, 128), g = c.getContext('2d')!, r = R(31); g.fillStyle = '#ffffff'; g.fillRect(0, 0, 128, 128);
+  for (let i = 0; i < 128; i += 3) { g.fillStyle = `rgba(80,60,40,${0.04 + r() * 0.05})`; g.fillRect(i, 0, 1, 128); g.fillRect(0, i, 128, 1); }
+  for (let i = 0; i < 6; i++) { g.strokeStyle = 'rgba(60,40,30,.16)'; g.lineWidth = 3; g.beginPath(); const x = r() * 128; g.moveTo(x, 0); g.quadraticCurveTo(x + 10, 64, x - 4, 128); g.stroke(); } return tex(c, true); }
+function paintCrate() { const c = cv(128, 128), g = c.getContext('2d')!, r = R(8); g.fillStyle = '#ffffff'; g.fillRect(0, 0, 128, 128);
+  for (let k = 0; k < 4; k++) { g.fillStyle = `rgba(90,50,20,${0.05 + r() * 0.12})`; g.fillRect(0, k * 32, 128, 32); g.strokeStyle = 'rgba(40,20,10,.7)'; g.lineWidth = 3; g.strokeRect(0, k * 32, 128, 32); }
+  g.lineWidth = 9; g.strokeStyle = 'rgba(60,30,14,.55)'; g.strokeRect(4, 4, 120, 120); g.beginPath(); g.moveTo(8, 8); g.lineTo(120, 120); g.stroke();
+  g.fillStyle = 'rgba(40,30,30,.8)'; for (const [x, y] of [[10, 10], [118, 10], [10, 118], [118, 118]]) { g.beginPath(); g.arc(x, y, 3, 0, 7); g.fill(); } return tex(c, true); }
+function paintCourse() { const c = cv(256, 128), g = c.getContext('2d')!, r = R(13); g.fillStyle = '#ffffff'; g.fillRect(0, 0, 256, 128);
+  for (let row = 0; row < 3; row++) { let x = -r() * 30; while (x < 256) { const w = 30 + r() * 40; g.fillStyle = `rgba(${120 + r() * 50},${100 + r() * 40},${80 + r() * 30},${0.15 + r() * 0.2})`;
+    g.beginPath(); g.roundRect(x + 2, row * 43 + 2, w - 4, 39, 8); g.fill(); g.strokeStyle = 'rgba(50,40,36,.55)'; g.lineWidth = 3; g.stroke(); x += w; } } return tex(c, true); }
+function paintInterior(i: number) { const c = cv(256, 368), g = c.getContext('2d')!, r = R(50 + i);
+  const gr = g.createRadialGradient(128, 150, 10, 128, 180, 260); gr.addColorStop(0, '#f0b468'); gr.addColorStop(0.5, '#a8643a'); gr.addColorStop(1, '#4a2a22'); g.fillStyle = gr; g.fillRect(0, 0, 256, 368);
+  g.fillStyle = '#5a3424'; g.fillRect(0, 300, 256, 68);   // floor
+  g.fillStyle = '#3a2218'; g.fillRect(20, 60, 16, 260); g.fillRect(10, 90, 236, 14);   // press beam + post
+  g.fillStyle = '#8a8070'; g.beginPath(); g.ellipse(150, 300, 70, 22, 0, 0, 7); g.fill(); g.fillStyle = '#6a6050'; g.fillRect(80, 270, 140, 30);   // press basin
+  for (let k = 0; k < 5; k++) { const x = 40 + k * 44 + r() * 8, h = 50 + r() * 30; g.fillStyle = ['#b85a32', '#c8602e', '#a84a2a'][k % 3]; g.beginPath(); g.ellipse(x, 300 - h / 2 - 20, 16, h / 2, 0, 0, 7); g.fill(); }
+  g.fillStyle = 'rgba(255,220,160,.35)'; g.beginPath(); g.moveTo(60, 0); g.lineTo(120, 0); g.lineTo(230, 368); g.lineTo(150, 368); g.closePath(); g.fill();   // light shaft
+  return tex(c); }
+function paintRug() { const c = cv(512, 352), g = c.getContext('2d')!; g.fillStyle = '#8a2a2a'; g.fillRect(0, 0, 512, 352); g.fillStyle = '#2a3a6a'; g.fillRect(36, 36, 440, 280);
+  g.fillStyle = '#c8432a'; g.fillRect(70, 70, 372, 212); g.strokeStyle = '#e8c070'; g.lineWidth = 6;
+  const meander = (x0: number, y0: number, len: number, vert: boolean) => { g.beginPath(); for (let k = 0; k < len / 24; k++) { const o = k * 24; const P = (a: number, b: number) => vert ? g.lineTo(x0 + b, y0 + o + a) : g.lineTo(x0 + o + a, y0 + b);
+    if (k === 0) g.moveTo(vert ? x0 : x0 + o, vert ? y0 + o : y0); P(0, 0); P(0, -14); P(16, -14); P(16, -6); P(8, -6); P(8, 0); P(24, 0); } g.stroke(); };
+  meander(18, 28, 480, false); meander(18, 338, 480, false);
+  g.fillStyle = '#e8c070'; g.beginPath(); g.ellipse(256, 176, 90, 60, 0, 0, 7); g.fill(); g.fillStyle = '#2a3a6a'; g.beginPath(); g.ellipse(256, 176, 60, 38, 0, 0, 7); g.fill();
+  for (let k = 0; k < 8; k++) { g.fillStyle = '#e8c070'; g.beginPath(); g.arc(256 + Math.cos(k * 0.785) * 120, 176 + Math.sin(k * 0.785) * 80, 10, 0, 7); g.fill(); }
+  g.lineWidth = 8; g.strokeStyle = '#241726'; g.strokeRect(4, 4, 504, 344); return tex(c); }
 /** the THALES name plank painted on the press doors */
 function paintTag() { const c = cv(512, 160), g = c.getContext('2d')!; g.fillStyle = '#f4ead6'; g.fillRect(0, 0, 512, 160);
   g.lineWidth = 14; g.strokeStyle = '#c8432a'; g.strokeRect(14, 14, 484, 132); g.lineWidth = 6; g.strokeStyle = INK; g.strokeRect(3, 3, 506, 154);
@@ -237,9 +267,14 @@ function useGreekMats() {
       col: toon({vertexColors: true}), stucco: toon({vertexColors: true, map: paintStucco()}), tile: toon({vertexColors: true, map: paintTiles()}),
       pave: toon({vertexColors: true, map: paintPaving()}), dirt: toon({vertexColors: true, map: paintDirt()}), wood: toon({vertexColors: true, map: paintWood()}),
       stone: toon({vertexColors: true}), bark: toon({vertexColors: true}), leaf: toon({vertexColors: true}), hill: toon({vertexColors: true}),
-      canopy: toon({color: '#6f8f4a'}), olive: toon({color: '#3a2a4a'}, 0.6), gold: toon({color: '#f2b234'}, 1.5), chest: toon({vertexColors: true, map: paintWood()}),
+      canopy: toon({color: '#6f8f4a'}), pwood: toon({color: '#a8743e', map: paintWood()}), pstone: toon({color: '#c4baa8'}), olive: toon({color: '#3a2a4a'}, 0.6), gold: toon({color: '#f2b234'}, 1.5), chest: toon({vertexColors: true, map: paintWood()}),
       tag: new THREE.MeshToonMaterial({map: tagTex}), signs: PRESS_X.map((_, i) => toon({map: paintSign(i)})),
       awn: STALLS.map((s) => { const c = cv(256, 64), g = c.getContext('2d')!; for (let k = 0; k < 8; k++) { g.fillStyle = k % 2 ? s.awn[1] : lookHex(s.awn[0]); g.fillRect(k * 32, 0, 32, 64); } g.fillStyle = INK; g.fillRect(0, 58, 256, 6); return toon({map: tex(c), side: THREE.DoubleSide}); }),
+      inside: PRESS_X.map((_, i) => new THREE.MeshBasicMaterial({map: paintInterior(i), color: '#d8c8b8'})),
+      wicker: toon({vertexColors: true, map: paintWeave()}), cloth: toon({vertexColors: true, map: paintCanvas()}), crate: toon({vertexColors: true, map: paintCrate()}),
+      stonec: toon({vertexColors: true, map: paintCourse()}), rug: toon({map: paintRug()}), bronze: toon({vertexColors: true}, 1.5), ember: new THREE.MeshBasicMaterial({color: new THREE.Color(2.4, 1.2, 0.4)}),
+      grass: toon({color: '#c8a868'}), rock: toon({color: '#b8ae9c'}), win: new THREE.MeshBasicMaterial({color: '#2a2430', fog: false}),
+      lantern: new THREE.MeshBasicMaterial({color: new THREE.Color(1.0, 0.75, 0.4)}), moon: new THREE.MeshBasicMaterial({color: new THREE.Color(1.6, 1.55, 1.35), fog: false, transparent: true}),
       glow: new THREE.MeshBasicMaterial({color: '#ffd490', transparent: true, opacity: 0.0, depthWrite: false, blending: THREE.AdditiveBlending, fog: false}),
       flame: new THREE.MeshBasicMaterial({color: new THREE.Color(2.2, 1.5, 0.6), fog: false}),
     };
@@ -251,7 +286,7 @@ export const useGreek = useGreekMats;
 // ---------------- the town (static, built once) ----------------
 export const GreekTown: React.FC<{m: GreekMats; f: number; tod: Tod; mood: number; th: GreekThings}> = ({m, tod, mood, th}) => {
   const built = useMemo(() => {
-    const b = new Build(); lane(b); house(b); agora(b); ground(b); hills(b);
+    const b = new Build(); lane(b); house(b); agora(b); ground(b); hills(b); dress((k, g, c, p, sc, r, u) => b.add(k, g, c, p, sc, r, u), (k, c, p, sc, r, u) => b.box(k, c, p, sc, r, u));
     const {blobs, olives} = treeTrunks(b);
     const out: THREE.Mesh[] = [];
     for (const [k, list] of Object.entries(b.B)) { const geo = mergeGeometries(list)!; const mesh = new THREE.Mesh(geo, (m as any)[k]); mesh.castShadow = !['dirt', 'pave', 'hill'].includes(k); mesh.receiveShadow = true; mesh.frustumCulled = false; out.push(mesh); }
@@ -268,7 +303,17 @@ export const GreekTown: React.FC<{m: GreekMats; f: number; tod: Tod; mood: numbe
     const r = R(99), N = 900, sp = new Float32Array(N * 3); for (let i = 0; i < N; i++) { const a = r() * 6.283, e = Math.asin(0.08 + r() * 0.92); sp.set([Math.cos(a) * Math.cos(e) * 200, Math.sin(e) * 200, Math.sin(a) * Math.cos(e) * 200], i * 3); }
     const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(sp, 3));
     const stars = new THREE.Points(sg, new THREE.PointsMaterial({color: '#fff6e0', size: 1.4, sizeAttenuation: false, transparent: true, opacity: 0, fog: false, depthWrite: false}));
-    return {out, can, oli, blobs, olives, sky, clouds, sea, stars};
+    // scatter: ~2,600 dry-grass clumps + ~900 stones (Ricks Clips rule), lantern globes, night windows, the moon
+    const G = scatter(2600, 5, true), S = scatter(900, 17, true), oo = new THREE.Object3D();
+    const grass = new THREE.InstancedMesh(CLUMP, m.grass, G.length), rock = new THREE.InstancedMesh(ROCK, m.rock, S.length);
+    G.forEach((q, i) => { oo.position.set(...q.p); oo.rotation.set(0, q.ry, 0); oo.scale.set(q.s * 1.3, q.s * 1.1, q.s * 1.3); oo.updateMatrix(); grass.setMatrixAt(i, oo.matrix); cc.copy(lookColor(['#c8a868', '#b89858', '#d4b878', '#a8905a'][i % 4])); grass.setColorAt(i, cc); });
+    S.forEach((q, i) => { oo.position.set(q.p[0], 0.03, q.p[2]); oo.rotation.set(q.ry, q.ry * 2, 0); oo.scale.set(q.s * 0.5, q.s * 0.3, q.s * 0.4); oo.updateMatrix(); rock.setMatrixAt(i, oo.matrix); cc.copy(lookColor(['#b8ae9c', '#a89e8c', '#c4baa8', '#9a8e7c'][i % 4])); rock.setColorAt(i, cc); });
+    grass.receiveShadow = rock.receiveShadow = rock.castShadow = true; grass.frustumCulled = rock.frustumCulled = false;
+    const lan = new THREE.InstancedMesh(SPH, m.lantern, LANTERNS.length); LANTERNS.forEach((p, i) => { oo.position.set(...p); oo.rotation.set(0, 0, 0); oo.scale.set(0.09, 0.13, 0.09); oo.updateMatrix(); lan.setMatrixAt(i, oo.matrix); });
+    const win = new THREE.InstancedMesh(PLANE, m.win, WINDOWS.length); WINDOWS.forEach((w, i) => { oo.position.set(...w.p); oo.rotation.set(0, w.ry, 0); oo.scale.set(w.s[0], w.s[1], 1); oo.updateMatrix(); win.setMatrixAt(i, oo.matrix); });
+    lan.frustumCulled = win.frustumCulled = false;
+    const moon = new THREE.Mesh(new THREE.CircleGeometry(7, 32), m.moon); moon.position.set(30, 70, -170); moon.lookAt(0, 0, 0);
+    return {out, can, oli, blobs, olives, sky, clouds, sea, stars, grass, rock, lan, win, moon};
   }, [m]);
   // season + sky colours
   const w = th.winter ?? 0, bloom = th.bloom ?? 0, ol = th.olives ?? 0;
@@ -279,12 +324,17 @@ export const GreekTown: React.FC<{m: GreekMats; f: number; tod: Tod; mood: numbe
   (['cTop', 'cMid', 'cBot'] as const).forEach((k, i) => U[k].value.set(base[i]).lerp(new THREE.Color(SKY_NIGHT[i]), mood));
   (built.clouds.material as THREE.MeshBasicMaterial).opacity = (1 - mood) * (w > 0.5 ? 0.95 : 0.85); (built.clouds.material as THREE.MeshBasicMaterial).color.set(tod === 'golden' ? '#ffd8c0' : '#ffffff').lerp(new THREE.Color('#40507a'), mood);
   (built.stars.material as THREE.PointsMaterial).opacity = th.stars ?? 0;
+  m.grass.color.set('#ffffff').lerp(new THREE.Color('#9ac870'), 1 - w);   // dry gold in winter, green in spring
+  m.win.color.set('#3a3440').lerp(new THREE.Color(1.6, 1.1, 0.5), Math.max(mood, tod === 'golden' ? 0.35 : 0));
+  m.lantern.color.setRGB(0.9, 0.7, 0.45).lerp(new THREE.Color(2.2, 1.5, 0.6), Math.max(mood, tod === 'golden' ? 0.6 : 0));
+  m.moon.opacity = mood;
   return <group>
     {built.out.map((o, i) => <primitive key={i} object={o} />)}
-    <primitive object={built.can} /><primitive object={built.oli} />
+    <primitive object={built.can} /><primitive object={built.oli} /><primitive object={built.grass} /><primitive object={built.rock} /><primitive object={built.lan} /><primitive object={built.win} />{mood > 0.05 && <primitive object={built.moon} />}
     <primitive object={built.sky} /><primitive object={built.clouds} /><primitive object={built.sea} /><primitive object={built.stars} />
     {PRESS_X.map((x, i) => <mesh key={'s' + i} geometry={PLANE} material={m.signs[i]} position={[x + (i % 2 ? 1.0 : -1.0), DOOR_H + 0.62, PRESS_Z + 0.05]} scale={[0.95, 0.48, 1]} />)}
     {STALLS.map((s, i) => { const f = s.p[2] > 0 ? -1 : 1; return <mesh key={'a' + i} geometry={PLANE} material={m.awn[i]} position={[s.p[0], 2.45, s.p[2] + 0.2 * f]} rotation={[-Math.PI / 2 + 0.28 * f, 0, 0]} scale={[3.4, 1.9, 1]} />; })}
+    {PRESS_X.map((x, i) => <mesh key={'i' + i} geometry={PLANE} material={m.inside[i]} position={[x, DOOR_H / 2, PRESS_Z + 0.045]} scale={[DOOR_W, DOOR_H, 1]} />)}
     <Tags m={m} tags={th.tags ?? []} />
     <Constellation k={th.constel ?? 0} />
   </group>;
@@ -319,25 +369,25 @@ export const CONSTEL_POS = CPOS;
 const COIN = new THREE.CylinderGeometry(0.06, 0.06, 0.018, 16);
 export const GreekProps: React.FC<{m: GreekMats; th: GreekThings; mood: number}> = ({m, th, mood}) => <>
   {(th.coins ?? []).filter((c) => c.p[1] > 0.5).map((c, i) => <group key={'b' + i} position={[c.p[0], 0, c.p[2]]}>
-    <mesh geometry={CYL} material={m.wood} position={[0, (c.p[1] - 0.04) / 2, 0]} scale={[0.32, c.p[1] - 0.04, 0.32]} castShadow receiveShadow />
-    <mesh geometry={CYL} material={m.stone} position={[0, c.p[1] - 0.02, 0]} scale={[0.26, 0.05, 0.26]} /></group>)}
+    <mesh geometry={CYL} material={m.pwood} position={[0, (c.p[1] - 0.04) / 2, 0]} scale={[0.32, c.p[1] - 0.04, 0.32]} castShadow receiveShadow />
+    <mesh geometry={CYL} material={m.pstone} position={[0, c.p[1] - 0.02, 0]} scale={[0.26, 0.05, 0.26]} /></group>)}
   {(th.coins ?? []).map((c, i) => <group key={'c' + i} position={c.p}>{Array.from({length: c.n}).map((_, k) => { const sp = c.spread ?? 0, a = k * 2.4;
     return <mesh key={k} geometry={COIN} material={m.gold} position={[Math.cos(a) * sp * Math.sqrt(k / c.n), sp ? 0.01 * (k % 3) : k * 0.02, Math.sin(a) * sp * Math.sqrt(k / c.n)]} rotation={[sp ? 0.3 * Math.sin(k) : 0, 0, sp ? 0.25 * Math.cos(k * 1.7) : 0]} castShadow />; })}</group>)}
   {(th.chests ?? []).map((c, i) => { const s = c.s ?? 1, o = c.open ?? 0, fl = c.fill ?? 0;
     return <group key={'h' + i} position={c.p} rotation={[0, c.ry ?? 0, 0]} scale={s}>
-      <mesh geometry={BOX} material={m.wood} position={[0, 0.25, 0]} scale={[0.9, 0.5, 0.55]} castShadow receiveShadow />
+      <mesh geometry={BOX} material={m.pwood} position={[0, 0.25, 0]} scale={[0.9, 0.5, 0.55]} castShadow receiveShadow />
       <mesh geometry={BOX} material={m.gold} position={[0, 0.25, 0.28]} scale={[0.92, 0.07, 0.02]} />
       <mesh geometry={BOX} material={m.gold} position={[0, 0.3, 0.285]} scale={[0.1, 0.12, 0.02]} />
-      <group position={[0, 0.5, -0.27]} rotation={[-o * 1.9, 0, 0]}><mesh geometry={BOX} material={m.wood} position={[0, 0.05, 0.275]} scale={[0.92, 0.1, 0.56]} castShadow /></group>
+      <group position={[0, 0.5, -0.27]} rotation={[-o * 1.9, 0, 0]}><mesh geometry={BOX} material={m.pwood} position={[0, 0.05, 0.275]} scale={[0.92, 0.1, 0.56]} castShadow /></group>
       {fl > 0 && <mesh geometry={SPH} material={m.gold} position={[0, 0.45 + 0.05 * fl, 0]} scale={[0.4, 0.14 * fl + 0.01, 0.22]} />}
       {fl > 0 && Array.from({length: 7}).map((_, k) => <mesh key={k} geometry={COIN} material={m.gold} position={[-0.3 + k * 0.1, 0.5 + 0.1 * fl + 0.03 * Math.sin(k * 2), 0.05 * Math.cos(k * 3)]} rotation={[0.6 * Math.sin(k), 0, 0.5 * Math.cos(k)]} />)}
     </group>; })}
   {(th.piles ?? []).map((p, i) => <group key={'p' + i} position={p.p} scale={p.s}>
-    <mesh geometry={CYL} material={m.wood} position={[0, 0.2, 0]} scale={[0.32, 0.4, 0.32]} castShadow />
+    <mesh geometry={CYL} material={m.pwood} position={[0, 0.2, 0]} scale={[0.32, 0.4, 0.32]} castShadow />
     <mesh geometry={SPH} material={m.olive} position={[0, 0.4, 0]} scale={[0.3, 0.12, 0.3]} />
   </group>)}
   {/* oil lamps: flame + glow, lit with the night */}
   <LampGlows m={m} k={th.lamps ?? mood} />
 </>;
-const LampGlows: React.FC<{m: GreekMats; k: number}> = ({m, k}) => { if (k < 0.02) return null; m.glow.opacity = 0.55 * k;
-  return <>{GREEK_LAMPS.map((p, i) => <group key={i} position={p}><mesh geometry={SPHS} material={m.flame} scale={[0.05, 0.09, 0.05]} /><mesh geometry={SPHS} material={m.glow} scale={0.6} /></group>)}</>; };
+const LampGlows: React.FC<{m: GreekMats; k: number}> = ({m, k}) => { if (k < 0.02) return null; m.glow.opacity = 0.35 * k;
+  return <>{[...GREEK_LAMPS, ...LANTERNS].map((p, i) => <group key={i} position={p}><mesh geometry={SPHS} material={m.flame} scale={[0.05, 0.09, 0.05]} /><mesh geometry={SPHS} material={m.glow} scale={0.22} /></group>)}</>; };
