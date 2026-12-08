@@ -1,0 +1,15 @@
+[hook] He rented every olive press in town, but there wasn't a single olive to press.
+[yousee] You see, it's the dead of winter, and every olive tree in Greece is bare.
+[broke] And Thales is a philosopher, famous for one thing: being broke.
+[coins] So when he walks into town and starts handing out coins, everyone stops.
+[owner] The press owner can't believe it. "Money? For a press? In winter?"
+[deals] He grabs the coins before Thales changes his mind. Then Thales walks to the next press. Then the next. By sundown, every press in town is his.
+[laugh] And the whole town is laughing. "If philosophy's so useful, why are you so poor?"
+[home] But Thales just smiles and goes home.
+[spring] Then spring comes, and every tree explodes with olives.
+[rush] Every farmer grabs his baskets and runs for the presses.
+[sign] But every single press has the same name on the door. Thales.
+[roof] Because all winter, while they laughed, he was up on his roof, reading the sky. And the sky said the olives are coming.
+[pay] Now every farmer who laughed is standing in his line, coins in hand, and Thales charges whatever he wants.
+[rich] He makes a fortune in one season.
+[end] Then he goes straight back to staring at the stars. He never wanted the money. He just wanted to prove a philosopher could get rich any time he liked.
