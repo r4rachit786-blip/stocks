@@ -7,7 +7,8 @@ import * as THREE from 'three';
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import {lookColor, lookToon, lookHex, type Tod} from '../../look/look';
 import {pop, cl, type V3} from '../../core/clock';
-import {dress, scatter, CLUMP, ROCK, LANTERNS, WINDOWS} from './dress';
+import {dress, scatter, CLUMP, ROCK, LANTERNS, WINDOWS, PLACED} from './dress';
+import {useLib, pbr, SkyLight, PropLayer, type Lib} from './assets';
 import {PRESS_X, PRESS_Z, PRESS_W, PRESS_D, PRESS_H, DOOR_W, DOOR_H, NEAR_Z, HOUSE, ROOF_SPOT, STALLS, FOUNTAIN, STOA_Z, TREES, tagOf, GREEK_LAMPS} from './greekData';
 
 const INK = '#241726', FONT = '"Archivo Black", Impact, sans-serif';
@@ -89,12 +90,12 @@ function paintCourse() { const c = cv(256, 128), g = c.getContext('2d')!, r = R(
   for (let row = 0; row < 3; row++) { let x = -r() * 30; while (x < 256) { const w = 30 + r() * 40; g.fillStyle = `rgba(${120 + r() * 50},${100 + r() * 40},${80 + r() * 30},${0.15 + r() * 0.2})`;
     g.beginPath(); g.roundRect(x + 2, row * 43 + 2, w - 4, 39, 8); g.fill(); g.strokeStyle = 'rgba(50,40,36,.55)'; g.lineWidth = 3; g.stroke(); x += w; } } return tex(c, true); }
 function paintInterior(i: number) { const c = cv(256, 368), g = c.getContext('2d')!, r = R(50 + i);
-  const gr = g.createRadialGradient(128, 150, 10, 128, 180, 260); gr.addColorStop(0, '#f0b468'); gr.addColorStop(0.5, '#a8643a'); gr.addColorStop(1, '#4a2a22'); g.fillStyle = gr; g.fillRect(0, 0, 256, 368);
-  g.fillStyle = '#5a3424'; g.fillRect(0, 300, 256, 68);   // floor
-  g.fillStyle = '#3a2218'; g.fillRect(20, 60, 16, 260); g.fillRect(10, 90, 236, 14);   // press beam + post
-  g.fillStyle = '#8a8070'; g.beginPath(); g.ellipse(150, 300, 70, 22, 0, 0, 7); g.fill(); g.fillStyle = '#6a6050'; g.fillRect(80, 270, 140, 30);   // press basin
-  for (let k = 0; k < 5; k++) { const x = 40 + k * 44 + r() * 8, h = 50 + r() * 30; g.fillStyle = ['#b85a32', '#c8602e', '#a84a2a'][k % 3]; g.beginPath(); g.ellipse(x, 300 - h / 2 - 20, 16, h / 2, 0, 0, 7); g.fill(); }
-  g.fillStyle = 'rgba(255,220,160,.35)'; g.beginPath(); g.moveTo(60, 0); g.lineTo(120, 0); g.lineTo(230, 368); g.lineTo(150, 368); g.closePath(); g.fill();   // light shaft
+  const gr = g.createRadialGradient(128, 150, 10, 128, 180, 260); gr.addColorStop(0, '#3a2a20'); gr.addColorStop(0.55, '#1e1610'); gr.addColorStop(1, '#0c0806'); g.fillStyle = gr; g.fillRect(0, 0, 256, 368);
+  g.fillStyle = '#2a1c14'; g.fillRect(0, 300, 256, 68);   // floor
+  g.fillStyle = '#140c08'; g.fillRect(20, 60, 16, 260); g.fillRect(10, 90, 236, 14);   // press beam + post
+  g.fillStyle = '#3a342c'; g.beginPath(); g.ellipse(150, 300, 70, 22, 0, 0, 7); g.fill(); g.fillStyle = '#2a2620'; g.fillRect(80, 270, 140, 30);   // press basin
+  for (let k = 0; k < 5; k++) { const x = 40 + k * 44 + r() * 8, h = 50 + r() * 30; g.fillStyle = ['#2e1e16', '#36241a', '#281a12'][k % 3]; g.beginPath(); g.ellipse(x, 300 - h / 2 - 20, 16, h / 2, 0, 0, 7); g.fill(); }
+  g.fillStyle = 'rgba(255,220,160,.05)'; g.beginPath(); g.moveTo(60, 0); g.lineTo(120, 0); g.lineTo(230, 368); g.lineTo(150, 368); g.closePath(); g.fill();   // light shaft
   return tex(c); }
 function paintRug() { const c = cv(512, 352), g = c.getContext('2d')!; g.fillStyle = '#8a2a2a'; g.fillRect(0, 0, 512, 352); g.fillStyle = '#2a3a6a'; g.fillRect(36, 36, 440, 280);
   g.fillStyle = '#c8432a'; g.fillRect(70, 70, 372, 212); g.strokeStyle = '#e8c070'; g.lineWidth = 6;
@@ -127,19 +128,17 @@ function pressHouse(b: Build, x: number, i: number) {
   b.box('col', '#3a2622', [x, DOOR_H / 2, z + 0.01], [DOOR_W, DOOR_H, 0.06]);
   for (const s of [-1, 1]) b.box('wood', '#8a5a32', [x + s * (DOOR_W / 2 + 0.1), DOOR_H / 2, z + 0.08], [0.2, DOOR_H + 0.1, 0.18]);
   b.box('wood', '#7a4a2a', [x, DOOR_H + 0.12, z + 0.1], [DOOR_W + 0.6, 0.24, 0.22]);
-  b.box('wood', '#9a6a3a', [x - DOOR_W / 2 + 0.05, DOOR_H / 2, z + 0.42], [0.1, DOOR_H - 0.1, 0.78], [0, 0.1, 0]);
+  b.box('door', '#c8b8a0', [x - DOOR_W / 2 + 0.05, DOOR_H / 2, z + 0.42], [0.1, DOOR_H - 0.1, 0.78], [0, 0.1, 0]);
   // small window + shutters
   const wx = x + (i % 2 ? -1.6 : 1.6);
   b.box('col', '#2a2430', [wx, 1.75, z + 0.01], [0.7, 0.8, 0.05]);
-  for (const s of [-1, 1]) b.box('wood', ['#2f6f86', '#5b7fb5', '#2f7f86'][i % 3], [wx + s * 0.55, 1.75, z + 0.05], [0.36, 0.86, 0.06]);
+  for (const s of [-1, 1]) b.box('shutter', ['#8fc4d0', '#a8bce0', '#90c8c8'][i % 3], [wx + s * 0.55, 1.75, z + 0.05], [0.36, 0.86, 0.06]);
   // the press itself out front: stone basin + upright + beam + weight stone (reads as "olive press")
   const px = x + (i % 2 ? 1.6 : -1.6), pz = z + 1.3;
   b.add('stone', CYL, '#b8ae9c', [px, 0.35, pz], [0.85, 0.7, 0.85]); b.add('col', CYL, '#6a5a4a', [px, 0.71, pz], [0.65, 0.04, 0.65]);
   b.add('stone', CYL, '#a89e8c', [px, 0.95, pz], [0.45, 0.4, 0.45], [Math.PI / 2, 0, 0]);
   b.box('wood', '#7a4a2a', [px - 0.95, 1.1, pz], [0.18, 2.2, 0.18]);
   b.box('wood', '#8a5a32', [px - 0.1, 1.75, pz], [2.2, 0.16, 0.16], [0, 0, -0.08]);
-  // amphorae by the wall
-  for (let k = 0; k < 3; k++) { const ax = x + (i % 2 ? -2.1 : 2.1) + (k - 1) * 0.0, az = z + 0.35 + k * 0.42; b.add('col', SPH, '#c8602e', [ax, 0.38, az], [0.2, 0.34, 0.2]); b.add('col', CYL, '#b8542a', [ax, 0.76, az], [0.07, 0.12, 0.07]); }
 }
 function house(b: Build) {
   const {x, z, w, d, h} = HOUSE;
@@ -148,7 +147,7 @@ function house(b: Build) {
   for (const [px, pz, sx, sz] of [[0, d / 2, w + 0.2, 0.2], [0, -d / 2, w + 0.2, 0.2], [w / 2, 0, 0.2, d + 0.2], [-w / 2, 0, 0.2, d + 0.2]] as [number, number, number, number][])
     b.box('stucco', '#efe4d0', [x + px, h + 0.45, z + pz], [sx, 0.55, sz], undefined, 2);   // parapet
   b.box('col', '#3a2622', [x + 0.8, 1.1, z + d / 2 + 0.01], [1.3, 2.2, 0.06]);
-  b.box('wood', '#2f6f86', [x + 0.8, 1.1, z + d / 2 + 0.05], [1.15, 2.05, 0.06]);
+  b.box('shutter', '#8fc4d0', [x + 0.8, 1.1, z + d / 2 + 0.05], [1.15, 2.05, 0.06]);
   b.box('wood', '#7a4a2a', [x + 0.8, 2.3, z + d / 2 + 0.1], [1.8, 0.2, 0.2]);
   b.box('col', '#c9b28e', [x + 0.8, 0.07, z + d / 2 + 0.45], [1.8, 0.14, 0.8]);           // doorstep
   b.box('col', '#2a2430', [x - 1.6, 1.8, z + d / 2 + 0.01], [0.7, 0.8, 0.05]);
@@ -193,9 +192,9 @@ function lane(b: Build) {
 }
 function ground(b: Build) {
   b.box('dirt', '#d2b48a', [-10, -0.06, 0], [260, 0.12, 200], undefined, 4);
-  b.box('pave', '#e0cfb2', [0, -0.0, 3.2], [40, 0.02, 11.4], undefined, 3);          // the press lane
-  b.box('pave', '#e6d6ba', [35, -0.0, -0.8], [26, 0.02, 18.5], undefined, 3);         // agora
-  b.box('pave', '#d8c6a6', [-25, -0.0, 1.8], [12, 0.02, 4.2], undefined, 3);           // in front of the house
+  b.box('pave', '#e0cfb2', [0, -0.0, 3.2], [40, 0.02, 11.4], undefined, 1.5);          // the press lane
+  b.box('pave', '#e6d6ba', [35, -0.0, -0.8], [26, 0.02, 18.5], undefined, 1.5);         // agora
+  b.box('pave', '#d8c6a6', [-25, -0.0, 1.8], [12, 0.02, 4.2], undefined, 1.5);           // in front of the house
   b.box('dirt', '#c8a67a', [-52, -0.005, 3], [36, 0.02, 3.2], undefined, 3);            // grove path
   // stone field walls along the grove
   for (const z of [GROVE_Z0, GROVE_Z1]) for (let x = -74; x < -38; x += 1.2) b.add('stone', BLOB, ['#b8ae9c', '#a89e8c', '#c4baa8'][Math.abs(Math.round(x * 3)) % 3], [x, 0.3, z], [0.62, 0.38, 0.45]);
@@ -261,26 +260,28 @@ const CONSTEL: {pts: [number, number][]; lines: [number, number][]} = (() => {
 
 // ---------------- materials (shared) ----------------
 function useGreekMats() {
+  const L = useLib();
   return useMemo(() => {
+    if (!L) return null;
     const tagTex = paintTag();
-    return {
-      col: toon({vertexColors: true}), stucco: toon({vertexColors: true, map: paintStucco()}), tile: toon({vertexColors: true, map: paintTiles()}),
-      pave: toon({vertexColors: true, map: paintPaving()}), dirt: toon({vertexColors: true, map: paintDirt()}), wood: toon({vertexColors: true, map: paintWood()}),
-      stone: toon({vertexColors: true}), bark: toon({vertexColors: true}), leaf: toon({vertexColors: true}), hill: toon({vertexColors: true}),
-      canopy: toon({color: '#6f8f4a'}), pwood: toon({color: '#a8743e', map: paintWood()}), pstone: toon({color: '#c4baa8'}), olive: toon({color: '#3a2a4a'}, 0.6), gold: toon({color: '#f2b234'}, 1.5), chest: toon({vertexColors: true, map: paintWood()}),
+    return {L,
+      col: toon({vertexColors: true}), stucco: pbr(L, 'white_stucco'), tile: pbr(L, 'clay_roof_tiles'),
+      pave: pbr(L, 'cobblestone_floor_01'), dirt: pbr(L, 'stony_dirt_path'), wood: pbr(L, 'rough_wood'), shutter: pbr(L, 'wood_shutter'), door: pbr(L, 'weathered_peeling_timber'),
+      stone: pbr(L, 'rustic_stone_wall'), bark: pbr(L, 'bark_brown_02'), leaf: toon({vertexColors: true}), hill: toon({vertexColors: true}),
+      canopy: toon({color: '#6f8f4a'}), pwood: pbr(L, 'old_wood_floor', {vertexColors: false, color: '#c8a888'}), pstone: pbr(L, 'rustic_stone_wall', {vertexColors: false, color: '#d8d0c4'}), olive: toon({color: '#3a2a4a'}, 0.6), gold: new THREE.MeshStandardMaterial({color: '#f4c24a', metalness: 1, roughness: 0.28}), chest: pbr(L, 'old_wood_floor'),
       tag: new THREE.MeshToonMaterial({map: tagTex}), signs: PRESS_X.map((_, i) => toon({map: paintSign(i)})),
       awn: STALLS.map((s) => { const c = cv(256, 64), g = c.getContext('2d')!; for (let k = 0; k < 8; k++) { g.fillStyle = k % 2 ? s.awn[1] : lookHex(s.awn[0]); g.fillRect(k * 32, 0, 32, 64); } g.fillStyle = INK; g.fillRect(0, 58, 256, 6); return toon({map: tex(c), side: THREE.DoubleSide}); }),
-      inside: PRESS_X.map((_, i) => new THREE.MeshBasicMaterial({map: paintInterior(i), color: '#d8c8b8'})),
-      wicker: toon({vertexColors: true, map: paintWeave()}), cloth: toon({vertexColors: true, map: paintCanvas()}), crate: toon({vertexColors: true, map: paintCrate()}),
-      stonec: toon({vertexColors: true, map: paintCourse()}), rug: toon({map: paintRug()}), bronze: toon({vertexColors: true}, 1.5), ember: new THREE.MeshBasicMaterial({color: new THREE.Color(2.4, 1.2, 0.4)}),
+      inside: PRESS_X.map((_, i) => new THREE.MeshBasicMaterial({map: paintInterior(i), color: '#a89888'})),
+      wicker: toon({vertexColors: true, map: paintWeave()}), cloth: toon({vertexColors: true, map: paintCanvas()}), crate: pbr(L, 'old_wood_floor'), oliv: new THREE.MeshStandardMaterial({color: '#2b2418', roughness: 0.42, metalness: 0, envMapIntensity: 0.5}),
+      stonec: pbr(L, 'rustic_stone_wall'), rug: toon({map: paintRug()}), bronze: toon({vertexColors: true}, 1.5), ember: new THREE.MeshBasicMaterial({color: new THREE.Color(2.4, 1.2, 0.4)}),
       grass: toon({color: '#c8a868'}), rock: toon({color: '#b8ae9c'}), win: new THREE.MeshBasicMaterial({color: '#2a2430', fog: false}),
       lantern: new THREE.MeshBasicMaterial({color: new THREE.Color(1.0, 0.75, 0.4)}), moon: new THREE.MeshBasicMaterial({color: new THREE.Color(1.6, 1.55, 1.35), fog: false, transparent: true}),
       glow: new THREE.MeshBasicMaterial({color: '#ffd490', transparent: true, opacity: 0.0, depthWrite: false, blending: THREE.AdditiveBlending, fog: false}),
       flame: new THREE.MeshBasicMaterial({color: new THREE.Color(2.2, 1.5, 0.6), fog: false}),
     };
-  }, []);
+  }, [L]);
 }
-export type GreekMats = ReturnType<typeof useGreekMats>;
+export type GreekMats = NonNullable<ReturnType<typeof useGreekMats>>;
 export const useGreek = useGreekMats;
 
 // ---------------- the town (static, built once) ----------------
@@ -313,7 +314,7 @@ export const GreekTown: React.FC<{m: GreekMats; f: number; tod: Tod; mood: numbe
     const win = new THREE.InstancedMesh(PLANE, m.win, WINDOWS.length); WINDOWS.forEach((w, i) => { oo.position.set(...w.p); oo.rotation.set(0, w.ry, 0); oo.scale.set(w.s[0], w.s[1], 1); oo.updateMatrix(); win.setMatrixAt(i, oo.matrix); });
     lan.frustumCulled = win.frustumCulled = false;
     const moon = new THREE.Mesh(new THREE.CircleGeometry(7, 32), m.moon); moon.position.set(30, 70, -170); moon.lookAt(0, 0, 0);
-    return {out, can, oli, blobs, olives, sky, clouds, sea, stars, grass, rock, lan, win, moon};
+    return {out, can, oli, blobs, olives, sky, clouds, sea, stars, grass, rock, lan, win, moon, placed: [...PLACED]};
   }, [m]);
   // season + sky colours
   const w = th.winter ?? 0, bloom = th.bloom ?? 0, ol = th.olives ?? 0;
@@ -329,6 +330,8 @@ export const GreekTown: React.FC<{m: GreekMats; f: number; tod: Tod; mood: numbe
   m.lantern.color.setRGB(0.9, 0.7, 0.45).lerp(new THREE.Color(2.2, 1.5, 0.6), Math.max(mood, tod === 'golden' ? 0.6 : 0));
   m.moon.opacity = mood;
   return <group>
+    <SkyLight L={m.L} sunset={tod === 'golden'} k={mood} />
+    <PropLayer L={m.L} list={built.placed} />
     {built.out.map((o, i) => <primitive key={i} object={o} />)}
     <primitive object={built.can} /><primitive object={built.oli} /><primitive object={built.grass} /><primitive object={built.rock} /><primitive object={built.lan} /><primitive object={built.win} />{mood > 0.05 && <primitive object={built.moon} />}
     <primitive object={built.sky} /><primitive object={built.clouds} /><primitive object={built.sea} /><primitive object={built.stars} />
@@ -368,9 +371,7 @@ export const CONSTEL_POS = CPOS;
 /** story props: coins (gold discs, stacked or a loose handful), chests (lid opens, gold heap rises), olive piles / full baskets */
 const COIN = new THREE.CylinderGeometry(0.06, 0.06, 0.018, 16);
 export const GreekProps: React.FC<{m: GreekMats; th: GreekThings; mood: number}> = ({m, th, mood}) => <>
-  {(th.coins ?? []).filter((c) => c.p[1] > 0.5).map((c, i) => <group key={'b' + i} position={[c.p[0], 0, c.p[2]]}>
-    <mesh geometry={CYL} material={m.pwood} position={[0, (c.p[1] - 0.04) / 2, 0]} scale={[0.32, c.p[1] - 0.04, 0.32]} castShadow receiveShadow />
-    <mesh geometry={CYL} material={m.pstone} position={[0, c.p[1] - 0.02, 0]} scale={[0.26, 0.05, 0.26]} /></group>)}
+  <Stands m={m} coins={th.coins ?? []} />
   {(th.coins ?? []).map((c, i) => <group key={'c' + i} position={c.p}>{Array.from({length: c.n}).map((_, k) => { const sp = c.spread ?? 0, a = k * 2.4;
     return <mesh key={k} geometry={COIN} material={m.gold} position={[Math.cos(a) * sp * Math.sqrt(k / c.n), sp ? 0.01 * (k % 3) : k * 0.02, Math.sin(a) * sp * Math.sqrt(k / c.n)]} rotation={[sp ? 0.3 * Math.sin(k) : 0, 0, sp ? 0.25 * Math.cos(k * 1.7) : 0]} castShadow />; })}</group>)}
   {(th.chests ?? []).map((c, i) => { const s = c.s ?? 1, o = c.open ?? 0, fl = c.fill ?? 0;
@@ -389,5 +390,11 @@ export const GreekProps: React.FC<{m: GreekMats; th: GreekThings; mood: number}>
   {/* oil lamps: flame + glow, lit with the night */}
   <LampGlows m={m} k={th.lamps ?? mood} />
 </>;
+/** coin stands: a scanned wine barrel whose lid is at the coins' height */
+const Stands: React.FC<{m: GreekMats; coins: Coins[]}> = ({m, coins}) => {
+  const key = coins.filter((c) => c.p[1] > 0.5).map((c) => c.p.map((v) => v.toFixed(2)).join(',')).join(';');
+  const list = useMemo(() => coins.filter((c) => c.p[1] > 0.5).map((c, i) => ({m: 'wine_barrel_01' as const, p: [c.p[0], 0, c.p[2]] as V3, s: (c.p[1] - 0.01) / 0.87, ry: 0.4 + i})), [key]);
+  return <PropLayer L={m.L} list={list} />;
+};
 const LampGlows: React.FC<{m: GreekMats; k: number}> = ({m, k}) => { if (k < 0.02) return null; m.glow.opacity = 0.35 * k;
   return <>{[...GREEK_LAMPS, ...LANTERNS].map((p, i) => <group key={i} position={p}><mesh geometry={SPHS} material={m.flame} scale={[0.05, 0.09, 0.05]} /><mesh geometry={SPHS} material={m.glow} scale={0.22} /></group>)}</>; };

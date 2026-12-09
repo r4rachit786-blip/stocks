@@ -3,6 +3,7 @@
 // windows light up at night, and instanced grass / stone scatter that avoids the paths. Everything is generated from code.
 import * as THREE from 'three';
 import type {V3} from '../../core/clock';
+import type {Placed} from './assets';
 import {PRESS_X, PRESS_Z, PRESS_W, DOOR_W, DOOR_H, NEAR_Z, HOUSE, ROOF_SPOT, STALLS, STOA_Z, FOUNTAIN, TREES} from './greekData';
 
 const R = (s: number) => () => ((s = (s * 16807 + 11) % 2147483647) / 2147483647);
@@ -26,15 +27,19 @@ export const CLUMP = (() => { const parts: THREE.BufferGeometry[] = []; for (let
   m.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); m.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); return m; })();
 export {ROCK};
 
-const amph = (add: Add, p: V3, s = 1, col = '#c8602e', tilt = 0) => { add('col', AMPHORA, col, p, [s, s, s], [tilt, 0, tilt * 0.6]);
-  for (const sx of [-1, 1]) add('col', new THREE.TorusGeometry(0.06, 0.018, 6, 10, Math.PI), col, [p[0] + sx * 0.1 * s, p[1] + 0.78 * s, p[2]], [s, s, s], [0, 0, sx * 1.2]); };
-const basket = (add: Add, p: V3, s = 1, full = true) => { add('wicker', BASKET, '#c89a5a', p, [s, s, s]); if (full) for (let k = 0; k < 9; k++) { const a = k * 2.4, d = k ? 0.17 : 0; add('col', SPH, ['#3a3426', '#4a4a2a', '#2e2a2a', '#5a5a30'][k % 4], [p[0] + Math.cos(a) * d * s, p[1] + (0.31 + (k ? 0 : 0.04)) * s, p[2] + Math.sin(a) * d * s], [0.08 * s, 0.07 * s, 0.08 * s]); } };
+/** real (scanned) props placed by dress(): rendered by assets.tsx PropLayer as instanced glTF models */
+export const PLACED: Placed[] = [];
+const place = (m: Placed['m'], p: V3, s = 1, ry = 0, rx = 0) => PLACED.push({m, p, s, ry, rx});
+let _pk = 0;
+const VASES = ['ceramic_vase_01', 'ceramic_vase_03', 'ceramic_vase_02', 'ceramic_vase_01'] as const;
+const amph = (_add: Add, p: V3, s = 1, _col = '', tilt = 0) => { const m = VASES[_pk++ % 4]; place(m, p, s * (m === 'ceramic_vase_02' ? 2.4 : 1.9), _pk * 1.7, tilt * 0.5); };
+const basket = (add: Add, p: V3, s = 1, full = true) => { const k = 2.1 * s; place('wicker_basket_02', p, k, _pk++ * 0.9);
+  if (full) for (let i = 0; i < 11; i++) { const a = i * 2.4, d = i ? 0.075 * k * Math.sqrt(i / 11) : 0; add('oliv', SPH, ['#3a3426', '#4a4a2a', '#2e2a2a', '#5a5a30'][i % 4], [p[0] + Math.cos(a) * d, p[1] + 0.185 * k + (i ? 0 : 0.015), p[2] + Math.sin(a) * d], [0.035 * k, 0.03 * k, 0.035 * k]); } };
 const sack = (add: Add, p: V3, s = 1, ry = 0) => { add('cloth', SPH, '#d8c098', [p[0], p[1] + 0.25 * s, p[2]], [0.26 * s, 0.3 * s, 0.22 * s], [0, ry, 0.1]); add('col', CYL, '#8a6a3a', [p[0], p[1] + 0.55 * s, p[2]], [0.06 * s, 0.06 * s, 0.06 * s]); };
-const crate = (box: Box, p: V3, s = 1, ry = 0) => box('crate', '#b8864e', [p[0], p[1] + 0.25 * s, p[2]], [0.6 * s, 0.5 * s, 0.5 * s], [0, ry, 0]);
+const crate = (_box: Box, p: V3, s = 1, ry = 0) => place('wooden_crate_02', [p[0], p[1] * 0.8, p[2]], 0.85 * s, ry + Math.PI / 2);
 const logs = (add: Add, p: V3, ry = 0) => { for (let i = 0; i < 9; i++) { const row = i < 4 ? 0 : i < 7 ? 1 : 2, k = i < 4 ? i : i < 7 ? i - 4 : i - 7, n = [4, 3, 2][row];
   const lx = (k - (n - 1) / 2) * 0.2; add('bark', CYL, ['#7a5a3a', '#8a6a48', '#6a4a2a'][i % 3], [p[0] + Math.cos(ry) * lx, p[1] + 0.1 + row * 0.18, p[2] - Math.sin(ry) * lx], [0.09, 0.9, 0.09], [Math.PI / 2, ry, 0]); } };
-const potPlant = (add: Add, p: V3, s = 1, flower = '') => { add('col', POT, '#c8602e', p, [s, s, s]); add('leaf', BLOB, '#5a8a3a', [p[0], p[1] + 0.5 * s, p[2]], [0.24 * s, 0.24 * s, 0.24 * s]);
-  if (flower) for (let i = 0; i < 4; i++) add('col', SPH, flower, [p[0] + Math.cos(i * 1.6) * 0.15 * s, p[1] + 0.62 * s, p[2] + Math.sin(i * 1.6) * 0.15 * s], [0.05 * s, 0.05 * s, 0.05 * s]); };
+const potPlant = (_add: Add, p: V3, s = 1, _flower = '') => place('potted_plant_02', p, 2.0 * s, _pk++ * 2.1);
 const bench = (box: Box, p: V3, ry = 0, w = 1.6) => { box('wood', '#9a6a3a', [p[0], 0.45, p[2]], [w, 0.08, 0.38], [0, ry, 0]); for (const s of [-1, 1]) box('wood', '#6a3a22', [p[0] + Math.cos(ry) * s * (w / 2 - 0.15), 0.21, p[2] - Math.sin(ry) * s * (w / 2 - 0.15)], [0.08, 0.42, 0.32], [0, ry, 0]); };
 
 /** lantern positions (hanging by doors) -> fx glows + small emissive globes */
@@ -43,12 +48,30 @@ export const LANTERNS: V3[] = [];
 export const WINDOWS: {p: V3; s: [number, number]; ry: number}[] = [];
 
 export function dress(add: Add, box: Box) {
-  const r = R(301);
+  const r = R(301); PLACED.length = 0; _pk = 0;
   // ---------- press lane ----------
   PRESS_X.forEach((x, i) => {
     const side = i % 2 ? 1 : -1, z = PRESS_Z;   // side = where the window is; the press sits on the other side
     // big storage jars + amphora rows against the wall, olive baskets + sacks by the press, a bench, firewood
-    for (let k = 0; k < 3; k++) add('col', PITHOS, ['#c8602e', '#b85a32', '#d0703a'][k], [x + side * (1.3 + k * 0.55), 0, z + 0.45 + (k % 2) * 0.12], [0.75, 0.75 + k * 0.05, 0.75]);
+    for (let k = 0; k < 3; k++) place('antique_ceramic_vase_01', [x + side * (1.3 + k * 0.55), 0, z + 0.45 + (k % 2) * 0.12], 1.75 + k * 0.1, k * 2);
+    // barrels, bucket, stool with a jug + bowl, a lantern on the step, stones along the wall base
+    place('wine_barrel_01', [x - side * 1.45, 0, z + 0.5], 1.05, i); place('wine_barrel_01', [x - side * 1.0, 0, z + 0.4], 0.95, i + 1);
+    place('wooden_bucket_01', [x - side * 1.2, 0, z + 1.15], 1.3, i * 0.7); place('wooden_stool_01', [x + side * 2.0, 0, z + 1.4], 1.2, i * 1.3);
+    place('brass_pot_01', [x + side * 2.0, 0.53, z + 1.4], 0.9, i * 2.2); place('wooden_bowl_01', [x - side * 1.0, 0.86, z + 0.4], 1.3, i);
+    place('brass_pot_01', [x + side * 0.95, 0, z + 0.3], 1.4, i * 0.5);
+    place('wooden_ladder', [x + side * 2.5, 0, z + 0.45], 1.35, side > 0 ? Math.PI / 2 : -Math.PI / 2, 0); place('wooden_broom', [x + DOOR_W / 2 + 0.7, 0, z + 0.2], 1.0, 0.3, -0.12);
+    // foreground cluster in front of each press (out of focus in the close shots): olives, a sack, a tipped amphora, a stool
+    { const fx = x - side * 2.6, fz = z + 3.4; basket(add, [fx, 0, fz], 1.0, true); basket(add, [fx + 0.55, 0, fz + 0.25], 0.9, true); sack(add, [fx - 0.5, 0, fz - 0.2], 1.0, 0.6);
+      place('ceramic_vase_01', [fx + 0.2, 0.1, fz + 0.75], 1.9, 0.5, 1.45); place('wooden_stool_01', [fx + 1.1, 0, fz - 0.35], 1.1, i); place('planter_pot_clay', [fx + 1.15, 0.47, fz - 0.35], 1.4, i);
+      for (let k = 0; k < 4; k++) place((['rock_07', 'stone_01'] as const)[k % 2], [fx - 0.9 + r() * 2.4, 0, fz + 0.6 + r() * 0.6], 1.4 + r() * 2, r() * 6); }
+    // near-camera cluster, low left of the doorway (soft foreground in the close shots)
+    // low items only (< 0.3 m) so they sit under the characters' feet in frame: a tray of olives, a tipped jug, a bowl, spilled olives, stones
+    { const gx = x + 0.55, gz = z + 3.45; place('wicker_basket_01', [gx - 0.45, 0, gz], 1.8, i);
+      for (let k = 0; k < 14; k++) { const a = k * 2.4, d = 0.22 * Math.sqrt(k / 14); add('oliv', SPH, ['#3a3426', '#4a4a2a', '#2e2a2a', '#5a5a30'][k % 4], [gx - 0.45 + Math.cos(a) * d, 0.11, gz + Math.sin(a) * d * 0.8], [0.032, 0.028, 0.032]); }
+      place('wooden_bowl_01', [gx + 0.45, 0, gz - 0.25], 1.4, i);
+      for (let k = 0; k < 9; k++) add('oliv', SPH, '#3a3426', [gx + 0.1 + r() * 0.6, 0.025, gz + 0.1 + r() * 0.4], [0.03, 0.025, 0.03]);
+      for (let k = 0; k < 5; k++) place((['stone_01', 'rock_09', 'stone_01'] as const)[k % 3], [gx - 0.9 + r() * 1.8, 0, gz - 0.2 + r() * 0.45], 1.0 + r() * 1.0, r() * 6); } place('wooden_lantern_01', [x + DOOR_W / 2 + 0.25, 0, z + 0.35], 1.2, i);
+    for (let k = 0; k < 6; k++) place((['rock_07', 'rock_09', 'stone_01'] as const)[k % 3], [x - 2.4 + k * 0.95 + r() * 0.3, 0, z + 0.12 + r() * 0.25], 1.6 + r() * 2.2, r() * 6);
     for (let k = 0; k < 4; k++) amph(add, [x + side * (2.45 - (k % 2) * 0.05), 0, z + 0.4 + k * 0.32], 0.8 + (k % 3) * 0.08, ['#c8602e', '#a84a2a', '#d8743a', '#b85a32'][k], (k === 3 ? 0.35 : 0));
     for (let k = 0; k < 3; k++) basket(add, [x - side * (0.6 + k * 0.5), 0, z + 2.1 + (k % 2) * 0.35], 0.9, k !== 1);
     sack(add, [x - side * 2.3, 0, z + 0.5], 1, 0.3); sack(add, [x - side * 2.0, 0, z + 0.75], 0.85, -0.4); crate(box, [x - side * 2.35, 0, z + 1.1], 1, 0.2); crate(box, [x - side * 2.35, 0.5, z + 1.1], 0.8, -0.2);
@@ -56,7 +79,6 @@ export function dress(add: Add, box: Box) {
     // lintel lanterns + hanging garlic / herbs + a canvas awning strip over the door
     LANTERNS.push([x + DOOR_W / 2 + 0.35, 2.05, z + 0.35]);
     box('col', '#2a2430', [x + DOOR_W / 2 + 0.35, 2.32, z + 0.2], [0.04, 0.3, 0.04]);
-    for (let k = 0; k < 5; k++) add('cloth', SPH, '#f0e6d0', [x - DOOR_W / 2 - 0.3 - k * 0.12, 2.0 - (k % 2) * 0.12, z + 0.12], [0.06, 0.08, 0.06]);
     box('cloth', ['#c8432a', '#2f6f86', '#e8b040', '#5b7fb5', '#7aa04a', '#c8602e'][i], [x, DOOR_H + 1.02, z + 0.45], [DOOR_W + 1.4, 0.04, 0.8], [0.3, 0, 0]);
     // wall base: stone course strip
     box('stonec', '#c9b8a0', [x, 0.32, z + 0.03], [PRESS_W - 0.1, 0.64, 0.08], undefined, 1);

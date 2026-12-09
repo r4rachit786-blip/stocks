@@ -19,6 +19,12 @@ export const BEAT: Record<string, [number, number]> = {
 };
 /** background blur scale (engine default 0.47); house rule: shallow focus, the background goes soft */
 export const DOF = 0.8;
+/** PBR world: grade saturation scaled toward neutral (1 = engine default) */
+export const SAT = 0.3;
+/** fake fill lights scaled down (the sky HDRI fills the shadows); sun scaled */
+export const FILL = 0.35, SUN = 1.35;
+/** Ricks Clips worlds carry no ink lines (only the characters are drawn); screen-space AO light (the textures have their own AO) */
+export const INK = false, AO = 0.35;
 /** night mood 0..1 */
 export const MOOD = (f: number) => (BEAT[shotAt(f).name] ?? [0, 0])[0];
 export const WINTER = (f: number) => (BEAT[shotAt(f).name] ?? [0, 0])[1];

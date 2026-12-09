@@ -187,6 +187,10 @@ export const LOOK_COLOUR: Record<Tod, ColourOpts> | null = V5 ? null : {
   golden: {vib: [0.0, 0.08, 0.3, 0.5], hue: [0.4, -0.12, 0.0, -0.15], hue2: [-0.1, 0.82]},
   workshop: {vib: [0.0, 0.08, 0.3, 0.5], hue: [0.4, -0.42, -0.15, -0.2], hue2: [0.0, 0.84]},
 };
+/** ENGINE v1.3: a story may scale every grade / vibrance saturation toward neutral (SAT < 1, PBR worlds want muted colour) */
+{ const S = (STORY_LOOK as any).SAT as number | undefined;
+  if (S !== undefined) { for (const g of Object.values(LOOK_GRADE)) g.sat = g.sat.map((v) => 1 + (v - 1) * S) as any;
+    if (LOOK_COLOUR) for (const c of Object.values(LOOK_COLOUR)) c.vib = [c.vib[0] * S, c.vib[1], c.vib[2], c.vib[3]]; } }
 export const LOOK_BLACK: [number, number, number] = [10 / 255, 9 / 255, 20 / 255];   // lifted, blue-violet black
 /** premium: bloom only on real highlights (threshold .82 -> .92, intensity .55 -> .33). The old bloom was the largest single source of the milky veil. */
 export const LOOK_BLOOM = V4 ? {intensity: 0.55, threshold: 0.82, smoothing: 0.25, radius: 0.75} : {intensity: 0.33, threshold: 0.92, smoothing: 0.25, radius: 0.75};
