@@ -15,7 +15,7 @@ call npx tsx --tsconfig src\videos\%VIDEO%\tsconfig.json src\engine\check\gates.
 echo == rendering 1924 frames at 4K (this is the long part) ==
 call npx remotion render src\index.ts Video out\thales_4k_frames --sequence --image-format=png --scale=2 --concurrency=1 --timeout=300000 || (echo Render failed.& pause & exit /b 1)
 echo == finishing ==
-%PY% post_4k.py out\thales_4k_frames %* || (echo Finishing failed.& pause & exit /b 1)
+%PY% post_4k.py out\thales_4k_frames --sfx audio\cues.txt %* || (echo Finishing failed.& pause & exit /b 1)
 start "" "%USERPROFILE%\Downloads\Thales_Olive_4K"
 echo Done.
 pause

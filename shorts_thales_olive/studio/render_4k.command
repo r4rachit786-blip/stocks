@@ -12,6 +12,6 @@ echo "== checks =="; npx tsx --tsconfig src/videos/$VIDEO/tsconfig.json src/engi
 echo "== rendering 1924 frames at 4K (this is the long part) =="
 npx remotion render src/index.ts Video out/thales_4k_frames --sequence --image-format=png --scale=2 --concurrency=2 || { read -p "Render failed. Press Enter"; exit 1; }
 echo "== finishing =="
-python3 post_4k.py out/thales_4k_frames "$@" || { read -p "Finishing failed. Press Enter"; exit 1; }
+python3 post_4k.py out/thales_4k_frames --sfx audio/cues.txt "$@" || { read -p "Finishing failed. Press Enter"; exit 1; }
 open ~/Downloads/Thales_Olive_4K 2>/dev/null
 read -p "Done. Press Enter to close."
