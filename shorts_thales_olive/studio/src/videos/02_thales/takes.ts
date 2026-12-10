@@ -40,7 +40,7 @@ const RAW_TAKES: Take[] = [
     K(T('owner', 'believe'), 'presser2', 'MCU', -14, 3, 38, {move: 'arc', lead: 0.3, dur: 0.7, push: 1.06}),
     K(T('owner', 'winter'), 'presser2', 'CU', -10, 2, 36, {move: 'dolly', lead: 0.25, dur: 0.4, push: 1.05}),
     K(T('deals', 'grabs'), ['presser2', 'thales'], 'MS', 14, 6, 40, {move: 'pullpush', lead: 0.2, dur: 0.6, bump: 0.2}),
-    K(T('deals', 'then'), 'thales', 'FS', 4, 8, 42, {move: 'arc', lead: 0.2, dur: 1.0, arc: -12}),
+    K(T('deals', 'then'), 'thales', 'FS', 4, 8, 42, {move: 'arc', lead: 0.2, dur: 1.0, arc: -12, sx: 0.08}),
     K(T('deals', 'press'), 'prop:tag2', 'MS', 6, 4, 40, {move: 'dolly', lead: 0.3, dur: 0.6, push: 1.06}),
     K(T('deals', 'next', 2), 'prop:tag3', 'MS', -6, 4, 40, {move: 'pan', lead: 0.25, dur: 0.6, push: 1.06})]},
   {name: 'sundown', why: 'sundown: crane down over the lane as the last tags pop, land on Thales on "his"', keys: [
@@ -64,9 +64,9 @@ const RAW_TAKES: Take[] = [
   {name: 'name', why: 'THE hard cut: Thales in the last press door, smug, on "Thales."', keys: [
     K(R.name, 'thales', 'CU', -12, 2, 36, {push: 1.06})]},
   {name: 'roof', why: 'winter-night flashback: from the laughing crowd crane up to Thales on his roof on "roof", tilt to the sky on "sky", stars form an olive branch on "coming"', keys: [
-    K(R.roof, ['mocker', 'farmer1', 'farmer3'], 'MS', -10, 4, 40, {push: 1.04}),
+    K(R.roof, ['mocker', 'farmer1', 'farmer3'], 'MS', -10, 4, 40, {push: 1.04, sx: -0.06, sy: 0.1}),
     K(T('roof', 'roof'), 'thales', 'MS', 24, 3, 42, {sx: 0.45, sy: 0.4, move: 'arc', lead: 0.6, dur: 1.0}),
-    K(T('roof', 'sky'), 'prop:constel', 'WS', -8, -18, 44, {move: 'pan', lead: 0.2, dur: 1.0, push: 1.04}),
+    K(T('roof', 'sky'), 'prop:constel', 'EWS', -8, -18, 44, {move: 'dolly', lead: 0.2, dur: 1.0, push: 1.04}),
     K(T('roof', 'coming'), 'prop:constel', 'MS', -6, -16, 42, {move: 'dolly', lead: 0.3, dur: 0.6, push: 1.05})]},
   {name: 'pay', why: 'spring day: the line of farmers who laughed, coins in hand, push to Thales on "charges"', keys: [
     K(R.pay, ['mocker', 'farmer1', 'farmer3'], 'MS', 40, 6, 42, {arc: -10}),

@@ -162,7 +162,7 @@ export function solveFit(pts: THREE.Vector3[], anchor: THREE.Vector3, B: Basis, 
 }
 
 // ---------------- setups ----------------
-export const CREEP = 2.5, ARC_DRIFT = 5;
+export const CREEP = 0.5, ARC_DRIFT = 5;
 const WH = 3 / 30;
 const whipAmt = (rt: number) => { for (const w of WHIPS) { const d = rt - w.t;
   if (d >= -WH && d < 0) { const u = (d + WH + 1 / 30) / WH; return {ang: w.s * 0.6 * u * u, blur: 10 * u * u}; }
@@ -224,7 +224,7 @@ function frameAt(s: Setup, rt: number, u: number, lt: number, shot: string) {
   return {C, B, fov, anchor: smp.anchor, el, az};
 }
 const cache = new Map<string, ReturnType<typeof frameAt>>();
-export const clearCamCache = () => cache.clear();
+export const clearCamCache = () => { cache.clear(); solvedCache.clear(); };
 type Solved = {p: THREE.Vector3; fwd: THREE.Vector3; fov: number; anchor: THREE.Vector3; az: number; el: number};
 /** one key held (no travel): position + aim, incl. its own push creep / arc / tripod pan */
 function heldAt(tk: (typeof TK)[number], j: number, rt: number): Solved {
@@ -268,11 +268,13 @@ function solvedAt(rt: number): Solved & {u: number; moving: boolean; move?: Move
   const p = lerpV(A.p, B.p, ep), aim = lerpV(A.anchor, B.anchor, ea), fwd = aim.clone().sub(p).normalize();
   return {p, fwd, fov: A.fov + (B.fov - A.fov) * ep, anchor: aim, az: angLerp(A.az, B.az, ea), el: A.el + (B.el - A.el) * ea, u, moving, move: mv, j};
 }
+const solvedCache = new Map<number, ReturnType<typeof solvedAt>>();
+const solvedC = (t: number) => { const k = Math.round(t * 1920); let z = solvedCache.get(k); if (!z) { z = solvedAt(t); if (solvedCache.size > 4000) solvedCache.clear(); solvedCache.set(k, z); } return z; };
 export function camAt(rt: number): Cam {
   const {tk, j, moving, u} = takeState(rt), s = tk.ks[j].s;
-  const n = moving ? (s.smooth ?? 5) : Math.min(s.smooth ?? 5, (j + 1 < tk.ks.length && tk.ks[j + 1].s.move === 'whip') ? 2 : 5);
+  const n = moving ? (s.smooth ?? 12) : Math.min(s.smooth ?? 12, (j + 1 < tk.ks.length && tk.ks[j + 1].s.move === 'whip') ? 2 : 12);
   let p = V(0, 0, 0), fwd = V(0, 0, 0), fovS = 0, anchor = V(0, 0, 0), ws = 0;
-  for (let q = -n; q <= n; q++) { const t = cl(rt + q / 30, tk.t0, tk.t1 - 1 / 30), w = n + 1 - Math.abs(q), z = solvedAt(t);
+  for (let q = -n; q <= n; q++) { const t = cl(rt + q / 30, tk.t0, tk.t1 - 1 / 30), w = n + 1 - Math.abs(q), z = solvedC(t);
     p.addScaledVector(z.p, w); fwd.addScaledVector(z.fwd, w); fovS += z.fov * w; anchor.addScaledVector(z.anchor, w); ws += w; }
   p.multiplyScalar(1 / ws); fwd.normalize(); anchor.multiplyScalar(1 / ws);
   const F = {fov: fovS / ws, anchor};
