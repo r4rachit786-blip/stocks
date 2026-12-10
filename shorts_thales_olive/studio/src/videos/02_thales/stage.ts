@@ -156,9 +156,9 @@ export function stage(f: number): Stage {
     case 'end': {
       spring(); th.stars = 1; th.constel = 1;
       const mo = W('end', 'money'), li = W('end', 'liked');
-      P.push({who: 'thales', p: [ROOF_SPOT[0], ROOF_Y + 0.42, ROOF_SPOT[2]], sit: true, ...seq(lf, [[0, 'think', 'happy'], [mo, 'idle', 'closed'], [li - 10, 'wink', 'smug']]),
+      P.push({who: 'thales', p: [ROOF_SPOT[0], ROOF_Y, ROOF_SPOT[2]], ...seq(lf, [[0, 'think', 'happy'], [mo, 'idle', 'closed'], [li - 10, 'wink', 'smug']]),
         gaze: lf < li - 10 ? [ROOF_SPOT[0] + 1, ROOF_Y + 30, ROOF_SPOT[2] - 40] : 'cam'});
-      th.chests!.push({p: [ROOF_SPOT[0] + 0.05, ROOF_Y, ROOF_SPOT[2] + 0.95], ry: 0.2, open: 0.25, fill: 1, s: 0.8});
+      th.chests!.push({p: [ROOF_SPOT[0] + 1.25, ROOF_Y, ROOF_SPOT[2] + 0.15], ry: -0.3, open: 0.25, fill: 1, s: 0.8});
       break; }
   }
   autoGaze(P, []);
