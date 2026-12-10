@@ -22,10 +22,10 @@ export const ROOF_SPOT: V3 = [HOUSE.x - 0.4, ROOF_Y, HOUSE.z - 1.0];
 export const AGORA = {x: 35, z: 0};
 export const FOUNTAIN: V3 = [35, 0, -1.5];
 export const STALLS: {p: V3; awn: [string, string]; goods: string}[] = [
-  {p: [27.5, 0, -4.5], awn: ['#c8432a', '#f2e3c0'], goods: 'jars'},
-  {p: [42.5, 0, -4.5], awn: ['#2f6f86', '#f2e3c0'], goods: 'fish'},
-  {p: [28, 0, 5.5], awn: ['#e8b040', '#f2e3c0'], goods: 'bread'},
-  {p: [42, 0, 5.5], awn: ['#5b7fb5', '#f2e3c0'], goods: 'cloth'},
+  {p: [27.5, 0, -4.5], awn: ['#9a5a44', '#e6d8bc'], goods: 'jars'},
+  {p: [42.5, 0, -4.5], awn: ['#5a6a70', '#e6d8bc'], goods: 'fish'},
+  {p: [28, 0, 5.5], awn: ['#8a7248', '#e6d8bc'], goods: 'bread'},
+  {p: [42, 0, 5.5], awn: ['#6a7a7a', '#e6d8bc'], goods: 'cloth'},
 ];
 export const STOA_Z = -10;
 
@@ -36,7 +36,7 @@ export const TREES: [number, number, number, number][] = (() => {
   for (let x = GROVE.x1 - 2; x > GROVE.x0; x -= 5.2) for (let z = GROVE.z0; z < GROVE.z1; z += 5.0) {
     if (Math.abs(z - 3) < 2.2) continue;
     if (x > -52 && z > 3) continue;   // keep the camera corridor south of the grove path clear
-    o.push([x + (r() - 0.5) * 1.6, z + (r() - 0.5) * 1.6, 0.85 + r() * 0.4, Math.floor(r() * 1000)]);
+    o.push([x + (r() - 0.5) * 1.6, z + (r() - 0.5) * 1.6, 1.35 + r() * 0.5, Math.floor(r() * 1000)]);
   }
   return o;
 })();

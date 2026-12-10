@@ -18,6 +18,7 @@ export const POT = lathe([[0, 0], [0.12, 0], [0.18, 0.1], [0.2, 0.26], [0.17, 0.
 export const BOWL = lathe([[0, 0], [0.1, 0], [0.2, 0.06], [0.25, 0.14], [0.24, 0.15], [0, 0.04]]);
 export const BASKET = lathe([[0, 0], [0.2, 0], [0.26, 0.08], [0.3, 0.3], [0.31, 0.32], [0.0, 0.3]], 16);
 const CYL = new THREE.CylinderGeometry(1, 1, 1, 12), SPH = new THREE.SphereGeometry(1, 12, 8), BOXG = new THREE.BoxGeometry(1, 1, 1);
+const PRISM = (() => { const sh = new THREE.Shape(); sh.moveTo(-0.5, 0); sh.lineTo(0.5, 0); sh.lineTo(0, 1); sh.closePath(); const g = new THREE.ExtrudeGeometry(sh, {depth: 1, bevelEnabled: false}); g.translate(0, 0, -0.5); return g; })();
 const BLOB = new THREE.IcosahedronGeometry(1, 1), ROCK = new THREE.IcosahedronGeometry(1, 0);
 /** grass clump: 7 thin blades fanned out, base at y = 0, height 1 */
 export const CLUMP = (() => { const parts: THREE.BufferGeometry[] = []; for (let i = 0; i < 7; i++) { const g = new THREE.ConeGeometry(0.05, 1, 3, 1, true); g.translate(0, 0.5, 0);
@@ -56,14 +57,14 @@ export function dress(add: Add, box: Box) {
     for (let k = 0; k < 3; k++) place('antique_ceramic_vase_01', [x + side * (1.3 + k * 0.55), 0, z + 0.45 + (k % 2) * 0.12], 1.75 + k * 0.1, k * 2);
     // barrels, bucket, stool with a jug + bowl, a lantern on the step, stones along the wall base
     place('wine_barrel_01', [x - side * 1.45, 0, z + 0.5], 1.05, i); place('wine_barrel_01', [x - side * 1.0, 0, z + 0.4], 0.95, i + 1);
-    place('wooden_bucket_01', [x - side * 1.2, 0, z + 1.15], 1.3, i * 0.7); place('wooden_stool_01', [x + side * 2.0, 0, z + 1.4], 1.2, i * 1.3);
-    place('brass_pot_01', [x + side * 2.0, 0.53, z + 1.4], 0.9, i * 2.2); place('wooden_bowl_01', [x - side * 1.0, 0.86, z + 0.4], 1.3, i);
+    place('wooden_bucket_01', [x - side * 1.2, 0, z + 1.15], 1.3, i * 0.7); place('wooden_stool_01', [x - side * 2.4, 0, z + 1.8], 1.2, i * 1.3);
+    place('brass_pot_01', [x - side * 2.4, 0.53, z + 1.8], 0.9, i * 2.2); place('wooden_bowl_01', [x - side * 1.0, 0.86, z + 0.4], 1.3, i);
     place('brass_pot_01', [x + side * 0.95, 0, z + 0.3], 1.4, i * 0.5);
     place('wooden_ladder', [x + side * 2.5, 0, z + 0.45], 1.35, side > 0 ? Math.PI / 2 : -Math.PI / 2, 0); place('wooden_broom', [x + DOOR_W / 2 + 0.7, 0, z + 0.2], 1.0, 0.3, -0.12);
     // foreground cluster in front of each press (out of focus in the close shots): olives, a sack, a tipped amphora, a stool
     { const fx = x - side * 2.6, fz = z + 3.4; basket(add, [fx, 0, fz], 1.0, true); basket(add, [fx + 0.55, 0, fz + 0.25], 0.9, true); sack(add, [fx - 0.5, 0, fz - 0.2], 1.0, 0.6);
       place('ceramic_vase_01', [fx + 0.2, 0.1, fz + 0.75], 1.9, 0.5, 1.45); place('wooden_stool_01', [fx + 1.1, 0, fz - 0.35], 1.1, i); place('planter_pot_clay', [fx + 1.15, 0.47, fz - 0.35], 1.4, i);
-      for (let k = 0; k < 4; k++) place((['rock_07', 'stone_01'] as const)[k % 2], [fx - 0.9 + r() * 2.4, 0, fz + 0.6 + r() * 0.6], 1.4 + r() * 2, r() * 6); }
+      for (let k = 0; k < 3; k++) place((['rock_07', 'stone_01'] as const)[k % 2], [fx - 1.2 + k * 1.1 + r() * 0.3, 0, fz - 1.0 - r() * 0.5], 1.0 + r() * 1.0, r() * 6); }
     // near-camera cluster, low left of the doorway (soft foreground in the close shots)
     // low items only (< 0.3 m) so they sit under the characters' feet in frame: a tray of olives, a tipped jug, a bowl, spilled olives, stones
     { const gx = x + 0.55, gz = z + 3.45; place('wicker_basket_01', [gx - 0.45, 0, gz], 1.8, i);
@@ -71,7 +72,7 @@ export function dress(add: Add, box: Box) {
       place('wooden_bowl_01', [gx + 0.45, 0, gz - 0.25], 1.4, i);
       for (let k = 0; k < 9; k++) add('oliv', SPH, '#3a3426', [gx + 0.1 + r() * 0.6, 0.025, gz + 0.1 + r() * 0.4], [0.03, 0.025, 0.03]);
       for (let k = 0; k < 5; k++) place((['stone_01', 'rock_09', 'stone_01'] as const)[k % 3], [gx - 0.9 + r() * 1.8, 0, gz - 0.2 + r() * 0.45], 1.0 + r() * 1.0, r() * 6); } place('wooden_lantern_01', [x + DOOR_W / 2 + 0.25, 0, z + 0.35], 1.2, i);
-    for (let k = 0; k < 6; k++) place((['rock_07', 'rock_09', 'stone_01'] as const)[k % 3], [x - 2.4 + k * 0.95 + r() * 0.3, 0, z + 0.12 + r() * 0.25], 1.6 + r() * 2.2, r() * 6);
+    for (let k = 0; k < 6; k++) { const rx = x - 2.4 + k * 0.95 + r() * 0.3, dj = side * (rx - x); if (dj > 0.9 && dj < 2.9) continue; place((['rock_07', 'rock_09', 'stone_01'] as const)[k % 3], [rx, 0, z + 0.05 + r() * 0.1], 1.0 + r() * 1.0, r() * 6); }
     for (let k = 0; k < 4; k++) amph(add, [x + side * (2.45 - (k % 2) * 0.05), 0, z + 0.4 + k * 0.32], 0.8 + (k % 3) * 0.08, ['#c8602e', '#a84a2a', '#d8743a', '#b85a32'][k], (k === 3 ? 0.35 : 0));
     for (let k = 0; k < 3; k++) basket(add, [x - side * (0.6 + k * 0.5), 0, z + 2.1 + (k % 2) * 0.35], 0.9, k !== 1);
     sack(add, [x - side * 2.3, 0, z + 0.5], 1, 0.3); sack(add, [x - side * 2.0, 0, z + 0.75], 0.85, -0.4); crate(box, [x - side * 2.35, 0, z + 1.1], 1, 0.2); crate(box, [x - side * 2.35, 0.5, z + 1.1], 0.8, -0.2);
@@ -79,7 +80,7 @@ export function dress(add: Add, box: Box) {
     // lintel lanterns + hanging garlic / herbs + a canvas awning strip over the door
     LANTERNS.push([x + DOOR_W / 2 + 0.35, 2.05, z + 0.35]);
     box('col', '#2a2430', [x + DOOR_W / 2 + 0.35, 2.32, z + 0.2], [0.04, 0.3, 0.04]);
-    box('cloth', ['#c8432a', '#2f6f86', '#e8b040', '#5b7fb5', '#7aa04a', '#c8602e'][i], [x, DOOR_H + 1.02, z + 0.45], [DOOR_W + 1.4, 0.04, 0.8], [0.3, 0, 0]);
+    box('cloth', ['#9a5a44', '#6a7472', '#8a6a4e', '#6a7a7a', '#6a7a54', '#8a5a40'][i], [x, DOOR_H + 1.02, z + 0.45], [DOOR_W + 1.4, 0.04, 0.8], [0.3, 0, 0]);
     // wall base: stone course strip
     box('stonec', '#c9b8a0', [x, 0.32, z + 0.03], [PRESS_W - 0.1, 0.64, 0.08], undefined, 1);
   });
@@ -90,7 +91,7 @@ export function dress(add: Add, box: Box) {
   for (const x of [-17, -11, -4, 4, 11, 17]) potPlant(add, [x, 0, NEAR_Z - 0.35], 1.1, x % 2 ? '#d0532f' : '#f2b234');
   // near wall: laundry line + benches + jars
   for (const x0 of [-14, 8]) { for (const s of [0, 4]) add('wood', CYL, '#6a3a22', [x0 + s, 1.1, NEAR_Z + 0.25], [0.05, 2.2, 0.05]); add('col', CYL, '#e8dcc0', [x0 + 2, 2.1, NEAR_Z + 0.25], [0.01, 4, 0.01], [0, 0, Math.PI / 2]);
-    for (let k = 0; k < 4; k++) box('cloth', ['#f4ead6', '#2f6f86', '#c8432a', '#e8b040'][k], [x0 + 0.5 + k * 0.95, 1.75, NEAR_Z + 0.25], [0.7, 0.65, 0.02], [0, 0, (k - 1.5) * 0.03]); }
+    for (let k = 0; k < 4; k++) box('cloth', ['#e6d8bc', '#6a7472', '#9a5a44', '#8a6a4e'][k], [x0 + 0.5 + k * 0.95, 1.75, NEAR_Z + 0.25], [0.7, 0.65, 0.02], [0, 0, (k - 1.5) * 0.03]); }
   bench(box, [-3, 0, NEAR_Z - 0.5], 0, 1.8); bench(box, [13, 0, NEAR_Z - 0.5], 0, 1.4);
   for (let k = 0; k < 5; k++) amph(add, [1.4 + k * 0.42, 0, NEAR_Z - 0.4], 0.85, ['#c8602e', '#b85a32', '#d0703a'][k % 3]);
 
@@ -98,7 +99,7 @@ export function dress(add: Add, box: Box) {
   { const {x, z, w, d, h} = HOUSE, fz = z + d / 2;
     for (const px of [-2.6, 0.2, 3.0]) add('wood', CYL, '#7a4a2a', [x + px, 1.25, fz + 2.2], [0.07, 2.5, 0.07]);
     for (const pz of [0.4, 1.3, 2.2]) box('wood', '#8a5a32', [x + 0.2, 2.52, fz + pz], [6.2, 0.08, 0.08]);
-    for (let k = 0; k < 26; k++) add('leaf', BLOB, ['#4a7034', '#56803c', '#3f6630'][k % 3], [x - 2.7 + r() * 5.8, 2.62 + r() * 0.2, fz + 0.2 + r() * 2.2], [0.35 + r() * 0.2, 0.18, 0.35 + r() * 0.2]);
+    for (let k = 0; k < 26; k++) add('leaf', BLOB, ['#3a5030', '#42582f', '#34482a'][k % 3], [x - 2.7 + r() * 5.8, 2.62 + r() * 0.2, fz + 0.2 + r() * 2.2], [0.35 + r() * 0.2, 0.18, 0.35 + r() * 0.2]);
     for (let k = 0; k < 8; k++) add('col', SPH, '#6a3a6a', [x - 2.4 + r() * 5, 2.38, fz + 0.4 + r() * 1.8], [0.08, 0.14, 0.08]);   // grape bunches
     potPlant(add, [x - 2.4, 0, fz + 0.4], 1.2, '#d0532f'); potPlant(add, [x + 2.9, 0, fz + 0.5], 1.0, '#f2b234'); amph(add, [x - 1.9, 0, fz + 0.35], 0.9);
     bench(box, [x - 1.4, 0, fz + 1.6], 0, 1.5); for (let k = 0; k < 3; k++) add('col', CYL, '#e8dcc0', [x - 1.8 + k * 0.3, 0.52, fz + 1.6], [0.04, 0.3, 0.04], [0, 0.3 * k, Math.PI / 2]);   // scrolls on the bench
@@ -122,7 +123,7 @@ export function dress(add: Add, box: Box) {
     LANTERNS.push([x + 1.45, 2.2, z + 0.9 * f]); });
   for (const [x, z] of [[31, 1.8], [39.5, -1.2]] as [number, number][]) { box('rug', '#ffffff', [x, 0.012, z], [2.2, 0.02, 1.5]);
     for (let k = 0; k < 6; k++) (k % 2 ? amph : (a: Add, p: V3, s: number) => a('col', POT, '#c8602e', p, [s * 1.2, s * 1.2, s * 1.2]))(add, [x - 0.8 + (k % 3) * 0.8, 0.02, z - 0.4 + Math.floor(k / 3) * 0.8], 0.6); }
-  for (let x = 24; x <= 46; x += 4.8) box('cloth', ['#c8432a', '#2f6f86', '#e8b040'][Math.round(x) % 3], [x, 3.4, STOA_Z + 0.2], [0.9, 1.6, 0.03]);   // banners on the stoa
+  for (let x = 24; x <= 46; x += 4.8) box('cloth', ['#9a5a44', '#6a7472', '#8a6a4e'][Math.round(x) % 3], [x, 3.4, STOA_Z + 0.2], [0.9, 1.6, 0.03]);   // banners on the stoa
   for (let k = 0; k < 10; k++) amph(add, [24 + k * 2.4 + 0.9, 0, STOA_Z + 0.7], 0.85, ['#c8602e', '#b85a32', '#d0703a'][k % 3]);
   for (const a of [0, 1.6, 3.2, 4.8]) potPlant(add, [FOUNTAIN[0] + Math.cos(a) * 1.8, 0, FOUNTAIN[2] + Math.sin(a) * 1.8], 0.9, '#d0532f');
 
@@ -131,12 +132,29 @@ export function dress(add: Add, box: Box) {
     for (let k = 0; k < 4; k++) basket(add, [-58.2 + k * 0.55, 0, 9.5], 0.85, false); logs(add, [-62.2, 0, 9.4], 0);
     for (let k = 0; k < 30; k++) { const x = -72 + r() * 32, z = -28 + r() * 40; if (Math.abs(z - 3) < 2.4) continue; add('bark', CYL, '#7a6a5a', [x, 0.04, z], [0.03, 0.6 + r() * 0.5, 0.03], [Math.PI / 2, r() * 3, 0]); } }
 
-  // ---------- hillside town behind the lane (lights at night) ----------
-  for (let k = 0; k < 90; k++) { const a = -0.9 + r() * 1.8, d = 40 + r() * 34, x = Math.sin(a) * d - 4, z = -Math.cos(a) * d - 8, y = Math.max(0, (d - 40) * 0.28), w = 2 + r() * 2.5, h = 1.8 + r() * 1.6;
-    box('stucco', ['#f2e8d8', '#eadcc4', '#f4ecdc', '#e8d6bc'][k % 4], [x, y + h / 2, z], [w, h, 2.4], [0, -a, 0], 2); box('tile', '#c4643a', [x, y + h + 0.12, z], [w + 0.3, 0.24, 2.7], [0, -a, 0]);
-    if (r() < 0.7) WINDOWS.push({p: [x + Math.cos(a) * 0.01 + Math.sin(a) * 1.22, y + h * 0.55, z + Math.cos(a) * 1.22], s: [0.4, 0.5], ry: -a}); }
+  for (let k = 0; k < 40; k++) { const x = -74 + r() * 36, z = -30 + r() * 42; if (Math.abs(z - 3) < 2.6) continue; place((['boulder_01', 'namaqualand_boulder_02', 'dry_branches_medium_01', 'rock_07'] as const)[k % 4], [x, 0, z], 0.28 + r() * 0.3, r() * 6); }
+  // agora: a marble bust on a plinth + a bench by the fountain
+  box('stone', '#efe6d2', [FOUNTAIN[0] + 4.2, 0.45, FOUNTAIN[2] + 2.4], [0.8, 0.9, 0.8], undefined, 1.2); place('marble_bust_01', [FOUNTAIN[0] + 4.2, 0.9, FOUNTAIN[2] + 2.4], 2.2, 3.5);
+  // ---------- hillside town behind the lane (lights at night): stepped terraces with retaining walls, chunky painted houses ----------
+  { const WALL = ['#d8cab4', '#cfbea4', '#d2c0a6', '#cbb9a0', '#d4c6b0', '#c8b69c'], DOOR = ['#4e3e32', '#545a60', '#5a4636', '#4a4036', '#4a5048'];
+    for (let j = 0; j < 7; j++) { const zc = -17 - j * 9, y = 0.7 + j * 1.5, X0 = -34, X1 = 64;
+      box('dirt', '#8e7a5a', [(X0 + X1) / 2, y / 2 - 0.02, zc], [X1 - X0, y, 8.6], undefined, 9);
+      box('stucco', '#ecdcbc', [(X0 + X1) / 2, y / 2, zc + 4.35], [X1 - X0, y, 0.3], undefined, 2); box('stucco', '#d9c7a4', [(X0 + X1) / 2, y + 0.04, zc + 4.35], [X1 - X0, 0.1, 0.42]);
+      for (let x = X0 + 1 + r() * 2; x < X1 - 3;) { if (j >= 4 && r() < 0.45) { x += 4 + r() * 3; continue; } const w = 3.4 + r() * 2.4, h = 2.5 + Math.floor(r() * 3) * 1.1 + r() * 0.3, d = 4, hx = x + w / 2 + (r() - 0.5) * 1.0, hz = zc - 0.6 + (r() - 0.5) * 1.6, wc = WALL[Math.floor(r() * WALL.length)];
+        box('stucco', wc, [hx, y + h / 2, hz], [w, h, d], undefined, 2);
+        if (r() < 0.55) { add('tile', PRISM, ['#9a5a40', '#8a4a38', '#a8664a', '#92523c', '#a06048'][Math.floor(r() * 5)], [hx, y + h, hz], [w + 0.5, 1.0, d + 0.5], [0, Math.PI / 2, 0], 1); }
+        else { box('stucco', '#e6d6b8', [hx, y + h + 0.1, hz], [w + 0.2, 0.2, d + 0.2]); box('stucco', wc, [hx, y + h + 0.38, hz + d / 2 + 0.05], [w + 0.2, 0.36, 0.2]); }
+        const dx = hx + (r() - 0.5) * (w - 1.8); box('col', DOOR[Math.floor(r() * DOOR.length)], [dx, y + 0.9, hz + d / 2 + 0.02], [0.9, 1.8, 0.05]);
+        const wx = hx + (dx > hx ? -1 : 1) * (w * 0.28); box('col', '#2a2228', [wx, y + h * 0.62, hz + d / 2 + 0.02], [0.5, 0.62, 0.05]); box('col', DOOR[Math.floor(r() * DOOR.length)], [wx, y + h * 0.62 - 0.38, hz + d / 2 + 0.05], [0.62, 0.08, 0.12]);
+        if (h > 3.4) box('col', '#2a2228', [hx + (dx > hx ? 1 : -1) * (w * 0.1), y + h * 0.8, hz + d / 2 + 0.02], [0.4, 0.5, 0.05]);
+        if (r() < 0.75) WINDOWS.push({p: [wx, y + h * 0.62, hz + d / 2 + 0.06], s: [0.42, 0.55], ry: 0});
+        if (r() < 0.3) add('leaf', BLOB, '#6a7a52', [hx + w / 2 + 0.3, y + 0.5, hz + d / 2 - 0.4], [0.5, 0.55, 0.5]);
+        x += w + 2.6 + r() * 3; }
+      for (let k = 0; k < 4; k++) { const tx = X0 + r() * (X1 - X0), tz = zc + 3.7; place((['shrub_01', 'shrub_02', 'shrub_03', 'shrub_04'] as const)[k % 4], [tx, y, tz], 1.7, r() * 6); }
+      if (j % 2 === 0) for (let k = 0; k < 5; k++) add('leaf', BLOB, '#3a4636', [X0 + r() * (X1 - X0), y + 2.2, zc + 3.4], [0.8, 2.3, 0.8]); }   // cypresses along the terraces
+  }
   // ---------- distant fields / terraces ----------
-  for (let k = 0; k < 40; k++) { const x = -110 + r() * 160, z = -36 - r() * 14; add('leaf', BLOB, ['#6f8f4a', '#5f8044', '#8aa060'][k % 3], [x, 1.0, z], [1.2 + r(), 1.0 + r() * 0.5, 1.2]); add('bark', CYL, '#7a6a5a', [x, 0.3, z], [0.12, 0.6, 0.12]); }
+  for (let k = 0; k < 40; k++) { const x = -110 + r() * 160, z = -36 - r() * 14; add('leaf', BLOB, ['#6a7a52', '#5e6e4a', '#76865a'][k % 3], [x, 1.0, z], [1.2 + r(), 1.0 + r() * 0.5, 1.2]); add('bark', CYL, '#7a6a5a', [x, 0.3, z], [0.12, 0.6, 0.12]); }
 }
 
 /** scatter points (grass / stones), avoiding paths, buildings and the camera corridors in front of the presses */

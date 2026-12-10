@@ -3,6 +3,7 @@
 //                                               > torso(lean/tilt) > body, arms(upper>fore>hand>prop), neck>head>face/hat
 // Limbs use an ink layer + fill layer per segment (all inks below all fills) so joints read as one continuous stroke.
 import React from 'react';
+import {VOICE_ENV} from '@story/voiceenv';
 import * as THREE from 'three';
 import {faceMaterial, type FaceDims} from './faceLight';   // FACE-AGENT
 import {CART_K, SHAPES, SK, LOOKS, FACE, Who, View, Expr, Vis, HandK, EXPR, PartTex, InkFill, limbTex, handTex, footTex, bodyTex, headTex, hatTex, eyesTex, browsTex, mouthTex, accTex, basketTex, sweatTex, setInkFlip} from './charparts';   // LINE-AGENT: setInkFlip
@@ -290,6 +291,9 @@ function applyCarry(p: Pose, c: PersonP, view: View, S: number) {
 }
 
 function viseme(f: number, s: number): Vis {
+  // audio-driven: mouth opens with the measured voice loudness at this frame, closes in the pauses (falls back to a generic cycle if the story has no envelope)
+  if (VOICE_ENV.length > f) { const e = +VOICE_ENV[f], h = hash(Math.floor((f + s * 5) / 2) * 7.13 + s);
+    if (e === 0) return 'M'; if (e === 1) return h < 0.45 ? 'M' : 'E'; if (e === 2) return h < 0.5 ? 'E' : h < 0.8 ? 'A' : 'O'; return h < 0.6 ? 'A' : 'O'; }
   const k = Math.floor((f + s * 5) / 3), h = hash(k * 7.13 + s);
   if (Math.floor((f + s * 11) / 3) % 6 === 5) return 'M';
   return h < 0.12 ? 'M' : h < 0.55 ? 'A' : h < 0.8 ? 'E' : 'O';

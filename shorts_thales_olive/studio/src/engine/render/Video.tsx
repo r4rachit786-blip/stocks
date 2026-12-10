@@ -56,7 +56,7 @@ const Lights: React.FC<{f: number; extra: string[]; at: THREE.Vector3}> = ({f, e
   keyT.position.set(ox, 0, oz); poolT.position.set(...(IN ? INTERIOR.pool : RIG.pool) as V3);
   const L0 = LOOK_LIGHT[todAt(f)];   // LOOK rig
   const SF = (STORY_LOOK as any).FILL ?? 1, SS = (STORY_LOOK as any).SUN ?? 1;   // ENGINE v1.3: a PBR story lit by a sky HDRI needs less fake fill
-  const L = {...L0, hemiI: L0.hemiI * XV('fill', SF), ambI: L0.ambI * XV('fill', SF), rimI: L0.rimI * SF, bounceI: L0.bounceI * SF, sunI: L0.sunI * XV('sun', SS)};   // XV: A/B overrides only
+  const L = {...L0, hemiI: L0.hemiI * XV('fill', SF), ambI: L0.ambI * XV('fill', SF), rimI: L0.rimI * Math.max(SF, 1.2), bounceI: L0.bounceI * SF, sunI: L0.sunI * XV('sun', SS)};   // XV: A/B overrides only
   { const ev = XV('ev', 1); L.sunI *= ev; L.hemiI *= ev; L.ambI *= ev; L.rimI *= ev; L.bounceI *= ev; }
   if (IN) { L.sunI *= IN.sun; L.hemiI *= IN.sky; L.ambI *= IN.amb; L.rimI *= IN.rim; }
   // PREMIUM shadows: the light sits P.shadow.dist m away along the sun direction and its shadow camera covers +-extent m, so
@@ -138,7 +138,7 @@ const Post: React.FC<{k: number; focus: number; cInf: number; tod: ReturnType<ty
   { const G = LOOK_GRADE[tod]; fx.grade.set({...G, sat: [G.sat[0], G.sat[1], XV('hsat', G.sat[2])]}, GRADE_NIGHT, k); } fx.bloom.intensity = LOOK_BLOOM.intensity + 0.25 * k;   // LOOK
   // PREMIUM experiments (values move to look.ts once chosen)
   const P = LOOK_PREM;
-  PREM.premCookie.value.x = XV('cookie', P.cookie.strength); PREM.premCookie.value.y = XV('ck', P.cookie.tile); PREM.premMacro.value.x = XV('macro', P.macro); PREM.premMacro.value.w = XV('macroh', P.macroGround); PREM.premGround.value.x = XV('ground', P.ground);
+  PREM.premCookie.value.x = XV('cookie', P.cookie.strength * ((STORY_LOOK as any).COOKIE ?? 1)); PREM.premCookie.value.y = XV('ck', P.cookie.tile); PREM.premMacro.value.x = XV('macro', P.macro * ((STORY_LOOK as any).MACRO ?? 1)); PREM.premMacro.value.w = XV('macroh', P.macroGround); PREM.premGround.value.x = XV('ground', P.ground);
   fx.ao.enabledAO = XV('ao', P.ao.strength * ((STORY_LOOK as any).AO ?? 1)) > 0; fx.ao.debug = XV('aodbg', 0);
   { camera.updateMatrixWorld(); _sv.copy(anchor).project(camera); }   // subject light pool follows the camera subject on screen
   fx.ao.set({subj: new THREE.Vector2(_sv.x * 0.5 + 0.5, _sv.y * 0.5 + 0.5), pool: [XV('pool', P.pool.gain), XV('edge', P.pool.edge), XV('poolr', P.pool.radius)], fg: [XV('fg', 0), 0.35, 0.85], focus});
@@ -183,7 +183,8 @@ export const Video: React.FC = () => {
   return <Inner f={warp(f / 30) * 30} rt={f / 30} width={width} height={height} />;
 };
 const Inner: React.FC<{f: number; rt: number; width: number; height: number}> = ({f, rt, width, height}) => {
-  const d = useSetData(), st = stage(f), cc = camAt(rt), cam = cc.p, k = moodAt(f), fl = flashAt(rt), vel = velocities(f, st);
+  const d = useSetData(), st = stage(f), cc0 = camAt(rt), ip = getInputProps() as any,
+    cc = ip.cam ? {...cc0, p: new THREE.Vector3(...(ip.cam.p as [number, number, number])), l: new THREE.Vector3(...(ip.cam.l as [number, number, number])), fov: ip.cam.fov ?? 50, roll: 0, yaw: 0, pitch: 0, blur: 0, cInf: 0, focus: ip.cam.focus ?? 60} : cc0, cam = cc.p, k = moodAt(f), fl = flashAt(rt), vel = velocities(f, st);
   const tod = todAt(f), FG = LOOK_FOG[tod];   // LOOK
   setCharTint(new THREE.Color(LOOK_CHAR_TINT[tod]).lerp(new THREE.Color('#a3aedb'), k));
   { const sh = shotAt(f), sw = st.extra.includes('sunsweep') ? (sh.t - 0.5) * 2 : 0; setFaceLight(tod, k, sunOffset(LOOK_LIGHT[tod].sunOff, sw)); }   // engine v2
@@ -196,18 +197,18 @@ const Inner: React.FC<{f: number; rt: number; width: number; height: number}> = 
       <div style={{position: 'absolute', inset: 0, filter: cc.blur > 0.5 ? `blur(${cc.blur}px)` : undefined, transform: cc.blur > 0.5 ? `scale(${1 + cc.blur * 0.004})` : undefined}}>
       <ThreeCanvas width={width} height={height} shadows="percentage" gl={{antialias: false}} camera={{fov: 38, near: 0.05, far: 450}}>
         <color attach="background" args={[bg]} />
-        {!X('nofog') && <fog attach="fog" args={[fogC, FG.near, FG.far]} />}
+        {!X('nofog') && !ip.cam && <fog attach="fog" args={[fogC, FG.near, FG.far]} />}
         <Rig c={cc} />
         <Lights f={f} extra={st.extra} at={cc.anchor} />
         <SetBefore d={d} f={f} st={st} cam={cam} vel={vel} tod={tod} />
-        {st.people.map((p, i) => (!p.bg || Math.abs(p.p[0] - cam.x) < 32) && <Character key={i} c={p} f={f} cam={cam} vel={vel[i]} />)}
+        {!(ip.cam && ip.noPeople) && st.people.map((p, i) => (!p.bg || Math.abs(p.p[0] - cam.x) < 32) && <Character key={i} c={p} f={f} cam={cam} vel={vel[i]} />)}
         <SetAfter d={d} f={f} st={st} cam={cam} vel={vel} tod={tod} />
         <FX f={f} people={st.people} carts={st.carts} cam={cam} />
         <Post k={k} focus={cc.focus} cInf={cc.cInf} tod={tod} anchor={cc.anchor} />
       </ThreeCanvas>
       </div>
       {fl > 0 && <AbsoluteFill style={{backgroundColor: '#fff', opacity: fl}} />}
-      <Caption f={f} width={width} height={height} />
+      {!ip.cam && <Caption f={f} width={width} height={height} />}
     </AbsoluteFill>
   );
 };

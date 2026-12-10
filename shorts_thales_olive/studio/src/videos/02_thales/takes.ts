@@ -57,7 +57,7 @@ export const TAKES: Take[] = [
     K(T('spring', 'explodes'), ['farmer2', 'prop:baretree'], 'FS', 6, 6, 40, {move: 'dolly', lead: 0.2, dur: 0.4, push: 1.06}),
     K(T('spring', 'olives'), 'prop:grove', 'WS', 18, 26, 44, {move: 'arc', lead: 0.2, dur: 0.9, crane: 8})]},
   {name: 'rush', why: 'press lane in spring (one take with "sign"): farmers run, the camera sweeps the THALES tags, push on "door"', keys: [
-    K(R.rush, ['farmer1', 'farmer2'], 'FS', 30, 14, 42, {arc: -15}),
+    K(R.rush, ['farmer1', 'farmer2'], 'FS', -12, 14, 42, {arc: -15}),
     K(T('rush', 'runs'), ['farmer1', 'farmer2', 'farmer3'], 'WS', 38, 10, 44, {move: 'arc', lead: 0.3, dur: 0.9}),
     K(T('sign', 'every'), 'prop:lane', 'WS', -20, 10, 44, {move: 'arc', lead: 0.2, dur: 1.0, arc: 30}),
     K(T('sign', 'door'), 'prop:tag3', 'MS', 0, 3, 40, {move: 'dolly', lead: 0.4, dur: 0.6, push: 1.06})]},

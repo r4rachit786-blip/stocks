@@ -13,7 +13,9 @@ const ROOT = 'assets/ph';
 export const MODELS = ['antique_ceramic_vase_01', 'ceramic_vase_01', 'ceramic_vase_02', 'ceramic_vase_03', 'ceramic_pot', 'planter_pot_clay', 'jug_01',
   'wine_barrel_01', 'wooden_barrels_01', 'wicker_basket_01', 'wicker_basket_02', 'wooden_crate_01', 'wooden_crate_02', 'wooden_bucket_01', 'wooden_stool_01',
   'wooden_table_02', 'wooden_lantern_01', 'treasure_chest', 'rock_07', 'rock_09', 'stone_01', 'wooden_bowl_01', 'tree_stump_01', 'potted_plant_02',
-  'brass_pot_01', 'wooden_ladder', 'wooden_broom'] as const;
+  'brass_pot_01', 'wooden_ladder', 'wooden_broom', 'vintage_oil_lamp', 'marble_bust_01', 'brass_diya_lantern', 'brass_vase_01', 'wooden_bowl_02', 'metal_jug',
+  'shrub_01', 'shrub_02', 'shrub_03', 'shrub_04', 'grass_medium_01', 'boulder_01', 'namaqualand_boulder_02', 'wooden_stool_02', 'wooden_bucket_02', 'round_wooden_table_01',
+  'stone_fire_pit', 'spinning_wheel_01', 'dry_branches_medium_01', 'painted_wooden_bench', 'dead_tree_trunk_02'] as const;
 export type ModelName = typeof MODELS[number];
 export const TEXTURES = ['white_stucco', 'clay_plaster', 'plaster_stone_wall_01', 'cobblestone_floor_01', 'clay_roof_tiles', 'brown_planks_04', 'old_wood_floor',
   'stony_dirt_path', 'rustic_stone_wall', 'rough_wood', 'wood_shutter', 'weathered_peeling_timber', 'bark_brown_02'] as const;
@@ -32,7 +34,7 @@ function load(): Promise<Lib> {
     g.scene.updateMatrixWorld(true); const box = new THREE.Box3().setFromObject(g.scene), c = box.getCenter(new THREE.Vector3());
     const shift = new THREE.Matrix4().makeTranslation(-c.x, -box.min.y, -c.z), parts: Part[] = [];
     g.scene.traverse((o) => { const m = o as THREE.Mesh; if (!m.isMesh) return;
-      const mat = m.material as THREE.MeshStandardMaterial; if (mat.map) mat.map.anisotropy = 8;
+      const mat = m.material as THREE.MeshStandardMaterial; if (mat.map) mat.map.anisotropy = 8; if (mat.map && /crate/.test(n)) { mat.emissiveMap = mat.map; mat.emissive = new THREE.Color("#ffffff"); mat.emissiveIntensity = 0.55; }
       parts.push({geo: m.geometry, mat, mtx: shift.clone().multiply(m.matrixWorld)}); });
     return [n, {parts, size: box.getSize(new THREE.Vector3())}] as const; });
   const texSet = (n: string) => Promise.all(['diff', 'nor', 'arm'].map((k) => tl.loadAsync(staticFile(`${ROOT}/tex/${n}/${k}.jpg`)))).then(([diff, nor, arm]) => {
@@ -51,7 +53,10 @@ if (typeof window !== 'undefined') { const h = delayRender('greek assets', {time
 /** the asset library (null only if loading failed) */
 export function useLib(): Lib | null {
   const [l, setL] = useState<Lib | null>(lib);
+  // hold the frame until THIS component has committed a render with the library (the global hold above can release one tick too early -> blank frame)
+  const [h] = useState(() => (lib ? null : delayRender('greek lib commit', {timeoutInMilliseconds: 300000})));
   useEffect(() => { if (!l) load().then(setL); }, [l]);
+  useEffect(() => { if (l && h !== null) { const t = setTimeout(() => continueRender(h), 120); return () => clearTimeout(t); } }, [l, h]);
   return l;
 }
 
@@ -86,5 +91,20 @@ export const PropLayer: React.FC<{L: Lib; list: Placed[]}> = ({L, list}) => {
       im.castShadow = im.receiveShadow = true; im.frustumCulled = false; out.push(im); }
     return out;
   }, [L, list]);
-  return <>{meshes.map((m, i) => <primitive key={i} object={m} />)}</>;
+  // soft contact shadow under every prop (grounds it; the sun shadow alone leaves things floating)
+  const blobs = useMemo(() => {
+    const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d')!;
+    const gr = g.createRadialGradient(64, 64, 4, 64, 64, 62); gr.addColorStop(0, 'rgba(0,0,0,0.85)'); gr.addColorStop(0.55, 'rgba(0,0,0,0.45)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+    const tex = new THREE.CanvasTexture(c); const mat = new THREE.MeshBasicMaterial({map: tex, transparent: true, depthWrite: false, opacity: 0.6, color: '#1a0f0a', polygonOffset: true, polygonOffsetFactor: -2});
+    const fp: Record<string, number> = {};
+    for (const n of Object.keys(L.models)) { const b = new THREE.Box3(); for (const part of L.models[n as ModelName].parts) { part.geo.computeBoundingBox(); b.union(part.geo.boundingBox!.clone().applyMatrix4(part.mtx)); }
+      fp[n] = Math.max(b.max.x - b.min.x, b.max.z - b.min.z) / 2; }
+    const geo = new THREE.PlaneGeometry(1, 1); geo.rotateX(-Math.PI / 2);
+    const im = new THREE.InstancedMesh(geo, mat, list.length);
+    list.forEach((q, i) => { const r = (fp[q.m] ?? 0.3) * (q.s ?? 1) * 1.35, tipped = Math.abs(q.rx ?? 0) > 0.5 || Math.abs(q.rz ?? 0) > 0.5;
+      _m.compose(new THREE.Vector3(q.p[0], q.p[1] + 0.012, q.p[2]), _q.identity(), new THREE.Vector3(r * 2 * (tipped ? 1.3 : 1), 1, r * 2 * (tipped ? 1.3 : 1))); im.setMatrixAt(i, _m); });
+    im.frustumCulled = false; im.renderOrder = 1; return im;
+  }, [L, list]);
+  return <>{meshes.map((m, i) => <primitive key={i} object={m} />)}<primitive object={blobs} /></>;
 };

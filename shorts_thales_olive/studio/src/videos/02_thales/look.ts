@@ -18,13 +18,13 @@ export const BEAT: Record<string, [number, number]> = {
   roof: [1, 1], pay: [0, 0], rich: [0, 0], end: [1, 0],
 };
 /** background blur scale (engine default 0.47); house rule: shallow focus, the background goes soft */
-export const DOF = 0.8;
+export const DOF = 0.42;
 /** PBR world: grade saturation scaled toward neutral (1 = engine default) */
-export const SAT = 0.3;
+export const SAT = 0.5;
 /** fake fill lights scaled down (the sky HDRI fills the shadows); sun scaled */
-export const FILL = 0.35, SUN = 1.35;
+export const FILL = 0.55, SUN = 1.5;
 /** Ricks Clips worlds carry no ink lines (only the characters are drawn); screen-space AO light (the textures have their own AO) */
-export const INK = false, AO = 0.35;
+export const INK = false, AO = 0.7;
 /** night mood 0..1 */
 export const MOOD = (f: number) => (BEAT[shotAt(f).name] ?? [0, 0])[0];
 export const WINTER = (f: number) => (BEAT[shotAt(f).name] ?? [0, 0])[1];
@@ -36,3 +36,9 @@ export const RIG = {
   pool: ROOF_SPOT, poolLamp: [ROOF_SPOT[0] + 1.2, ROOF_SPOT[1] + 2.6, ROOF_SPOT[2] + 2.2] as V3,
   nightPt: [HOUSE.x + 2, HOUSE.h + 2.2, HOUSE.z + 4.5] as V3, dayPt: [0, 2.8, 1.5] as V3,
 };
+
+
+/** painted unevenness on toon surfaces (engine default 1): the cartoon hills / walls stay clean */
+export const MACRO = 0.25;
+/** moving cloud-shadow patches on the ground / hills (engine default 1): off for the clean cartoon look */
+export const COOKIE = 0;
