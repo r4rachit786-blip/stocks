@@ -71,18 +71,18 @@ const Lights: React.FC<{f: number; extra: string[]; at: THREE.Vector3}> = ({f, e
     <primitive object={spotT} /><primitive object={keyT} /><primitive object={poolT} />
     <ambientLight intensity={L.ambI + 0.3 * k} color={amb} />
     {/* sky = warm, floor bounce = teal tile / blue at night */}
-    <hemisphereLight args={[mix(L.skyFill, '#4a62c0', k), mix(L.groundFill, '#141c40', k), L.hemiI + 0.1 * k]} />
+    <hemisphereLight args={[mix(L.skyFill, '#6a68a8', k), mix(L.groundFill, '#2a2a52', k), L.hemiI + 0.1 * k]} />
     {/* key: high warm sun (open roof, so the facade only shades the front strip) */}
     <directionalLight position={sunP} target={keyT} intensity={L.sunI - 1.8 * k} color={sun} castShadow shadow-mapSize={[SM, SM]}
       shadow-camera-left={-SH} shadow-camera-right={SH} shadow-camera-top={SH} shadow-camera-bottom={-SH} shadow-camera-near={1} shadow-camera-far={P.shadow.far} shadow-bias={-0.0004} shadow-normalBias={0.03} shadow-radius={L.shadowRadius} />
     {/* rim / back light: cool in the day, ice-blue at night */}
-    <directionalLight position={[ox - 4, 4, oz - 9]} intensity={L.rimI + 0.35 * k} color={mix(L.rim, '#7fa0ff', k)} />
+    <directionalLight position={[ox - 4, 4, oz - 9]} intensity={L.rimI + 0.35 * k} color={mix(L.rim, '#a8a0e0', k)} />
     {/* warm bounce from the floor side facing the camera */}
     <directionalLight position={[0, -2, 6]} intensity={L.bounceI * (1 - k)} color={L.bounce} />
     {spot && <spotLight position={[0.3, 3.4, 1.6]} target={spotT} angle={0.38} penumbra={0.9} intensity={70} color={'#fff0d4'} castShadow shadow-bias={-0.0004} />}
     {/* practical lamp pool for the blue evening */}
     {k > 0.02 && <spotLight position={RIG.poolLamp} target={poolT} angle={0.62} penumbra={1} decay={1.6} distance={9} intensity={22 * k} color={'#ffb35e'} />}
-    {k > 0.02 && <pointLight position={RIG.nightPt} intensity={4 * k} distance={7} color={'#7f9cff'} />}
+    {k > 0.02 && <pointLight position={RIG.nightPt} intensity={4 * k} distance={7} color={'#b0a8f0'} />}
     {k < 0.98 && <pointLight position={RIG.dayPt} intensity={5 * (1 - k)} distance={9} color={'#ffcf8a'} />}
     {wk && !IN && <pointLight position={INTERIOR.warm} intensity={14} distance={9} decay={1.4} color={'#ffd9a0'} />}
     {IN && <spotLight position={INTERIOR.lamp} target={poolT} angle={0.95} penumbra={0.85} intensity={IN.lamp} distance={8} decay={1.5} color={'#ffcf8a'} castShadow shadow-bias={-0.0004} shadow-radius={4} />}
@@ -100,9 +100,9 @@ const FX: React.FC<{f: number; people: {p: V3}[]; carts: {p: V3}[]; cam: THREE.V
     contact: new THREE.MeshBasicMaterial({color: '#0a0818', map: glowTex, transparent: true, opacity: 0.6, depthWrite: false, fog: false}),
     halo: addMat('#ffffff', 0.2, glowTex), lamp: addMat('#ffffff', 0.8, glowTex), shaft: addMat('#ffffff', 0.1, shaftTex),
   }), []);
-  const H = LOOK_HALO[todAt(f)]; mats.halo.color.set(mix(H.color, '#7f9cff', k)); mats.halo.opacity = H.opacity + 0.1 * k;   // LOOK
+  const H = LOOK_HALO[todAt(f)]; mats.halo.color.set(mix(H.color, '#a8a0e0', k)); mats.halo.opacity = H.opacity + 0.1 * k;   // LOOK
   mats.lamp.color.set(mix('#ffd490', '#ffb060', k)); mats.lamp.opacity = 0.5 + 0.2 * k;
-  mats.shaft.color.set(mix('#ffe0a8', '#6f8cff', k)); mats.shaft.opacity = 0.11 * (1 - k);
+  mats.shaft.color.set(mix('#ffe0a8', '#8a80d8', k)); mats.shaft.opacity = 0.11 * (1 - k);
   mats.contact.opacity = 0.55 + 0.1 * k;
   const ry = (p: V3) => Math.atan2(cam.x - p[0], cam.z - p[2]);
   return (<>
@@ -118,7 +118,7 @@ const FX: React.FC<{f: number; people: {p: V3}[]; carts: {p: V3}[]; cam: THREE.V
 
 // ---------- post ----------
 const GRADE_DAY: GradeParams = {ky: [0.02, 0.11, 0.25, 0.52, 0.8, 0.94, 1], sat: [1.05, 1.16, 1.0], tintS: [0.022, -0.012], tintM: [0.0, 0.006], tintH: [-0.012, 0.014], vig: [0.3, 0.42]};
-const GRADE_NIGHT: GradeParams = {ky: [0.02, 0.1, 0.25, 0.5, 0.78, 0.93, 1], sat: [1.1, 1.0, 0.85], tintS: [0.05, -0.02], tintM: [0.045, -0.02], tintH: [0.015, 0.0], vig: [0.42, 0.36]};
+const GRADE_NIGHT: GradeParams = {ky: [0.02, 0.1, 0.25, 0.5, 0.78, 0.93, 1], sat: [0.85, 0.8, 0.7], tintS: [0.03, -0.01], tintM: [0.025, -0.01], tintH: [0.015, 0.0], vig: [0.42, 0.36]};
 const GRADE = GRADE_DAY;
 // DOF (v3): LensBlur from src/v3 after the ink pass; focus = view distance to the current camera subject, blur at
 // infinity by shot size (CU 28 px .. WS 7 px @1080), so subjects are sharp and background signs go soft.
@@ -186,9 +186,9 @@ const Inner: React.FC<{f: number; rt: number; width: number; height: number}> = 
   const d = useSetData(), st = stage(f), cc0 = camAt(rt), ip = getInputProps() as any,
     cc = ip.cam ? {...cc0, p: new THREE.Vector3(...(ip.cam.p as [number, number, number])), l: new THREE.Vector3(...(ip.cam.l as [number, number, number])), fov: ip.cam.fov ?? 50, roll: 0, yaw: 0, pitch: 0, blur: 0, cInf: 0, focus: ip.cam.focus ?? 60} : cc0, cam = cc.p, k = moodAt(f), fl = flashAt(rt), vel = velocities(f, st);
   const tod = todAt(f), FG = LOOK_FOG[tod];   // LOOK
-  setCharTint(new THREE.Color(LOOK_CHAR_TINT[tod]).lerp(new THREE.Color('#a3aedb'), k));
+  setCharTint(new THREE.Color(LOOK_CHAR_TINT[tod]).lerp(new THREE.Color('#b8b4dc'), k));
   { const sh = shotAt(f), sw = st.extra.includes('sunsweep') ? (sh.t - 0.5) * 2 : 0; setFaceLight(tod, k, sunOffset(LOOK_LIGHT[tod].sunOff, sw)); }   // engine v2
-  const bg = new THREE.Color(LOOK_BG[tod]).lerp(new THREE.Color('#1a2350'), k), fogC = new THREE.Color(FG.color).lerp(new THREE.Color('#1a2350'), k);
+  const bg = new THREE.Color(LOOK_BG[tod]).lerp(new THREE.Color('#2e3064'), k), fogC = new THREE.Color(FG.color).lerp(new THREE.Color('#2e3064'), k);
   const voice = (getInputProps() as any).voice !== false;
   return (
     <AbsoluteFill style={{backgroundColor: '#000'}}>
