@@ -9,7 +9,7 @@ import {TOD} from '@story/look';
 import * as STORY_LOOK from '@story/look';
 
 /** A/B switch for look experiments: render with --props='{"exp":"noink+nobloom"}'. X('noink') is true for that render only. */
-const _exp = (() => { try { return String((getInputProps() as any)?.exp ?? ''); } catch { return ''; } })().split('+');
+const _exp = (() => { try { return typeof window === 'undefined' ? '' : String((getInputProps() as any)?.exp ?? ''); } catch { return ''; } })().split('+');
 export const X = (k: string) => _exp.includes(k);
 export const XV = (k: string, def: number) => { const e = _exp.find((s) => s.startsWith(k + '=')); return e ? +e.slice(k.length + 1) : def; };
 
