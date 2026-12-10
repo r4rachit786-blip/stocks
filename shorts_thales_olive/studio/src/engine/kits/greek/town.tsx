@@ -202,7 +202,7 @@ function lane(b: Build) {
     for (const sx of [-1, 1]) { b.box('paint', '#8a6a52', [x + sx * 2.52, 0.55, PRESS_Z - 3], [0.05, 1.1, 6]); b.box('glass', '#050505', [x + sx * 2.52, 2.3, PRESS_Z - 2], [0.05, 0.9, 0.7]); b.box('paint', '#5a6a70', [x + sx * 2.54, 2.3, PRESS_Z - 2.7], [0.05, 1.0, 0.3]); b.box('paint', '#5a6a70', [x + sx * 2.54, 2.3, PRESS_Z - 1.3], [0.05, 1.0, 0.3]); } b.add('tile', PRISM, '#c4643a', [x, 3.6, PRESS_Z - 3], [5.5, 1.2, 6.5], [0, Math.PI / 2, 0]); }
   // near side: low whitewashed wall + houses (seen in reverse angles)
   b.box('stone', '#a8987e', [0, 0.65, NEAR_Z + 0.25], [36, 1.3, 0.5], undefined, 6); b.box('col', '#b8a888', [0, 1.33, NEAR_Z + 0.25], [36.2, 0.1, 0.6]);
-  for (const x of [-12, -6, 6, 12]) { b.add('col', CYL, '#8a5a40', [x, 1.6, NEAR_Z + 0.25], [0.2, 0.4, 0.2]); b.add('leaf', BLOB, '#4a5a38', [x, 2.0, NEAR_Z + 0.25], [0.3, 0.3, 0.3]); }
+  
 }
 function ground(b: Build) {
   b.box('dirt', '#b89a72', [-10, -0.06, -60], [560, 0.12, 400], undefined, 50);
@@ -286,7 +286,7 @@ function setInst(m: THREE.InstancedMesh, list: Blob[], k: (b: Blob) => number) {
 }
 
 // ---------------- sky ----------------
-const SKY_DAY = ['#6f86c0', '#a6b4d6', '#dcd6e0'], SKY_WINTER = ['#6a88b0', '#a8bcd0', '#e2e6e8'], SKY_GOLD = ['#3f52b0', '#c48aa8', '#ffc884'], SKY_NIGHT = ['#0e1030', '#1c2150', '#2e3468'];
+const SKY_DAY = ['#6f86c0', '#a6b4d6', '#dcd6e0'], SKY_WINTER = ['#6a88b0', '#a8bcd0', '#e2e6e8'], SKY_GOLD = ['#3f52b0', '#c48aa8', '#ffc884'], SKY_NIGHT = ['#14143a', '#24285a', '#383a6c'];
 const skyMat = () => new THREE.ShaderMaterial({side: THREE.BackSide, depthWrite: false, fog: false,
   uniforms: {cTop: {value: new THREE.Color()}, cMid: {value: new THREE.Color()}, cBot: {value: new THREE.Color()}},
   vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }',
