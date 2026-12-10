@@ -1,0 +1,26 @@
+4.26 audio/whoosh.wav -14 # take change
+8.00 audio/whoosh.wav -14 # take change
+11.30 audio/whoosh.wav -14 # take change
+15.18 audio/whoosh.wav -14 # take change
+24.60 audio/whoosh.wav -14 # take change
+27.04 audio/whoosh.wav -14 # take change
+33.36 audio/whoosh.wav -14 # take change
+36.42 audio/whoosh.wav -14 # take change
+43.00 audio/whoosh.wav -14 # take change
+48.82 audio/whoosh.wav -14 # take change
+54.70 audio/whoosh.wav -14 # take change
+56.22 audio/whoosh.wav -14 # take change
+42.22 audio/hit.wav -8 # THE hard cut: Thales.
+0.40 audio/coin.wav -17 # coins
+13.50 audio/coin.wav -17 # coins
+19.30 audio/coin.wav -17 # coins
+51.70 audio/coin.wav -17 # coins
+54.30 audio/coin.wav -17 # coins
+23.10 audio/pop.wav -13 # THALES tag pops
+24.00 audio/pop.wav -13 # THALES tag pops
+25.80 audio/pop.wav -13 # THALES tag pops
+40.40 audio/pop.wav -13 # THALES tag pops
+41.70 audio/pop.wav -13 # THALES tag pops
+46.10 audio/star.wav -20 # stars
+48.20 audio/star.wav -20 # stars
+58.6 audio/star.wav -22 # stars, back to staring
