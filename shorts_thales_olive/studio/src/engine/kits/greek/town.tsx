@@ -106,9 +106,11 @@ function paintRug() { const c = cv(512, 352), g = c.getContext('2d')!; g.fillSty
   for (let k = 0; k < 8; k++) { g.fillStyle = '#e8c070'; g.beginPath(); g.arc(256 + Math.cos(k * 0.785) * 120, 176 + Math.sin(k * 0.785) * 80, 10, 0, 7); g.fill(); }
   g.lineWidth = 8; g.strokeStyle = '#241726'; g.strokeRect(4, 4, 504, 344); return tex(c); }
 /** the THALES name plank painted on the press doors */
-function paintTag() { const c = cv(512, 160), g = c.getContext('2d')!; g.fillStyle = '#f4ead6'; g.fillRect(0, 0, 512, 160);
-  g.lineWidth = 14; g.strokeStyle = '#c8432a'; g.strokeRect(14, 14, 484, 132); g.lineWidth = 6; g.strokeStyle = INK; g.strokeRect(3, 3, 506, 154);
-  g.fillStyle = '#b2391f'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `900 96px ${FONT}`; g.fillText('THALES', 256, 86);
+function paintTag() { const c = cv(1024, 320), g = c.getContext('2d')!;
+  g.fillStyle = '#16204a'; g.fillRect(0, 0, 1024, 320);   // deep navy plank: the one dark, saturated shape in a warm street
+  g.lineWidth = 22; g.strokeStyle = '#ffc93a'; g.strokeRect(24, 24, 976, 272); g.lineWidth = 12; g.strokeStyle = INK; g.strokeRect(6, 6, 1012, 308);
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `900 190px ${FONT}`; g.lineJoin = 'round';
+  g.lineWidth = 26; g.strokeStyle = INK; g.strokeText('THALES', 512, 168); g.fillStyle = '#ffffff'; g.fillText('THALES', 512, 168);
   return tex(c); }
 function paintSign(kind: number) { const c = cv(256, 128), g = c.getContext('2d')!; g.fillStyle = '#e8d2a8'; g.fillRect(0, 0, 256, 128); g.lineWidth = 8; g.strokeStyle = INK; g.strokeRect(4, 4, 248, 120);
   // painted amphora + olive sprig pictogram (a press house sign without words)
@@ -242,7 +244,13 @@ type Blob = {p: V3; s: V3; tree: number; d: number; c?: number; ry?: number};
 /** tufted, irregular leaf clump: a low-poly icosahedron with every vertex pushed in/out, so no two clumps and no outline are round */
 const PAD = (() => { const g0 = new THREE.IcosahedronGeometry(1, 3), P0 = g0.attributes.position as THREE.BufferAttribute, h = (x: number, y: number, z: number) => { const t = Math.sin(x * 127.1 + y * 311.7 + z * 74.7) * 43758.5453; return t - Math.floor(t); };
   for (let i = 0; i < P0.count; i++) { const x = P0.getX(i), y = P0.getY(i), z = P0.getZ(i), f = 0.8 + h(Math.round(x * 4), Math.round(y * 4), Math.round(z * 4)) * 0.4; P0.setXYZ(i, x * f, y * f * (y < 0 ? 0.65 : 1), z * f); }
-  g0.deleteAttribute('normal'); g0.deleteAttribute('uv'); const g = mergeVertices(g0, 1e-3); g.computeVertexNormals(); return g; })();
+  g0.deleteAttribute('normal'); g0.deleteAttribute('uv'); const g = mergeVertices(g0, 1e-3); g.computeVertexNormals();
+  { const P = g.attributes.position as THREE.BufferAttribute, uv = new Float32Array(P.count * 2); for (let i = 0; i < P.count; i++) { uv[i * 2] = Math.atan2(P.getZ(i), P.getX(i)) / 6.2832 * 3; uv[i * 2 + 1] = P.getY(i) * 1.5; } g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); }
+  return g; })();
+/** olive leaf texture: many small narrow silver-green leaves (light on top, dark in the gaps) so a canopy reads as foliage, not a lump */
+function paintLeaves() { const c = cv(512, 512), g = c.getContext('2d')!; g.fillStyle = '#8a9078'; g.fillRect(0, 0, 512, 512); let sd = 7; const r = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
+  for (let i = 0; i < 2600; i++) { const x = r() * 512, y = r() * 512, a = r() * 6.28, l = 12 + r() * 14, t = r(); g.fillStyle = t < 0.3 ? '#5a6a4c' : t < 0.65 ? '#a8b090' : '#cdd3b4'; g.save(); g.translate(x, y); g.rotate(a); g.beginPath(); g.ellipse(0, 0, l, 3.2 + r() * 1.5, 0, 0, 7); g.fill(); g.restore(); }
+  const t = tex(c, true); return t; }
 /** tapered, knobbly tube along a curve (world coords) */
 function limb(pts: V3[], r0: number, r1: number, knob = 0.1, ph = 0, seg = 14, rad = 8) {
   const curve = new THREE.CatmullRomCurve3(pts.map((q) => new THREE.Vector3(...q))), g = new THREE.TubeGeometry(curve, seg, 1, rad, false), pos = g.attributes.position as THREE.BufferAttribute, c = new THREE.Vector3(), v = new THREE.Vector3();
@@ -272,8 +280,8 @@ function treeTrunks(b: Build) {
         b.add('bark', limb([tip, [tip[0] + Math.cos(a2) * l2 * 0.5, tip[1] + l2 * (0.2 + r() * 0.4), tip[2] + Math.sin(a2) * l2 * 0.5], [tip[0] + Math.cos(a2) * l2, tip[1] + l2 * (0.4 + r() * 0.5), tip[2] + Math.sin(a2) * l2]], 0.04 * k, 0.014 * k, 0.05, q, 5, 5), '#8a7a68', O, U); }
       tips.push(tip);
       for (let o = 0; o < 3; o++) { const aa = r() * 6.28, e2 = (r() - 0.3) * 1.2; olives.push({p: [tip[0] + Math.cos(aa) * Math.cos(e2) * 0.6 * k, tip[1] + 0.3 * k + Math.sin(e2) * 0.35 * k, tip[2] + Math.sin(aa) * Math.cos(e2) * 0.6 * k], s: [0.05, 0.065, 0.05], tree: ti, d}); } }
-    { const cx = tips.reduce((q, t) => q + t[0], 0) / tips.length, cy = tips.reduce((q, t) => q + t[1], 0) / tips.length, cz = tips.reduce((q, t) => q + t[2], 0) / tips.length, nn = sparse ? 4 : 6 + Math.floor(r() * 2);
-      for (let q = 0; q < nn; q++) { const aa = r() * 6.28, rr = Math.sqrt(r()) * 0.95 * k, sc = (0.55 + r() * 0.3) * k; blobs.push({p: [cx + Math.cos(aa) * rr, cy + (0.1 + r() * 0.5) * k, cz + Math.sin(aa) * rr], s: [sc * (1 + r() * 0.3), sc * (0.8 + r() * 0.1), sc * (1 + r() * 0.3)], tree: ti, d, c: r(), ry: r() * 6.28}); } }
+    { const cx = tips.reduce((q, t) => q + t[0], 0) / tips.length, cy = tips.reduce((q, t) => q + t[1], 0) / tips.length, cz = tips.reduce((q, t) => q + t[2], 0) / tips.length, nn = (sparse ? 4 : 6 + Math.floor(r() * 2)) * 4;   // many small leaf clusters (a leafy, broken silhouette) instead of 6 big lumps
+      for (let q = 0; q < nn; q++) { const aa = r() * 6.28, rr = Math.sqrt(r()) * 1.15 * k, sc = (0.2 + r() * 0.2) * k; blobs.push({p: [cx + Math.cos(aa) * rr, cy + (0.1 + r() * 0.5) * k, cz + Math.sin(aa) * rr], s: [sc * (1 + r() * 0.3), sc * (0.8 + r() * 0.1), sc * (1 + r() * 0.3)], tree: ti, d, c: r(), ry: r() * 6.28}); } }
     if (false) blobs.push({p: [top[0], top[1] + (0.6 + r() * 0.7) * k, top[2]], s: [(0.3 + r() * 0.2) * k, (0.22 + r() * 0.14) * k, (0.3 + r() * 0.2) * k], tree: ti, d, c: r(), ry: r() * 6.28});
   });
   return {blobs, olives};
@@ -316,7 +324,7 @@ function useGreekMats() {
       col: toon({vertexColors: true}), stucco: pbr(L, 'white_stucco'), tile: pbr(L, 'clay_roof_tiles'),
       pave: pbr(L, 'cobblestone_floor_01', {envMapIntensity: 0.35}), dirt: new THREE.MeshStandardMaterial({vertexColors: true, map: paintDirt(), color: new THREE.Color(0.53, 0.47, 0.4), normalMap: L.tex['stony_dirt_path'].nor, normalScale: new THREE.Vector2(0.45, 0.45), roughness: 1, metalness: 0, envMapIntensity: 0.4}), wood: pbr(L, 'rough_wood'), shutter: pbr(L, 'wood_shutter'), door: pbr(L, 'weathered_peeling_timber'),
       stone: pbr(L, 'rustic_stone_wall'), bark: pbr(L, 'bark_brown_02'), leaf: new THREE.MeshStandardMaterial({vertexColors: true, color: '#e8dcc0', roughness: 0.95, metalness: 0, envMapIntensity: 0.3}), hill: new THREE.MeshStandardMaterial({vertexColors: true, roughness: 1, metalness: 0, envMapIntensity: 0.5}),
-      canopy: new THREE.MeshStandardMaterial({color: '#efe0b8', roughness: 0.92, metalness: 0, envMapIntensity: 0.25}), pwood: pbr(L, 'old_wood_floor', {vertexColors: false, color: '#c8a888'}), pstone: pbr(L, 'rustic_stone_wall', {vertexColors: false, color: '#d8d0c4'}), olive: toon({color: '#3a2a4a'}, 0.6), gold: new THREE.MeshStandardMaterial({color: '#f4c24a', metalness: 1, roughness: 0.28}), chest: pbr(L, 'old_wood_floor'),
+      canopy: new THREE.MeshStandardMaterial({color: '#efe0b8', map: paintLeaves(), roughness: 0.92, metalness: 0, envMapIntensity: 0.25}), pwood: pbr(L, 'old_wood_floor', {vertexColors: false, color: '#c8a888'}), pstone: pbr(L, 'rustic_stone_wall', {vertexColors: false, color: '#d8d0c4'}), olive: toon({color: '#3a2a4a'}, 0.6), gold: new THREE.MeshStandardMaterial({color: '#f4c24a', metalness: 1, roughness: 0.28}), chest: pbr(L, 'old_wood_floor'),
       tag: new THREE.MeshToonMaterial({map: tagTex}), signs: PRESS_X.map((_, i) => toon({map: paintSign(i)})),
       awn: STALLS.map((s) => { const c = cv(256, 64), g = c.getContext('2d')!; for (let k = 0; k < 8; k++) { g.fillStyle = k % 2 ? s.awn[1] : lookHex(s.awn[0]); g.fillRect(k * 32, 0, 32, 64); } g.fillStyle = INK; g.fillRect(0, 58, 256, 6); return toon({map: tex(c), side: THREE.DoubleSide}); }),
       inside: PRESS_X.map((_, i) => new THREE.MeshBasicMaterial({map: paintInterior(i), color: '#a89888'})),
@@ -343,7 +351,7 @@ export const GreekTown: React.FC<{m: GreekMats; f: number; tod: Tod; mood: numbe
     const can = new THREE.InstancedMesh(PAD, m.canopy, blobs.length), oli = new THREE.InstancedMesh(SPH, m.olive, olives.length);
     can.castShadow = true; can.receiveShadow = true; oli.castShadow = false; can.frustumCulled = oli.frustumCulled = false;
     // per-instance leaf tones
-    const cc = new THREE.Color(); const PAL = ['#707450', '#78785a', '#686c4c', '#80805e', '#6e7252', '#7a7a58', '#646848']; blobs.forEach((bl, i) => { cc.copy(lookColor(PAL[(bl.tree * 3 + Math.floor((bl.c ?? 0) * 2.99)) % PAL.length])); can.setColorAt(i, cc); }); can.instanceColor!.needsUpdate = true;
+    const cc = new THREE.Color(); const PAL = ['#5a6648', '#646e52', '#6c7660', '#4c583f', '#76806a', '#566248', '#808a74', '#434e38']; blobs.forEach((bl, i) => { cc.copy(lookColor(PAL[(bl.tree * 3 + Math.floor((bl.c ?? 0) * 2.99)) % PAL.length])); can.setColorAt(i, cc); }); can.instanceColor!.needsUpdate = true;
     // sky dome + clouds band + sea
     const sky = new THREE.Mesh(new THREE.SphereGeometry(220, 32, 16), skyMat()); sky.renderOrder = -10;
     const clouds = new THREE.Mesh(new THREE.CylinderGeometry(200, 200, 60, 48, 1, true), new THREE.MeshBasicMaterial({map: paintClouds(), transparent: true, side: THREE.BackSide, fog: false, depthWrite: false}));
@@ -396,7 +404,7 @@ const PLANE = new THREE.PlaneGeometry(1, 1);
 /** THALES name planks: pop (overshoot scale + small swing) when the tag's frame counter passes 0 */
 const Tags: React.FC<{m: GreekMats; tags: number[]}> = ({m, tags}) => <>{tags.map((lf, i) => { if (lf < 0 || i >= PRESS_X.length) return null;
   const s = pop(lf / 8), sw = Math.sin(lf * 0.5) * Math.exp(-lf / 10) * 0.12, p = tagOf(i);
-  return <mesh key={i} geometry={PLANE} material={m.tag} position={p} rotation={[0, 0, sw]} scale={[1.7 * s, 0.53 * s, 1]} />; })}</>;
+  return <mesh key={i} geometry={PLANE} material={m.tag} position={p} rotation={[0, 0, sw]} scale={[2.3 * s, 0.72 * s, 1]} />; })}</>;
 
 /** the olive-branch constellation, high in the sky above the house (toward -z), lines draw in with k */
 const CPOS = new THREE.Vector3(-24, 40, -46), CSCALE = 11;
