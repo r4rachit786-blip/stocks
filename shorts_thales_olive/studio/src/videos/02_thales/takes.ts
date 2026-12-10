@@ -17,7 +17,7 @@ export const PROPS: Props = {
   chests: [[HOUSE.x + 0.85, 0.5, HOUSE.z + HOUSE.d / 2 + 1.0], [1.7, 0.6, 0.6]],
   roof: [[ROOF_SPOT[0] + 0.5, ROOF_Y + 0.8, ROOF_SPOT[2] + 0.5], 1.8],
 };
-export const TAKES: Take[] = [
+const RAW_TAKES: Take[] = [
   {name: 'hook', why: 'coins dropping into the press owner\'s bowl, push on "press", whip pull-back that swings onto the bare grove on "press."', keys: [
     K(R.hook, ['presser1', 'thales'], 'MS', 14, 10, 40, {push: 1.08, settle: [0.08, 0.5]}),
     K(T('hook', 'press'), ['thales', 'presser1'], 'MS', 8, 6, 42, {move: 'pullpush', lead: 0.25, dur: 0.7, bump: 0.3, push: 1.03, sx: -0.12}),
@@ -82,3 +82,23 @@ export const TAKES: Take[] = [
 export const KICKS: Kick[] = [];
 export const WHIPS: Whip[] = [];
 export const FLASHES: Flash[] = [];
+
+// Reference pacing: slow, continuous drifts (never snaps). Stretch every in-take move to >= SLOW s and start it earlier
+// so it still lands on its word; a move may not run into the next key's move.
+const SLOW = 1.9;
+export const TAKES: Take[] = RAW_TAKES.map((t, ti) => {
+  const end = ti + 1 < RAW_TAKES.length ? RAW_TAKES[ti + 1].keys[0].at : 1e9;
+  const ks = t.keys.map((k) => ({...k}));
+  for (let j = 1; j < ks.length; j++) {
+    const k = ks[j], want = Math.max(k.dur ?? 0.8, SLOW), lead = Math.max(k.lead ?? 0.15, want * 0.4);
+    k.dur = want; k.lead = lead;
+  }
+  for (let j = 1; j < ks.length; j++) {   // a move must finish inside its own take
+    const k = ks[j], room = end - 0.1 - (k.at - (k.lead ?? 0)); if (room < (k.dur ?? 0)) k.dur = Math.max(0.5, room);
+  }
+  for (let j = 1; j < ks.length - 1; j++) {   // no overlap: shrink this move so it ends where the next begins
+    const k = ks[j], n = ks[j + 1], ts = k.at - (k.lead ?? 0), nts = n.at - (n.lead ?? 0), room = nts - ts - 0.05;
+    if (room < (k.dur ?? 0)) { k.dur = Math.max(0.6, room); k.lead = Math.min(k.lead ?? 0, Math.max(0.1, k.dur * 0.6)); }
+  }
+  return {...t, keys: ks};
+});
