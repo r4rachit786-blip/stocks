@@ -47,7 +47,7 @@ export const TAKES: Take[] = [
     K(R.sundown, 'prop:lane', 'WS', 0, 38, 44, {crane: -20, push: 1.04}),
     K(T('sundown', 'his') - 0.1, 'thales', 'FS', 0, 10, 42, {move: 'dolly', lead: 0.5, dur: 0.6, push: 1.05})]},
   {name: 'laugh', why: 'agora at dusk (one take with "home"): the crowd laughs, the mocker\'s line, Thales smiles and walks home', keys: [
-    K(R.laugh, ['mocker', 'farmer1', 'farmer3'], 'MS', 12, 2, 34, {push: 1.06}),
+    K(R.laugh, ['mocker', 'farmer3'], 'MS', 0, 2, 32, {sy: -0.1, push: 1.06}),
     K(T('laugh', 'if'), 'mocker', 'MCU', -16, 3, 38, {move: 'arc', lead: 0.3, dur: 0.7, push: 1.07}),
     K(T('laugh', 'poor'), ['mocker', 'farmer1', 'farmer3'], 'MS', 10, 6, 40, {move: 'pullpush', lead: 0.2, dur: 0.6, bump: 0.25}),
     K(T('home', 'smiles'), 'thales', 'MCU', -8, 3, 38, {move: 'arc', lead: 0.35, dur: 0.8, push: 1.08}),
@@ -75,7 +75,7 @@ export const TAKES: Take[] = [
   {name: 'rich', why: 'three chests of gold open in a row, push on "fortune"', keys: [
     K(R.rich, ['thales'], 'MS', -14, 8, 40, {push: 1.1})]},
   {name: 'end', why: 'night roof: back to the stars, feet on the money chest, smirk to camera on "liked"', keys: [
-    K(R.end, ['thales', 'prop:roof'], 'MS', 22, 8, 34, {push: 1.05}),
+    K(R.end, ['thales'], 'MS', 22, 4, 34, {push: 1.05}),
     K(T('end', 'money'), 'thales', 'MS', 12, 4, 40, {move: 'arc', lead: 0.4, dur: 0.9, push: 1.05}),
     K(T('end', 'liked') - 0.3, 'thales', 'MCU', 4, 2, 38, {move: 'dolly', lead: 0.3, dur: 0.6, push: 1.06})]},
 ];

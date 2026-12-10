@@ -286,7 +286,7 @@ function setInst(m: THREE.InstancedMesh, list: Blob[], k: (b: Blob) => number) {
 }
 
 // ---------------- sky ----------------
-const SKY_DAY = ['#6f86c0', '#a6b4d6', '#dcd6e0'], SKY_WINTER = ['#6a88b0', '#a8bcd0', '#e2e6e8'], SKY_GOLD = ['#3f52b0', '#c48aa8', '#ffc884'], SKY_NIGHT = ['#26243e', '#363558', '#48466e'];
+const SKY_DAY = ['#6f86c0', '#a6b4d6', '#dcd6e0'], SKY_WINTER = ['#6a88b0', '#a8bcd0', '#e2e6e8'], SKY_GOLD = ['#6a62a0', '#d09878', '#ffc884'], SKY_NIGHT = ['#26243e', '#363558', '#48466e'];
 const skyMat = () => new THREE.ShaderMaterial({side: THREE.BackSide, depthWrite: false, fog: false,
   uniforms: {cTop: {value: new THREE.Color()}, cMid: {value: new THREE.Color()}, cBot: {value: new THREE.Color()}},
   vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }',
