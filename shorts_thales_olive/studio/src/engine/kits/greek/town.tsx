@@ -219,7 +219,7 @@ function lane(b: Build) {
 }
 function ground(b: Build) {
   if (ART_ON) { b.box('dirt', '#ffffff', [-10, -0.06, -60], [560, 0.12, 400], undefined, 3.2);
-    b.box('pave', '#ffffff', [0, -0.0, 3.2], [40, 0.02, 11.4], undefined, 2.4); b.box('pave', '#ffffff', [35, -0.0, -0.8], [26, 0.02, 18.5], undefined, 2.4); b.box('pave', '#ffffff', [-25, -0.0, 1.8], [12, 0.02, 4.2], undefined, 2.4);
+    b.box('pave', '#ffffff', [0, -0.0, 5.25], [40, 0.02, 15.5], undefined, 2.4); b.box('pave', '#ffffff', [33.95, -0.0, 1.475], [28.1, 0.02, 23.05], undefined, 2.4); b.box('pave', '#ffffff', [-26.05, -0.0, 3], [12.3, 0.02, 20], undefined, 2.4);   /* one unbroken paved floor from Thales's yard through the lane to the agora: no notches of bare earth between the patches, and its front edge (z = 13) lies behind the cameras */
     b.box('path', '#ffffff', [-52, -0.0095, 3], [36, 0.02, 3.4], undefined, 5); b.box('pave', '#ffffff', [21.5, 0.0, 1.6], [3.2, 0.02, 4.2], undefined, 2.4); b.box('pave', '#ffffff', [-19, 0.0, 2], [5, 0.02, 3.2], undefined, 2.4); b.box('path', '#ffffff', [-38, -0.0095, 3], [12, 0.02, 3.0], undefined, 5);
     return; }
   b.box('dirt', '#b89a72', [-10, -0.06, -60], [560, 0.12, 400], undefined, 50);
