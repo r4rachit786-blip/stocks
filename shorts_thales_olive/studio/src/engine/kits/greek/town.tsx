@@ -156,7 +156,7 @@ function pressHouse(b: Build, x: number, i: number) {
 function house(b: Build) {
   const {x, z, w, d, h} = HOUSE;
   b.box('stucco', '#f4ecdc', [x, h / 2, z], [w, h, d], undefined, 2);
-  b.box('col', '#d8c8a8', [x, h + 0.18, z], [w + 0.2, 0.12, d + 0.2]);                // flat roof slab
+  b.box('pave', '#a89c88', [x, h + 0.18, z], [w + 0.2, 0.12, d + 0.2], undefined, 3);                // flat roof slab
   for (const [px, pz, sx, sz] of [[0, d / 2, w + 0.2, 0.2], [0, -d / 2, w + 0.2, 0.2], [w / 2, 0, 0.2, d + 0.2], [-w / 2, 0, 0.2, d + 0.2]] as [number, number, number, number][])
     b.box('stucco', '#efe4d0', [x + px, h + 0.45, z + pz], [sx, 0.55, sz], undefined, 2);   // parapet
   b.box('col', '#3a2622', [x + 0.8, 1.1, z + d / 2 + 0.01], [1.3, 2.2, 0.06]);

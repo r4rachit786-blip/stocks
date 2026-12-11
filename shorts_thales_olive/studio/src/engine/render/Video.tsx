@@ -81,7 +81,7 @@ const Lights: React.FC<{f: number; extra: string[]; at: THREE.Vector3}> = ({f, e
     <directionalLight position={[0, -2, 6]} intensity={L.bounceI * (1 - k)} color={L.bounce} />
     {spot && <spotLight position={[0.3, 3.4, 1.6]} target={spotT} angle={0.38} penumbra={0.9} intensity={70} color={'#fff0d4'} castShadow shadow-bias={-0.0004} />}
     {/* practical lamp pool for the blue evening */}
-    {k > 0.02 && <spotLight position={RIG.poolLamp} target={poolT} angle={0.62} penumbra={1} decay={1.6} distance={9} intensity={22 * k} color={'#ffb35e'} />}
+    {k > 0.02 && <spotLight position={RIG.poolLamp} target={poolT} angle={0.62} penumbra={1} decay={1.6} distance={9} intensity={7 * k} color={'#ffb35e'} />}
     {k > 0.02 && <pointLight position={RIG.nightPt} intensity={4 * k} distance={7} color={'#b0a8f0'} />}
     {k < 0.98 && <pointLight position={RIG.dayPt} intensity={5 * (1 - k)} distance={9} color={'#ffcf8a'} />}
     {wk && !IN && <pointLight position={INTERIOR.warm} intensity={14} distance={9} decay={1.4} color={'#ffd9a0'} />}

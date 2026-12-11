@@ -91,7 +91,7 @@ export const LOOK_LIGHT = {
 /** atmospheric perspective: pale blue haze (day) / peach-lavender haze (golden). fog is linear near..far (m).
  *  Colour v2: haze starts closer and is bluer so the far end of the street, towers and skyline recede (scale instead of a miniature) */
 export const LOOK_FOG = V5 ? {
-  day: {color: '#c3d6ec', near: 26, far: 175}, golden: {color: '#f2c6a8', near: 22, far: 150}, workshop: {color: '#c3d6ec', near: 26, far: 175},
+  day: {color: '#c3d6ec', near: 26, far: 175}, golden: {color: '#e2b494', near: 48, far: 280}, workshop: {color: '#c3d6ec', near: 26, far: 175},
 } : {
   day: {color: '#bcd2ee', near: 16, far: 120}, golden: {color: '#e8b49c', near: 30, far: 170}, workshop: {color: '#bcd2ee', near: 26, far: 175},   // v20: golden haze pushed back (was near 16 far 115 -> milky pastel street)
 };

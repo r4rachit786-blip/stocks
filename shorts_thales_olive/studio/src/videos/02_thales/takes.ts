@@ -44,7 +44,7 @@ const RAW_TAKES: Take[] = [
     K(T('deals', 'press'), 'prop:tag2', 'MS', 6, 4, 40, {move: 'dolly', lead: 0.3, dur: 0.6, push: 1.06}),
     K(T('deals', 'next', 2), 'prop:tag3', 'MS', -6, 4, 40, {move: 'pan', lead: 0.25, dur: 0.6, push: 1.06})]},
   {name: 'sundown', why: 'sundown: crane down over the lane as the last tags pop, land on Thales on "his"', keys: [
-    K(R.sundown, 'prop:lane', 'WS', 0, 38, 44, {crane: -20, push: 1.04}),
+    K(R.sundown, 'prop:lane', 'WS', 0, 32, 44, {crane: -16, push: 1.04, sy: -0.16}),
     K(T('sundown', 'his') - 0.1, 'thales', 'FS', 0, 10, 42, {move: 'dolly', lead: 0.5, dur: 0.6, push: 1.05})]},
   {name: 'laugh', why: 'agora at dusk (one take with "home"): the crowd laughs, the mocker\'s line, Thales smiles and walks home', keys: [
     K(R.laugh, ['mocker', 'farmer3'], 'MS', 0, 2, 32, {sy: -0.1, push: 1.06}),
