@@ -159,6 +159,7 @@ def lufs(path):
 
 def build(out_dir, stems=False):
     from cues import AMBIENCE, EFFECTS, MUSIC  # the sound list for this film
+    import cues
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     voice = np.zeros((N, 2), 'float32')
@@ -167,8 +168,10 @@ def build(out_dir, stems=False):
     env = envelope(voice)
 
     fx, amb, mus = (np.zeros((N, 2), 'float32') for _ in range(3))
+    fxd = np.zeros((N, 2), 'float32')  # sounds that must step right back while the narrator speaks (duck=True)
     for c in EFFECTS:
-        shot(fx, c[0], c[1], **(c[2] if len(c) > 2 else {}))
+        o = dict(c[2]) if len(c) > 2 else {}
+        shot(fxd if o.pop('duck', False) else fx, c[0], c[1], **o)
     for c in AMBIENCE:
         bed(amb, c[0], c[1], c[2], **(c[3] if len(c) > 3 else {}))
     for c in MUSIC:
@@ -177,9 +180,9 @@ def build(out_dir, stems=False):
     # The voice leads: effects dip a little under words, ambience and music more.
     vg = db(-18 - rms_db(voice))
     voice *= vg
-    fx *= (1 - 0.30 * env)[:, None]
-    amb *= (1 - 0.35 * env)[:, None]
-    mus *= (1 - 0.45 * env)[:, None]
+    fx = (fx * (1 - 0.18 * env)[:, None] + fxd * (1 - 0.78 * env)[:, None]) * db(getattr(cues, 'FX_GAIN', 0.0))
+    amb *= db(getattr(cues, 'AMB_GAIN', 0.0)) * (1 - 0.35 * env)[:, None]
+    mus *= (1 - 0.42 * env)[:, None]
     mix = voice + fx + amb + mus
 
     raw = out_dir / 'mix_raw.wav'
@@ -188,7 +191,7 @@ def build(out_dir, stems=False):
     gain = -14.0 - lufs(raw)[0]
     for _ in range(4):  # the limiter takes a little back: nudge until within 0.1 LU
         subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', str(raw), '-af',
-                        f'volume={gain:.2f}dB,alimiter=limit=0.84:attack=3:release=60:level=false',
+                        f'volume={gain:.2f}dB,alimiter=limit=0.8:attack=3:release=60:level=false',
                         '-ar', str(SR), '-c:a', 'pcm_s24le', str(wav)], check=True)
         i, tp = lufs(wav)
         if abs(-14.0 - i) < 0.1:
