@@ -7,7 +7,7 @@ where python >nul 2>nul || set PY=py
 where %PY% >nul 2>nul || (echo Install Python 3 from https://python.org, then run this again.& pause & exit /b 1)
 where ffmpeg >nul 2>nul || (echo Install ffmpeg first: winget install ffmpeg, then open a new window.& pause & exit /b 1)
 if not exist node_modules\remotion\ (call npm install || (echo npm install failed.& pause & exit /b 1))
-%PY% -c "import PIL" 2>nul || %PY% -m pip install --user pillow
+%PY% -c "import PIL, numpy, scipy, soundfile" 2>nul || %PY% -m pip install --user pillow numpy scipy soundfile
 set VIDEO=02_thales
 set REMOTION_LOOK=full
 echo == checks ==

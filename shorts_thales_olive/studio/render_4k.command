@@ -6,7 +6,7 @@ command -v node >/dev/null || { echo "Install Node.js (LTS) from https://nodejs.
 command -v python3 >/dev/null || { echo "Install Python 3 from https://python.org, then run this again."; read -p "Press Enter"; exit 1; }
 command -v ffmpeg >/dev/null || { echo "Install ffmpeg first: brew install ffmpeg"; read -p "Press Enter"; exit 1; }
 [ -d node_modules/remotion ] || npm install || { read -p "npm install failed. Press Enter"; exit 1; }
-python3 -c "import PIL" 2>/dev/null || python3 -m pip install --user pillow
+python3 -c "import PIL, numpy, scipy, soundfile" 2>/dev/null || python3 -m pip install --user pillow numpy scipy soundfile
 export VIDEO=02_thales REMOTION_LOOK=full
 echo "== checks =="; npx tsx --tsconfig src/videos/$VIDEO/tsconfig.json src/engine/check/gates.ts || { echo "CHECKS FAILED - send this window to Claude."; read -p "Press Enter"; exit 1; }
 echo "== rendering 1924 frames at 4K (this is the long part) =="

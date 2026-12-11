@@ -51,6 +51,7 @@ def main():
     ap.add_argument('frames')
     ap.add_argument('--bed')
     ap.add_argument('--sfx')
+    ap.add_argument('--plain-audio', action='store_true', help='voice + cue list only (the old mix)')
     ap.add_argument('--dest', default=str(Path.home() / 'Downloads' / 'Thales_Olive_4K'))
     a = ap.parse_args()
 
@@ -86,8 +87,31 @@ def main():
         else:
             shutil.copyfile(f, out)
 
-    # 2) Audio: voice at -14 LUFS, bed 12 dB under it, SFX at the cues, whole mix to -14 LUFS / -1 dBTP.
-    dur = len(src) / FPS
+    # 2) Audio. The full soundtrack (voice + real recorded effects + ambience + music, stereo) comes from sound.py;
+    #    the simple chain below is only the fallback when its sound library or Python modules are missing.
+    wav = None
+    if not a.plain_audio:
+        try:
+            sys.path.insert(0, str(Path(__file__).parent)); sys.path.insert(0, str(Path(__file__).parent / 'audio'))
+            import sound
+            wav = sound.build(dest)
+        except (Exception, SystemExit) as e:
+            print(f'WARNING: full soundtrack not built ({e}); using the plain voice + cue mix instead.')
+            wav = None
+    if wav is None:
+        wav = plain_mix(a, dest, len(src))
+
+    # 3) Encode (skill: libx264, yuv420p, crf 14).
+    mp4 = dest / 'Thales_Olive_4K.mp4'
+    run([*FF, '-y', '-framerate', str(FPS), '-i', str(fdir / 'frame_%05d.png'), '-i', str(wav),
+         '-c:v', 'libx264', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-crf', '14',
+         '-c:a', 'aac', '-b:a', '256k', '-ac', '2', '-shortest', '-movflags', '+faststart', str(mp4)])
+    print(f'\nDone: {mp4}  ({lufs(mp4):.1f} LUFS)\nFrames: {fdir}')
+
+
+def plain_mix(a, dest, nframes):
+    """Voice at -14 LUFS, bed 12 dB under it, SFX at the cues, whole mix to -14 LUFS / -1 dBTP."""
+    dur = nframes / FPS
     inputs = ['-i', str(VOICE)]
     chains = ['[0:a]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[v]']
     mix = ['[v]']
@@ -122,13 +146,7 @@ def main():
         gain += off
     raw.unlink()
     print(f'Mix loudness: {lufs(wav):.1f} LUFS (target -14)')
-
-    # 3) Encode (skill: libx264, yuv420p, crf 14).
-    mp4 = dest / 'Thales_Olive_4K.mp4'
-    run([*FF, '-y', '-framerate', str(FPS), '-i', str(fdir / 'frame_%05d.png'), '-i', str(wav),
-         '-c:v', 'libx264', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-crf', '14',
-         '-c:a', 'aac', '-b:a', '320k', '-shortest', '-movflags', '+faststart', str(mp4)])
-    print(f'\nDone: {mp4}  ({lufs(mp4):.1f} LUFS)\nFrames: {fdir}')
+    return wav
 
 
 if __name__ == '__main__':
