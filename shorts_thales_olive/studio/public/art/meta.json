@@ -1,0 +1,142 @@
+{
+ "press_a": [
+  2872,
+  2834
+ ],
+ "press_b": [
+  2876,
+  2838
+ ],
+ "press_c": [
+  2876,
+  2848
+ ],
+ "house": [
+  3809,
+  2141
+ ],
+ "stoa": [
+  3840,
+  1635
+ ],
+ "backdrop_day": [
+  3812,
+  1620
+ ],
+ "top_day": "#2991f8",
+ "backdrop_winter": [
+  3812,
+  1620
+ ],
+ "top_winter": "#aabcd5",
+ "backdrop_gold": [
+  3812,
+  1620
+ ],
+ "top_gold": "#663898",
+ "backdrop_night": [
+  3812,
+  1620
+ ],
+ "top_night": "#0b277d",
+ "barrel": [
+  521,
+  656
+ ],
+ "amphora_blue": [
+  388,
+  708
+ ],
+ "basket_olives": [
+  482,
+  434
+ ],
+ "basket_empty": [
+  497,
+  391
+ ],
+ "stall_blue": [
+  741,
+  747
+ ],
+ "pots": [
+  481,
+  545
+ ],
+ "cart": [
+  684,
+  422
+ ],
+ "olive_pot": [
+  581,
+  680
+ ],
+ "bench": [
+  713,
+  289
+ ],
+ "lamp": [
+  353,
+  658
+ ],
+ "stall_red": [
+  583,
+  625
+ ],
+ "stall_green": [
+  555,
+  625
+ ],
+ "chest_open": [
+  471,
+  505
+ ],
+ "chest_closed": [
+  472,
+  408
+ ],
+ "sacks": [
+  571,
+  550
+ ],
+ "crates": [
+  525,
+  551
+ ],
+ "well": [
+  479,
+  617
+ ],
+ "oleander": [
+  513,
+  624
+ ],
+ "laurel": [
+  511,
+  607
+ ],
+ "stool": [
+  274,
+  282
+ ],
+ "table": [
+  450,
+  484
+ ],
+ "tree_bare": [
+  727,
+  1029
+ ],
+ "tree_leaf": [
+  778,
+  1046
+ ],
+ "tree_olive": [
+  805,
+  1049
+ ],
+ "cypress": [
+  336,
+  1324
+ ]
+}

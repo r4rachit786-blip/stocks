@@ -81,7 +81,7 @@ const Lights: React.FC<{f: number; extra: string[]; at: THREE.Vector3}> = ({f, e
     <directionalLight position={[0, -2, 6]} intensity={L.bounceI * (1 - k)} color={L.bounce} />
     {spot && <spotLight position={[0.3, 3.4, 1.6]} target={spotT} angle={0.38} penumbra={0.9} intensity={70} color={'#fff0d4'} castShadow shadow-bias={-0.0004} />}
     {/* practical lamp pool for the blue evening */}
-    {k > 0.02 && <spotLight position={RIG.poolLamp} target={poolT} angle={0.62} penumbra={1} decay={1.6} distance={9} intensity={7 * k} color={'#ffb35e'} />}
+    {k > 0.02 && <spotLight position={RIG.poolLamp} target={poolT} angle={(STORY_LOOK as any).LAMP ? 0.4 : 0.62} penumbra={(STORY_LOOK as any).LAMP ? 0.85 : 1} decay={1.6} distance={9} intensity={((STORY_LOOK as any).LAMP ?? 7) * k} color={'#ffb35e'} castShadow={!!(STORY_LOOK as any).LAMP} shadow-bias={-0.0006} shadow-radius={6} />}
     {k > 0.02 && <pointLight position={RIG.nightPt} intensity={4 * k} distance={7} color={'#b0a8f0'} />}
     {k < 0.98 && <pointLight position={RIG.dayPt} intensity={5 * (1 - k)} distance={9} color={'#ffcf8a'} />}
     {wk && !IN && <pointLight position={INTERIOR.warm} intensity={14} distance={9} decay={1.4} color={'#ffd9a0'} />}
@@ -134,14 +134,14 @@ const Post: React.FC<{k: number; focus: number; cInf: number; tod: ReturnType<ty
     const cv = LOOK_COLOUR ? new ColourEffect(LOOK_COLOUR.day) : null;   // COLOUR v2 hue-aware vibrance (null = v5)
     return {ao, ink: new InkPass(scene, camera as THREE.PerspectiveCamera), bloom: b, tone: new ToneMappingEffect({mode: tm}), grade: g, noise: n, lens: new LensBlur({maxCoC: 18, nearScale: 1.1}), cv};
   }, [camera, scene]);
-  fx.lens.focus = Math.max(0.3, focus); fx.lens.cInf = cInf * LOOK_DOF.cInfScale; fx.lens.farDim = 0.08;
+  fx.lens.focus = Math.max(0.3, focus); fx.lens.cInf = 22 * Math.pow(cInf / 22, (STORY_LOOK as any).DOF_GAMMA ?? 1) * LOOK_DOF.cInfScale;   // DOF_GAMMA > 1: wides stay sharp, close-ups keep their soft background fx.lens.farDim = 0.08;
   { const G = LOOK_GRADE[tod]; fx.grade.set({...G, sat: [G.sat[0], G.sat[1], XV('hsat', G.sat[2])]}, GRADE_NIGHT, k); } fx.bloom.intensity = LOOK_BLOOM.intensity + 0.25 * k;   // LOOK
   // PREMIUM experiments (values move to look.ts once chosen)
-  const P = LOOK_PREM;
+  const P = LOOK_PREM, SP = (STORY_LOOK as any).POOL as undefined | {gain: number; edge: number; radius: number; night?: number; nightGain?: number};   // a story may set its subject spotlight
   PREM.premCookie.value.x = XV('cookie', P.cookie.strength * ((STORY_LOOK as any).COOKIE ?? 1)); PREM.premCookie.value.y = XV('ck', P.cookie.tile); PREM.premMacro.value.x = XV('macro', P.macro * ((STORY_LOOK as any).MACRO ?? 1)); PREM.premMacro.value.w = XV('macroh', P.macroGround); PREM.premGround.value.x = XV('ground', P.ground);
   fx.ao.enabledAO = XV('ao', P.ao.strength * ((STORY_LOOK as any).AO ?? 1)) > 0; fx.ao.debug = XV('aodbg', 0);
   { camera.updateMatrixWorld(); _sv.copy(anchor).project(camera); }   // subject light pool follows the camera subject on screen
-  fx.ao.set({subj: new THREE.Vector2(_sv.x * 0.5 + 0.5, _sv.y * 0.5 + 0.5), pool: [XV('pool', P.pool.gain), XV('edge', P.pool.edge), XV('poolr', P.pool.radius)], fg: [XV('fg', 0), 0.35, 0.85], focus});
+  fx.ao.set({subj: new THREE.Vector2(_sv.x * 0.5 + 0.5, _sv.y * 0.5 + 0.5), pool: [XV('pool', SP?.gain ?? P.pool.gain) + (SP?.nightGain ?? 0) * k, XV('edge', SP?.edge ?? P.pool.edge) + (SP?.night ?? 0) * k, XV('poolr', SP?.radius ?? P.pool.radius)], fg: [XV('fg', 0), 0.35, 0.85], focus});
   fx.bloom.luminanceMaterial.threshold = XV('bt', LOOK_BLOOM.threshold); fx.bloom.intensity *= XV('bi', 1);
   fx.ink.set(P.ink);
   if (fx.cv && LOOK_COLOUR) fx.cv.set(LOOK_COLOUR[tod]);

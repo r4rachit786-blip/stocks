@@ -63,9 +63,9 @@ export const LOOKS: Record<Who, Look> = {
   // ---- 02_thales: Miletus, ~600 BC (tunic = chiton + himation sash, sandals)
   thales: {skin: '#f0d0b0', hair: '#bdb8b2', hairStyle: 'part', outfit: 'tunic', main: '#9a7a56', second: '#e8dcc0', accent: '#6a4a2c', mustache: true, beard: true, shoe: '#7a4a2a'},
   mocker: {skin: '#eec6a2', hair: '#2a1f1a', hairStyle: 'slick', outfit: 'tunic', main: '#2f7f86', second: '#f4ead6', accent: '#c8432a', shoe: '#5a3a22'},
-  presser1: {skin: '#e2b48e', hair: '#2a1f1a', hairStyle: 'part', hat: 'cap', hatCol: '#7a5a3a', outfit: 'tunic', main: '#c8602e', second: '#efe4cc', accent: '#5a3a22', bigArms: true, mustache: true, beard: true, wide: 1.15, shoe: '#5a3a22'},
+  presser1: {skin: '#e2b48e', hair: '#2a1f1a', hairStyle: 'part', hat: 'cap', hatCol: '#7a5a3a', outfit: 'tunic', main: '#c8602e', second: '#efe4cc', accent: '#5a3a22', mustache: true, beard: true, wide: 1.15, shoe: '#5a3a22'},
   presser2: {skin: '#f0d0b2', hair: '#4a2a1e', hairStyle: 'part', outfit: 'tunic', main: '#5b7fb5', second: '#efe4cc', accent: '#8a3a2a', mustache: true, wide: 1.08, shoe: '#5a3a22'},
-  farmer1: {skin: '#dcae8c', hair: '#3a2a22', hairStyle: 'part', hat: 'cap', hatCol: '#a8703a', outfit: 'tunic', main: '#e8b040', second: '#f4ead6', accent: '#7a3b22', bigArms: true, wide: 1.12, shoe: '#5a3a22'},
+  farmer1: {skin: '#dcae8c', hair: '#3a2a22', hairStyle: 'part', hat: 'cap', hatCol: '#a8703a', outfit: 'tunic', main: '#e8b040', second: '#f4ead6', accent: '#7a3b22', wide: 1.12, shoe: '#5a3a22'},
   farmer2: {skin: '#f2d6bd', hair: '#5a3a28', hairStyle: 'part', outfit: 'tunic', main: '#7aa04a', second: '#f4ead6', accent: '#5a3a22', mustache: true, shoe: '#5a3a22'},
   farmer3: {skin: '#f8e6d6', hair: '#2a1f1a', hairStyle: 'bun', outfit: 'dress', main: '#c8432a', second: '#f4ead6', accent: '#e8b040', apron: true, shoe: '#5a3a22'},
   elder: {skin: '#f4dcc6', hair: '#eceae6', hairStyle: 'part', outfit: 'tunic', main: '#e8dcc0', second: '#2f6f9a', accent: '#c8932a', beard: true, mustache: true, scale: 0.95, shoe: '#5a3a22'},

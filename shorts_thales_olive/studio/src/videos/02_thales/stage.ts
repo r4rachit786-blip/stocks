@@ -42,7 +42,7 @@ export function stage(f: number): Stage {
     // 8.16 And Thales is a philosopher, famous for one thing: being broke.
     case 'broke':
       P.push({who: 'thales', p: [DOORSTEP[0], 0, DOORSTEP[2] + 0.75], ...seq(lf, [[0, 'think', 'neutral'], [W('broke', 'famous'), 'idle', 'happy'], [W('broke', 'broke') - 3, 'shrug', 'fake']]), gaze: 'cam'});
-      th.coins!.push({p: [DOORSTEP[0] + 0.9, 0.16, DOORSTEP[2] + 0.4], n: 1});
+      th.coins!.push({p: [DOORSTEP[0] + 0.9, 0.02, DOORSTEP[2] + 0.4], n: 1});
       break;
     // 11.46 So when he walks into town and starts handing out coins, everyone stops.
     case 'coins': {

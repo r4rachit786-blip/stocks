@@ -22,8 +22,20 @@ export const TEXTURES = ['white_stucco', 'clay_plaster', 'plaster_stone_wall_01'
 export type TexName = typeof TEXTURES[number];
 export const HDRIS = ['kloofendal_43d_clear_puresky', 'belfast_sunset_puresky'] as const;
 
+/** illustrated plates (public/art): flat ink-and-paint art that dresses the 3D set - facades, cut-out props, the backdrop, the ground */
+export const ART = {press_a: 'press_a.webp', press_b: 'press_b.webp', press_c: 'press_c.webp', house: 'house.webp', stoa: 'stoa.webp',
+  backdrop_day: 'backdrop_day.jpg', backdrop_winter: 'backdrop_winter.jpg', backdrop_gold: 'backdrop_gold.jpg', backdrop_night: 'backdrop_night.jpg', cobble: 'ground_cobble.jpg', earth: 'ground_earth.jpg', grass: 'ground_grass.jpg', rooftile: 'ground_roof.jpg',
+  barrel: 'props/barrel.webp', amphora_blue: 'props/amphora_blue.webp', basket_olives: 'props/basket_olives.webp', basket_empty: 'props/basket_empty.webp', stall_blue: 'props/stall_blue.webp', pots: 'props/pots.webp', cart: 'props/cart.webp', olive_pot: 'props/olive_pot.webp', bench: 'props/bench.webp', lamp: 'props/lamp.webp', stall_red: 'props/stall_red.webp', stall_green: 'props/stall_green.webp', chest_open: 'props/chest_open.webp', chest_closed: 'props/chest_closed.webp', sacks: 'props/sacks.webp', crates: 'props/crates.webp', well: 'props/well.webp', oleander: 'props/oleander.webp', laurel: 'props/laurel.webp', stool: 'props/stool.webp', table: 'props/table.webp', tree_bare: 'props/tree_bare.webp', tree_leaf: 'props/tree_leaf.webp', tree_olive: 'props/tree_olive.webp', cypress: 'props/cypress.webp'} as const;
+export type ArtName = keyof typeof ART;
+/** generated 3D models of the illustrated plates (art/models.py -> public/art/models): name -> yaw in degrees that turns the model's front to +z.
+ *  A name whose file is missing simply falls back to its flat cut-out. */
+export const ART3D: Record<string, number> = {press_a: -90, press_b: -90, press_c: -90, house: -90, stoa: -90, cart: -90, barrel: -90, amphora_blue: -90, basket_olives: -90, basket_empty: -90, stall_blue: -90, stall_red: -90, stall_green: -90,
+  pots: -90, bench: -90, lamp: -90, chest_open: -90, chest_closed: -90, sacks: -90, crates: -90, well: -90, table: -90, tree_bare: -90, tree_leaf: -90, tree_olive: -90, cypress: -90, olive_pot: -90, laurel: -90, oleander: -90};
+/** a model normalised to height 1, base on y = 0, centred in x / z, front toward +z (w, d = width and depth at that height) */
+export type Model3D = {geo: THREE.BufferGeometry; map: THREE.Texture; w: number; d: number};
+
 type Part = {geo: THREE.BufferGeometry; mat: THREE.Material; mtx: THREE.Matrix4};
-export type Lib = {models: Record<ModelName, {parts: Part[]; size: THREE.Vector3}>; tex: Record<TexName, {diff: THREE.Texture; nor: THREE.Texture; arm: THREE.Texture}>; hdr: Record<string, THREE.DataTexture>};
+export type Lib = {models: Record<ModelName, {parts: Part[]; size: THREE.Vector3}>; tex: Record<TexName, {diff: THREE.Texture; nor: THREE.Texture; arm: THREE.Texture}>; hdr: Record<string, THREE.DataTexture>; art: Record<ArtName, THREE.Texture>; art3d: Record<string, Model3D | null>};
 
 let lib: Lib | null = null, loading: Promise<Lib> | null = null;
 function load(): Promise<Lib> {
@@ -41,8 +53,15 @@ function load(): Promise<Lib> {
     for (const t of [diff, nor, arm]) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; } diff.colorSpace = THREE.SRGBColorSpace;
     return [n, {diff, nor, arm}] as const; });
   const hdr = (n: string) => hl.loadAsync(staticFile(`${ROOT}/hdri/${n}.hdr`)).then((t) => { t.mapping = THREE.EquirectangularReflectionMapping; return [n, t] as const; });
-  loading = Promise.all([Promise.all(MODELS.map(model)), Promise.all(TEXTURES.map(texSet)), Promise.all(HDRIS.map(hdr))]).then(([m, t, h]) => {
-    lib = {models: Object.fromEntries(m) as any, tex: Object.fromEntries(t) as any, hdr: Object.fromEntries(h) as any}; return lib; });
+  const art = ([k, f]: [string, string]) => tl.loadAsync(staticFile(`art/${f}`)).then((t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16; return [k, t] as const; });
+  const art3d = ([n, yaw]: [string, number]) => gl.loadAsync(staticFile(`art/models/${n}.glb`)).then((g) => { let mesh: THREE.Mesh | null = null; g.scene.updateMatrixWorld(true);
+    g.scene.traverse((o) => { if ((o as THREE.Mesh).isMesh) mesh = o as THREE.Mesh; }); if (!mesh) return [n, null] as const; const me = mesh as THREE.Mesh;
+    const geo = me.geometry.clone(); geo.applyMatrix4(me.matrixWorld); geo.rotateY(yaw * Math.PI / 180); geo.computeBoundingBox(); const b = geo.boundingBox!, s = b.getSize(new THREE.Vector3()), c = b.getCenter(new THREE.Vector3());
+    geo.translate(-c.x, -b.min.y, -c.z); geo.scale(1 / s.y, 1 / s.y, 1 / s.y); geo.computeBoundingBox(); geo.computeBoundingSphere();
+    const map = (me.material as THREE.MeshStandardMaterial).map!; map.anisotropy = 16; map.colorSpace = THREE.SRGBColorSpace;
+    return [n, {geo, map, w: s.x / s.y, d: s.z / s.y} as Model3D] as const; }, () => [n, null] as const);
+  loading = Promise.all([Promise.all(MODELS.map(model)), Promise.all(TEXTURES.map(texSet)), Promise.all(HDRIS.map(hdr)), Promise.all(Object.entries(ART).map(art)), Promise.all(Object.entries(ART3D).map(art3d))]).then(([m, t, h, a, a3]) => {
+    lib = {models: Object.fromEntries(m) as any, tex: Object.fromEntries(t) as any, hdr: Object.fromEntries(h) as any, art: Object.fromEntries(a) as any, art3d: Object.fromEntries(a3) as any}; return lib; });
   return loading;
 }
 
