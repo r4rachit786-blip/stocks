@@ -6,7 +6,7 @@
 - Start: straight to step 1 (the user asked for a history video; sz-niche not run, CHANNEL.md is minimal)
 - GPU (test render): none. ANGLE Vulkan SwiftShader (software renderer on 4 CPU cores)   seconds per frame (test scene): 0.134 at s=1
 - Engine speed here (demo shot, measured 2026-12-12): 4.4 s per frame at s=1 (preview), 10 s at s=1.5, 22 s at s=1 with light motion blur (mb=4, mbmax=8). A 60 s film at s=1 is about 2.2 hours. The pack's final setting (s=2&mb=6&mbmax=32&sh=.7) did not finish one frame in 6 minutes: out of reach without a graphics chip.
-- Engine: installed (pack 1.2.0), smoke stills pass the look check (qc/smoke); demo shot rendered at preview quality s=1 (qc/demo/demo.mp4), not at the pack's final quality
+- Engine: installed (pack 1.2.0), smoke stills pass the look check (qc/smoke); demo shot rendered at preview quality s=1 (qc/demo/demo.mp4, 139 frames, 5.4 s per frame), not at the pack's final quality
 - Connector test: ElevenLabs voice list answered (free call)
 - Chrome: tools/chrome-cloud.sh wraps the container's Chromium (no sandbox as root, SwiftShader). Use `export CHROME_PATH="$PWD/tools/chrome-cloud.sh"` before every render.
 - Caption font: Montserrat (OFL), downloaded by install-engine.mjs --font
