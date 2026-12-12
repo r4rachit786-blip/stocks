@@ -14,5 +14,8 @@
 - Timeline: voice take v1, timeline ok (tools/vo.py): 240 wpm, 59.96 s, similarity 1.000 with 0 differences, levels of all sentences within range, pauses 0.3 / 0.25 / 0.2 s before sentences 3 / 11 / 18, tempo factor 1.254. Voice test file sent to the user: audio/vo_test.mp3; approved by the user 2026-12-12
 - Cast sheets: C01_prisoner (second try; the first had cloth limbs), C02_guard; character check pass (refs/REVIEW.md)
 - Balances 2026-12-12: Higgsfield 1,727 credits; vidIQ 1,326 credits; ElevenLabs 545 credits
-- Spent: vidIQ 28 of 90; Higgsfield 18 of 60 (9 images: 2 cast sheets, 1 corrected regeneration, 3 anchor variants, 3 model sheets matched to the wrong anchor; balance checked: 1,727.1 to 1,709.1)
-- Style anchor: the user picked candidate A on 2026-12-12 (refs/A01_anchor_a.png). Open point before it is final: A shows yellow sand on top, the voiced script needs grey on top and yellow underneath; proposed fix is one edit of A that changes only the top layer of sand (waiting for the user's yes). My mistake: I read an unclear "Yes" as a pick of B and generated the three model sheets against B (6 credits); they have to be made again against A
+- Spent: vidIQ 28 of 90; Higgsfield 26 of 60 (13 images: 2 cast sheets, 1 corrected regeneration, 3 anchor variants, 3 model sheets matched to the wrong anchor, 1 grey-sand edit of anchor A, 3 model sheets matched to the anchor; balance checked: 1,727.1 to 1,701.1). Left under the cap: 34 Higgsfield, 62 vidIQ
+- Style anchor: refs/A01_anchor.png (approved 2026-12-12): the user picked candidate A; this file is A with only the top layer of sand changed to pale grey, an edit the user approved, so the picture matches the voiced script ("grey on top, bright yellow underneath")
+- Model sheets (matched to the anchor): refs/M01_horse.png, refs/M02_camp_edge.png, refs/M03_ground_cutaway.png; what to take and what to ignore from each is in refs/REVIEW.md
+- Gate (tools/gate.mjs): open
+- Next: cast in the rig, camera plan, the hook's place, then the look frame next to the anchor (first stop for notes)
