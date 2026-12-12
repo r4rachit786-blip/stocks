@@ -1,0 +1,22 @@
+# This repository is public. Everything from the paid Segment Zero pack stays out of it (licence: one person, no sharing).
+node_modules/
+.venv/
+engine/
+look_pack/
+packs/
+qc/
+out/
+tools/*
+!tools/chrome-cloud.sh
+!tools/lint.py
+segment-zero-style_for-claude.md
+package-lock.json
+*.mp4
+# an episode folder is a copy of the engine plus our own files: only our own files are tracked
+episodes/*/*
+!episodes/*/STATUS.md
+!episodes/*/design.md
+!episodes/*/script.md
+!episodes/*/lines.json
+!episodes/*/camera.md
+!episodes/*/sources.md
