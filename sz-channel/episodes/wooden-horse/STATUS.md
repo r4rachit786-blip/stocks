@@ -17,5 +17,12 @@
 - Spent: vidIQ 28 of 90; Higgsfield 26 of 60 (13 images: 2 cast sheets, 1 corrected regeneration, 3 anchor variants, 3 model sheets matched to the wrong anchor, 1 grey-sand edit of anchor A, 3 model sheets matched to the anchor; balance checked: 1,727.1 to 1,701.1). Left under the cap: 34 Higgsfield, 62 vidIQ
 - Style anchor: refs/A01_anchor.png (approved 2026-12-12): the user picked candidate A; this file is A with only the top layer of sand changed to pale grey, an edit the user approved, so the picture matches the voiced script ("grey on top, bright yellow underneath")
 - Model sheets (matched to the anchor): refs/M01_horse.png, refs/M02_camp_edge.png, refs/M03_ground_cutaway.png; what to take and what to ignore from each is in refs/REVIEW.md
+- Cast in the rig (2026-12-12): prisoner (with 7 variants) and tower guard built as costumes on the pack's figure; three render rounds, all "render ok"; compared with the pack hero and the cast sheets (qc/wooden-horse/cast/r3)
+- Camera plan v1: camera.md (one long descent, the ground cut open along one line, 18 rows, no hard cuts)
+- Built so far: the horse (props/horse.js: planks, nails, posts, pad, door that swings down, 12 bags, bowl, poles), the camp (sets/camp.js: huts, rail, double fence, tower, forest, cleared strip with stumps, dressing, rippled grey sand over yellow sand, boot-print trails), the day light (world/states_camp.js), sentences 1-2 of the film (carry-in, set-down, three vaults, the guard)
+- User note 2026-12-12: "Make sure the footsteps look like footsteps". Done: the stamped ovals are gone; boot prints with sole and heel, left and right alternating, laid in trails (the daily carry, the vault run-up and landing, the circuit inside the warning rail, paths across the foreground)
+- Look frame: round 16 (qc/wooden-horse/look/r16). Checks: render ok; look check against the anchor pass (three stills from three framings: median 0.546 vs anchor 0.570, saturation 0.337 vs 0.341, local contrast 0.078, floor 0.074); grid check by eye: no key subject in the caption band, no bare cell; hook growth: the horse is 1.33 times wider at 1.0 s than at frame 0 (rule 1.15). Rounds 2-15 failed or were improved on (too bright, flat sand, haze too thick, plain horse, plain pines)
+- Not checked yet: camera path (--camcheck) and frame check (--framecheck); they belong to the animatic
+- STOP 1 of 3: look frame + camera plan + three focus stills shown to the user 2026-12-12; waiting for notes
 - Gate (tools/gate.mjs): open
-- Next: cast in the rig, camera plan, the hook's place, then the look frame next to the anchor (first stop for notes)
+- Next after the user's notes: animatic of the whole film (--camcheck), second stop
