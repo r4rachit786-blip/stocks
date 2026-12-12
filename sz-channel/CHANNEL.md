@@ -11,7 +11,7 @@
 - Chrome: tools/chrome-cloud.sh wraps the container's Chromium (no sandbox as root, SwiftShader). Use `export CHROME_PATH="$PWD/tools/chrome-cloud.sh"` before every render.
 - Caption font: Montserrat (OFL), downloaded by install-engine.mjs --font
 - Voice: ElevenLabs connector (connected in this session; full, with images and transcription)
-- Images (look targets): route to choose at Step 1 of the picture (A by hand in Nano Banana, B Gemini API key, C ElevenLabs images)
+- Images (look targets): route C with Higgsfield (the user's choice, 2026-12-12), Nano Banana 2.1 at 2K, 2 credits an image
 - Music/SFX: no Epidemic connector in this session; manual fallback (YouTube Audio Library + CC0), not recommended by the pack
 - Auto-upload: no
 - Guide for Claude: segment-zero-style_for-claude.md (on demand only)
