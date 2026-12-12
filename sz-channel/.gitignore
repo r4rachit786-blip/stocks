@@ -9,6 +9,7 @@ out/
 tools/*
 !tools/chrome-cloud.sh
 !tools/lint.py
+!tools/vo.py
 segment-zero-style_for-claude.md
 package-lock.json
 *.mp4
@@ -18,5 +19,6 @@ episodes/*/*
 !episodes/*/design.md
 !episodes/*/script.md
 !episodes/*/lines.json
+!episodes/*/timeline.json
 !episodes/*/camera.md
 !episodes/*/sources.md
