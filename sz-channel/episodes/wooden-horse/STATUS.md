@@ -35,6 +35,7 @@
 - Fix for note 1: the straddle vault (the near leg hung over the side of the horse) is replaced by a squat vault: body level over straight arms, both knees tucked under the chest, legs together, opening for the landing (qc/wooden-horse/anim/n2)
 - Fix for note 2: the horse stays open on our side from "hollow" until it is carried home; the lid now lies inside the horse's footprint; he lifts it inside the box, then lowers himself through the floor of the horse into the shaft in one visible move, and comes back up the same way with the bag; the camera keeps the whole horse in frame while he goes down (qc/wooden-horse/anim/n1)
 - Checks after the fixes: render ok; --framecheck and --camcheck unchanged (the same 2 flags and the same warnings); animatic v2 rendered (out/animatic.mp4, 61.3 s, all parts "render ok"; v1 kept as out/animatic_v1.mp4); half-second contact sheet and close-ups of both fixes viewed (qc/wooden-horse/anim/final2)
-- STOP 2 of 3, second showing: animatic v2 shown to the user 2026-12-13; waiting for notes
+- STOP 2 of 3, second showing: animatic v2 shown to the user 2026-12-13. Answer: "It's ok". Animatic: approved 2026-12-13
+- Render time measured in the cloud container (no GPU, 2026-12-13): s=1 (1080 x 1920, no motion blur) 3.3 s a frame = about 1.7 h for the film; final quality (s=2&mb=6&mbmax=32&sh=.7) 61.6 s a frame = about 2.6 h for the 5 s hook, about 31 h for the whole film. Where the final is rendered is the user's decision
 - Gate (tools/gate.mjs): open
-- Next after the user's notes: paint-overs and key frames (paid, 6 credits a round, 34 left under the cap, each round needs a yes), hero assets, light and grade, hook final, Gate B
+- Next: paint-overs and key frames (paid, 6 credits a round, 34 left under the cap, each round needs a yes), hero assets, light and grade, hook final, Gate B
