@@ -25,3 +25,4 @@ episodes/*/*
 !episodes/*/timeline.json
 !episodes/*/camera.md
 !episodes/*/sources.md
+HANDOVER.md
