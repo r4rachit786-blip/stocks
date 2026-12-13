@@ -35,3 +35,5 @@ Checks run on the animatic build (2026-12-13, three fix rounds):
 - `render.mjs --camcheck`: standing camera none; hard cuts none (one continuous camera); depth of field on in 100 % of 307 samples. Warnings left: turn speed 74 °/s for 0.2 s in the last tilt down onto the spot (59.6–59.8 s, it started at 183 °/s); "frame barely changes" at 1.25–2.75 s and 30.75–33.00 s, both shots where the camera travels with the carriers at their pace, so the tracked heads hold their place while the ground and background move.
 - `render.mjs --framecheck` (240 words): 2 flags left of 101: at 55.19 s and 56.40 s a head crosses the caption band for about 0.3 s while a man climbs out of the exit hole (the band lies just under the ground line in that framing).
 - The spade man in s5 is not marked as a key subject: the subject of that shot is the microphone and the spade.
+
+Change 2026-12-13 (before the final hook): in s1 the opening push-in ends slightly wider at 1.0 s and continues through the carry until the set-down on "spot" (w12), so the frame keeps changing while the horse travels; the set-down and vault framings are the ones approved in the animatic.
