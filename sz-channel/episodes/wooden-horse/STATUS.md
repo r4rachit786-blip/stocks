@@ -26,6 +26,8 @@
 - Built for the animatic (2026-12-13): the underground half of the set (sets/under.js: shaft under the horse, tunnel to the exit beyond the wire, lid with a crust plate, lamp, microphone, ring pulses), a light mixer for the day / late / dusk / morning states, and all 18 sentences blocked in film.js (one continuous camera, keys at word times, focus track per shot)
 - Camera plan v2 (camera.md): rewritten to the built blocking; word indices corrected against timeline.json. Film length 61.3 s (last word ends 59.96 s, picture runs on under the end card)
 - Animatic test stills: four rounds (qc/wooden-horse/anim/r1-r4), all "render ok". Fixed after viewing: queue stood inside a hut, a carrier floated over the open cut, crawl pose poked through the tunnel roof, rings shown before they are introduced, x-ray framings too tight, escapers' arms read as surrender, the guard's face hidden under the hut
-- Animatic checks: --camcheck running; --framecheck, look check on animatic stills and the animatic render itself not run yet
+- Animatic checks (three fix rounds, 2026-12-13): --camcheck: no standing camera, no cuts, depth of field on in every sample; warnings left: 74 deg/s for 0.2 s in the last tilt down (was 183), "frame barely changes" in two tracking shots (1.25-2.75 s, 30.75-33.00 s). --framecheck: 2 flags left of 101 (a head crosses the caption band for about 0.3 s as a man climbs out of the exit, 55.19 s and 56.40 s)
+- Note on the tool: --camcheck at the documented s=.5 timed out here (no GPU; its depth-of-field pass renders 307 frames in one call), so both checks were run at s=.1, which changes the render size only, not the camera or the subjects they measure
+- Animatic render: running in 8 s parts at s=.6 (no GPU, several seconds a frame)
 - Gate (tools/gate.mjs): open
 - Next: finish the checks, render the animatic, show it with the look frame (second stop) and wait for notes
