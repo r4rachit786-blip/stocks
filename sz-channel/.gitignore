@@ -10,6 +10,8 @@ tools/*
 !tools/chrome-cloud.sh
 !tools/lint.py
 !tools/vo.py
+!tools/music.py
+!tools/mix.py
 segment-zero-style_for-claude.md
 package-lock.json
 *.mp4
