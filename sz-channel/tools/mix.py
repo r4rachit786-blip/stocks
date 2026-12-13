@@ -89,6 +89,7 @@ def music_bed():
     return (bed * env[:, None]).astype(np.float32), hole, float(duck.max())
 
 # ---------- cues
+CAL_HIT, CAL_BED = 5.0, 3.0   # calibration of the cue level model, set once so the pack's usual cue values (-9 main hit, -14 bass, -18 whoosh, -22 ambience) give an SFX layer 5-6 LU under the voice in the hook
 events = []
 for f in [P('audio', 'events.json')] + sorted(glob.glob(P('audio', 'events_p*.json'))):
     if os.path.exists(f): events += json.load(open(f))
@@ -113,9 +114,9 @@ def place():
         if c is None: missing.append(ev['sfx']); continue
         x = c['x']; kind = ev.get('kind', 'hit'); capped = 0.0
         if kind == 'bed':
-            n = min(len(x), int(ev.get('dur', len(x) / SR) * SR)); y = x[:n].copy(); g = VO_RMS + ev['db'] - c['rms']; start = int(t * SR); f = int(ev.get('fade', .4) * SR)
+            n = min(len(x), int(ev.get('dur', len(x) / SR) * SR)); y = x[:n].copy(); g = VO_RMS + ev['db'] + CAL_BED - c['rms']; start = int(t * SR); f = int(ev.get('fade', .4) * SR)
         else:
-            y = x.copy(); g = VO_RMS + ev['db'] - c['loud']; start = int(t * SR) - c['peak']; f = int(.008 * SR)
+            y = x.copy(); g = VO_RMS + ev['db'] + CAL_HIT - c['loud']; start = int(t * SR) - c['peak']; f = int(.008 * SR)
         f = max(1, min(f, len(y) // 2)); y[:f] *= np.linspace(0, 1, f)[:, None]; y[-f:] *= np.linspace(1, 0, f)[:, None]
         peak = dbv(np.max(np.abs(y))) + g
         if peak > VO_P99: capped = peak - VO_P99; g -= capped; peak = VO_P99      # nothing may startle
