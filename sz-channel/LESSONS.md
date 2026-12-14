@@ -1,4 +1,7 @@
 # Lessons (newest first, one line each)
+- 2026-12-14 step 10: a flat cover that stands even 1-3 mm in front of a wall gets a thin dark line along its edges from the AO pass; put covers in the plane of the wall with polygonOffset. Geometry that ends 2-4 mm behind a cover shows through as broken lines; end it 3 cm behind.
+- 2026-12-14 step 10: lookcheck measures at 270 x 480, so "local contrast" is detail of 1-3 cm on a wall 5 m away; a frame that is mostly one surface fails it. Ground texture seen from under 2 m is soft: put grass, pebbles or footprints in the foreground of a low close shot.
+- 2026-12-14 step 10: check shots that show yellow sand against the underground paint-over, not the surface anchor (the anchor has no yellow and fails them on saturation).
 - 2026-12-12 setup: Chrome would not start in the cloud container (runs as root, no graphics chip) → always render with CHROME_PATH=tools/chrome-cloud.sh (no sandbox, SwiftShader); expect slow final renders and plan them as background jobs.
 - 2026-12-12 setup: the GitHub repository is public → never commit engine/, look_pack/, tools/ or the guide; only our own text files are tracked.
 - 2026-12-12: vidIQ's Liam take came in at 169 wpm; reaching 240 wpm took silence capping plus a tempo factor of 1.25. Detect silence at about -46 dBFS after normalising the take; at -50 the tails of words hide half the pauses. Measure pauses from the audio, not from the recogniser's word times.
