@@ -36,4 +36,6 @@
 - Catalog modules for this film: sets/lab.js and sets/desert_range.js (both with theme 'bats'), props/bats.js, props/bat_bomb.js, props/staff_car.js, the dentist from cast/costumes_civil.js; new: soldier and general costumes, the egg-carton slots and the thermometer on the bomb case, frost.
 - Cast sheets: C02_soldier (after one edit pass: the first had trouser tubes), C03_general; the dentist is the rig's own. Character check: pass (refs/REVIEW.md).
 - Style anchor candidates A01_anchor_a/b/c shown to the user (refs/anchor_variants_preview.jpg).
-- Spent: vidIQ 14 (voice); Higgsfield 12 (2 cast sheets, 1 edit pass, 3 anchor candidates). Higgsfield balance before: 1,695.1.
+- Style anchor: refs/A01_anchor.png (approved 2026-12-15): the user picked candidate C ("go with the close-up on the bomb case"); the file is C unchanged.
+- Spent: vidIQ 14 (voice); Higgsfield 18 (2 cast sheets, 1 edit pass, 3 anchor candidates, 3 look targets). Higgsfield balance before: 1,695.1.
+- Look targets round 3: M01 bomb case sheet, K02 twist key frame, K03 end frame (6 credits). Notes in refs/REVIEW.md: the needle and two text signs are wrong in K02/K03; the engine draws those, so no regeneration.
