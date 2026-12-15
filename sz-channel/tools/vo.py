@@ -28,14 +28,38 @@ def load(p): a, sr = sf.read(p, dtype='float32'); assert sr == SR; return a if a
 def db(x): return 20 * np.log10(max(float(np.sqrt(np.mean(x ** 2))) if len(x) else 0, 1e-9))
 
 _model = None
-def whisper(a48):
+NUM = {'1': 'one', '2': 'two', '3': 'three', '4': 'four', '5': 'five', '6': 'six', '7': 'seven', '8': 'eight', '9': 'nine', '10': 'ten'}
+SOUND_ALIKE = {'hanger': 'hangar', 'hangers': 'hangars'}  # same sound, the recogniser's spelling
+
+def tidy(words):
+    """Undo the recogniser's written forms ("$2 million" -> "two million dollars", homophone spellings) so only real differences count."""
+    out = []; dollars = False
+    for w, t0, t1 in words:
+        m = re.fullmatch(r'\$(\d+)([.,]?)', w.strip())
+        if m and m.group(1) in NUM:
+            out.append((NUM[m.group(1)], t0, t1)); dollars = True; continue
+        k = norm(w)
+        if k in SOUND_ALIKE: w = SOUND_ALIKE[k]
+        out.append((w, t0, t1))
+        if dollars and k in ('million', 'thousand', 'hundred', 'billion'): out.append(('dollars', t1, t1)); dollars = False
+        elif dollars and k not in ('million', 'thousand', 'hundred', 'billion'): dollars = False
+    return out
+
+def whisper(a48, prompt=True):
     global _model
     from faster_whisper import WhisperModel
     if _model is None: _model = WhisperModel('small.en', device='cpu', compute_type='int8', cpu_threads=4)
     a16 = a48[::3].copy()  # 48k -> 16k; speech band only, good enough for recognition
     segs, _ = _model.transcribe(a16, word_timestamps=True, vad_filter=False,
-                                initial_prompt=' '.join(l['text'] for l in lines)[:600])
-    return [(w.word.strip(), w.start, w.end) for s in segs for w in s.words if norm(w.word)]
+                                initial_prompt=' '.join(l['text'] for l in lines)[:600] if prompt else None)
+    return tidy([(w.word.strip(), w.start, w.end) for s in segs for w in s.words if norm(w.word)])
+
+def best_align(a48):
+    """Recognise with and without the script as a hint; the hint can make the recogniser skip a stretch, so keep the closer reading."""
+    r1 = align(whisper(a48, True))
+    if r1[1] >= 0.99: return r1
+    r2 = align(whisper(a48, False))
+    return r2 if r2[1] > r1[1] else r1
 
 def align(heard):
     """Script word -> (t0, t1), from the heard words; unmatched words are spread over the gap."""
@@ -77,7 +101,7 @@ def fade(x, n=480):
 # 1. decode, first pass: where each sentence starts in the raw take
 os.makedirs(AUD, exist_ok=True); raw_wav = os.path.join(AUD, '_raw.wav')
 ff('-i', os.path.join(AUD, 'vo', A.take), '-ac', '1', '-ar', str(SR), raw_wav); raw = load(raw_wav); raw = raw * (0.89 / float(np.max(np.abs(raw))))
-T0, ratio0, _ = align(whisper(raw))
+T0, ratio0, _ = best_align(raw)
 print(f'take: {len(raw) / SR:.2f} s, {len(script) / (len(raw) / SR) * 60:.0f} wpm, first-pass similarity {ratio0:.3f}')
 
 # 2. cap every silence (cut only inside silence, 10 ms fades), trim head and tail
@@ -130,7 +154,7 @@ peak = float(np.max(np.abs(vo))); vo = vo * (0.89 / peak) if peak > 0 else vo
 dst = os.path.join(AUD, 'vo_test.wav' if A.test else 'vo.wav'); sf.write(dst, vo, SR)
 
 # 5. second pass on the result: word times and the checks
-T, ratio, diffs = align(whisper(vo)); dur = len(vo) / SR
+T, ratio, diffs = best_align(vo); dur = len(vo) / SR
 speech_end = T[-1][1]; wpm = len(script) / speech_end * 60
 print(f'\nresult: {dst}  {dur:.2f} s, last word ends {speech_end:.2f} s, {wpm:.0f} wpm')
 print(f'transcript similarity {ratio:.4f}; differences ({len(diffs)}):')
