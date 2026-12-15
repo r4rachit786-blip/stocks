@@ -31,4 +31,9 @@
 - Voice: vidIQ voiceover, "Liam - Energetic, Social Media Creator" (as for wooden-horse), confirmed by the user ("yes go with Liam"). Quote 14 credits; one take, plain text, no tags; charged 14. Take v1: 66.5 s (168 wpm), audio/vo/take_v1.mp3 (not in git).
 - Timeline tool fix: the recogniser, given the script as a hint, skipped the first 20 s of the processed voice (similarity 0.687, a false failure; heard without the hint, every sentence was there). tools/vo.py now also reads without the hint and keeps the closer reading, and undoes written forms ("$2 million" -> "two million dollars", "hanger" -> "hangar").
 - Timeline: take v1, CHECKS pass (tools/vo.py, pauses 4:0.3, 13:0.25, 16:0.2): 240 wpm, last word at 46.50 s, file 46.80 s; tempo factor 1.261; transcript similarity 0.992 with one difference, read: "firebomb" heard as "fire bomb" (same sound); level of every sentence within range; pauses measured 0.3 / 0.25 / 0.2 s, no other silence over 0.1 s. Voice test file for the user: audio/vo_test.mp3.
-- Next: the user listens to the voice test; then sz-visual (camera plan, look targets).
+- Voice test approved by the user ("yes voice is good, start the visuals"), 2026-12-15.
+- Look targets route: C (Higgsfield, the channel's route from CHANNEL.md), Nano Banana 2.1 at 2K, 2 credits an image (quoted 2026-12-15); engine stills of the catalog assets attached as references.
+- Catalog modules for this film: sets/lab.js and sets/desert_range.js (both with theme 'bats'), props/bats.js, props/bat_bomb.js, props/staff_car.js, the dentist from cast/costumes_civil.js; new: soldier and general costumes, the egg-carton slots and the thermometer on the bomb case, frost.
+- Cast sheets: C02_soldier (after one edit pass: the first had trouser tubes), C03_general; the dentist is the rig's own. Character check: pass (refs/REVIEW.md).
+- Style anchor candidates A01_anchor_a/b/c shown to the user (refs/anchor_variants_preview.jpg).
+- Spent: vidIQ 14 (voice); Higgsfield 12 (2 cast sheets, 1 edit pass, 3 anchor candidates). Higgsfield balance before: 1,695.1.
