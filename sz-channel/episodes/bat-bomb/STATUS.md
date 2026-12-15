@@ -19,4 +19,7 @@
 - Gate A round 4 (script v4) shown. User on sentence 3 ("From a president, that counts as a yes"): "what is the relevant of this can we make it something else and hooky".
 - Script v5 (2026-12-15): sentence 3 is now "And the military bets two million dollars on bats." (stakes and money, a number with an object on screen; total project cost, two sources). Sentence 2 (the president's note) stays as mockery 1; the payoff still answers it ("works perfectly"). 182 words, 45.5 s.
 - Lint v5: all 11 checks OK, no warnings. Twist at sentence 13 (75 %).
-- Gate A: shown (script v5). Waiting for the user's notes or OK. Nothing paid before Gate A.
+- Gate A round 5 (script v5) shown. User: "it opens with an action and then action is happening and then it goes back to president writes why?" (the cut back in time after the hook).
+- Script v6 (2026-12-15): sentence 2 now stays in the hook's moment: "Pinned above him, the president's note: ..." (the note on the cold-room wall, camera tilts up from the case; dramatised placement written in Facts). The story now runs forward only: cold room → the plan → test day → fire. "So" dropped in sentence 9. 184 words, 46.0 s.
+- Lint v6: all 11 checks OK, no warnings. Twist at sentence 13 (76 %).
+- Gate A: shown (script v6). Waiting for the user's notes or OK. Nothing paid before Gate A.

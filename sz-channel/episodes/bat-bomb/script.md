@@ -1,15 +1,15 @@
-# The bat bomb (script v5, 2026-12-15)
+# The bat bomb (script v6, 2026-12-15)
 
 ## Text (voice) — plain text, no tags
 1. A dentist is packing a bomb with live bats, like eggs in a carton.
-2. The president writes: "This man is not a nut. It sounds like a perfectly wild idea."
+2. Pinned above him, the president's note: "This man is not a nut. It sounds like a perfectly wild idea."
 3. And the military bets two million dollars on bats.
 4. You see, a cold bat sleeps like a teenager. So the bomb stays on ice.
 5. At dawn, every bat crawls under the nearest roof.
 6. Wait. Why bats in a roof?
 7. Because each bat wears a timed firebomb, like a backpack worn backwards.
 8. And the enemy's cities are built of wood and paper.
-9. So one bomb. A thousand bats. A thousand roofs. A thousand fires.
+9. One bomb. A thousand bats. A thousand roofs. A thousand fires.
 10. Nobody has to aim. The bats do that.
 11. Test day. A general parks his car by the hangar, to see what a dentist can do.
 12. But the sun climbs, and so does the needle.
@@ -38,7 +38,7 @@ Sources marked (read) were opened and read here on 2026-12-15. Sources marked (s
 - The project cost about two million dollars in all (Army, then Navy and Marines) before it was cancelled (sentence 3, "bets two million dollars on bats") — https://en.wikipedia.org/wiki/Bat_bomb (read: "it was estimated that $2 million ... had been spent on the project"), https://www.airandspaceforces.com/article/1090bats/ (read: "Project X-Ray had cost an estimated $2 million"). "Bets" is our word for funding it; the sum is the total over the whole project, not before the test.
 - Not in the voice (description only): the Navy took over (Project X-Ray), a later test at a mock Japanese village called it "an effective weapon", and Admiral King cancelled it in 1944; the atomic bomb came first — https://en.wikipedia.org/wiki/Bat_bomb (read), https://www.airandspaceforces.com/article/1090bats/ (read)
 - The president's note passed the plan to the head of the OSS, who had it developed (background to sentence 3) — https://en.wikipedia.org/wiki/Bat_bomb (read: Roosevelt passed the letter to William J. Donovan with the cover letter; Donovan had R&D pursue the designs), https://taskandpurpose.com/history/bat-bombs-burned-base/ (read: "Roosevelt was interested")
-- Dramatised: the dentist packing the bomb with his own hands (a team did it); the general parking his car to watch (his car did burn; why it was there is not recorded); the thermometer on the case (the bats were kept cold; the gauge is our way to show it); "a thousand roofs, a thousand fires" is the plan as pitched, not a measured result; "sleeps like a teenager" is our comparison for hibernation; "like a backpack worn backwards" is our comparison for a box on the chest; "nobody has to aim, the bats do that" is the plan as pitched (they find the roofs themselves); "to see what a dentist can do" is our reason for the general being there. None of this changes what happened.
+- Dramatised: the dentist packing the bomb with his own hands (a team did it); the president's note pinned above him (the note was a cover letter to the OSS chief; we pin it on the wall so the film stays in one moment and never cuts back in time); the general parking his car to watch (his car did burn; why it was there is not recorded); the thermometer on the case (the bats were kept cold; the gauge is our way to show it); "a thousand roofs, a thousand fires" is the plan as pitched, not a measured result; "sleeps like a teenager" is our comparison for hibernation; "like a backpack worn backwards" is our comparison for a box on the chest; "nobody has to aim, the bats do that" is the plan as pitched (they find the roofs themselves); "to see what a dentist can do" is our reason for the general being there. None of this changes what happened.
 
 ## Plant and payoff
 - Rule 1 planted in sentence 4 as an object: the frost on the bomb case and the big thermometer on its side, needle in the blue (cold = asleep). Paid off in sentence 12 with the same thermometer: the needle climbs into the red with the desert sun.
