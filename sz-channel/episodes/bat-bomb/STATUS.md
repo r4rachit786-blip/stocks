@@ -26,4 +26,6 @@
 - Script v7 (2026-12-15): sentence 2 is mockery in the hook's own scene: "The soldiers snigger. A dentist. Building a bomb. Out of bats." (dramatised, written in Facts). Sentence 3 is authority betting anyway: "But the president writes: "This man is not a nut," and the military bets two million dollars on him." The general (sentence 11) mocks again just before the twist; the payoff "the plan works perfectly" answers both. 186 words, 46.5 s.
 - Lint v7: all 11 checks OK, no warnings. Twist at sentence 13 (76 %).
 - Gate A: approved (script v7, 2026-12-15). User: "approved".
-- Next: budget cap for this episode (asked once), then the voice estimate.
+- Budget cap: no fixed cap (voice + images). User 2026-12-15: "spend whatever is needed to create a video that macthes the skills and refrences". Every paid call still gets its price shown first; one take, no retry calls.
+- lines.json written (16 lines, from script v7). TTS text: 975 characters, plain, no tags.
+- Next: voice estimate; the user asked which voice (Liam as for wooden-horse, to confirm).
