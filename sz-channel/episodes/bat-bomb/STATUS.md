@@ -16,4 +16,7 @@
 - Gate A round 3 (script v3) shown. User: "try to cut it to 45 seconds".
 - Script v4 (2026-12-15): cut to 16 sentences, 181 words, 45.2 s at 240 wpm. Out: ice cube trays (now in the picture of sentence 4), "inside the box is a firebomb" (merged into sentence 7), "they do exactly what the dentist promised", "then the timers run out" (the fire is in the picture on "the general's car"), "desert air base" (the picture shows it). Kept: both open questions, both mockeries, both plants and payoffs, two micro-hooks, nine dry jokes (0, 7, 9, 17, 25, 27, 31, 39, 41 s).
 - Lint v4: all 11 checks OK, no warnings. "You see," at sentence 4 (21 %); micro-hooks at 6 and 14; twist at sentence 13 (75 %); payoff 4.5 s, ends on the last word. Hand check of references/script.md as for v3: all pass.
-- Gate A: shown (script v4). Waiting for the user's notes or OK. Nothing paid before Gate A.
+- Gate A round 4 (script v4) shown. User on sentence 3 ("From a president, that counts as a yes"): "what is the relevant of this can we make it something else and hooky".
+- Script v5 (2026-12-15): sentence 3 is now "And the military bets two million dollars on bats." (stakes and money, a number with an object on screen; total project cost, two sources). Sentence 2 (the president's note) stays as mockery 1; the payoff still answers it ("works perfectly"). 182 words, 45.5 s.
+- Lint v5: all 11 checks OK, no warnings. Twist at sentence 13 (75 %).
+- Gate A: shown (script v5). Waiting for the user's notes or OK. Nothing paid before Gate A.

@@ -1,9 +1,9 @@
-# The bat bomb (script v4, 2026-12-15)
+# The bat bomb (script v5, 2026-12-15)
 
 ## Text (voice) — plain text, no tags
 1. A dentist is packing a bomb with live bats, like eggs in a carton.
 2. The president writes: "This man is not a nut. It sounds like a perfectly wild idea."
-3. From a president, that counts as a yes.
+3. And the military bets two million dollars on bats.
 4. You see, a cold bat sleeps like a teenager. So the bomb stays on ice.
 5. At dawn, every bat crawls under the nearest roof.
 6. Wait. Why bats in a roof?
@@ -35,8 +35,9 @@ Sources marked (read) were opened and read here on 2026-12-15. Sources marked (s
 - The warm sun woke the bats early and they flew off armed (sentences 12 to 14) — https://www.nps.gov/articles/batbombsandballoons.htm (read: "the warm New Mexico sun revived the animals, who then flew off carrying their weapons and a fifteen-minute fuse"), https://taskandpurpose.com/history/bat-bombs-burned-base/ (read: "the Carlsbad heat awoke them"). A third account says a handler left a door open: https://www.airandspaceforces.com/article/1090bats/ (read).
 - They roosted in the control tower, hangars, offices and barracks; a hangar and a general's car burned (sentence 15) — https://www.nps.gov/articles/batbombsandballoons.htm (read: tower, hangars, offices, barracks), https://taskandpurpose.com/history/bat-bombs-burned-base/ (read: control tower, barracks and other buildings), https://www.airandspaceforces.com/article/1090bats/ (read: "set fire to a hangar and a general's car"), https://thedebrief.org/defense/americas-secret-bat-bomb-dropping-exploding-bats-on-japan-to-win-the-second-world-war (summary: "one General's car")
 - The base burned (sentence 16, and the fire in the picture) — https://en.wikipedia.org/wiki/Bat_bomb (read: "incinerated the test range"), https://www.nps.gov/articles/batbombsandballoons.htm (read: "most of their facilities went up in flames"), https://taskandpurpose.com/history/bat-bombs-burned-base/ (read: "they set the new base on fire")
-- Not in the voice (description only): the Navy took over (Project X-Ray), a later test at a mock Japanese village called it "an effective weapon", and Admiral King cancelled it in 1944 after about $2 million; the atomic bomb came first — https://en.wikipedia.org/wiki/Bat_bomb (read), https://www.airandspaceforces.com/article/1090bats/ (read)
-- The president's note passed the plan to the head of the OSS, who had it developed (sentence 3, "that counts as a yes") — https://en.wikipedia.org/wiki/Bat_bomb (read: Roosevelt passed the letter to William J. Donovan with the cover letter; Donovan had R&D pursue the designs), https://taskandpurpose.com/history/bat-bombs-burned-base/ (read: "Roosevelt was interested")
+- The project cost about two million dollars in all (Army, then Navy and Marines) before it was cancelled (sentence 3, "bets two million dollars on bats") — https://en.wikipedia.org/wiki/Bat_bomb (read: "it was estimated that $2 million ... had been spent on the project"), https://www.airandspaceforces.com/article/1090bats/ (read: "Project X-Ray had cost an estimated $2 million"). "Bets" is our word for funding it; the sum is the total over the whole project, not before the test.
+- Not in the voice (description only): the Navy took over (Project X-Ray), a later test at a mock Japanese village called it "an effective weapon", and Admiral King cancelled it in 1944; the atomic bomb came first — https://en.wikipedia.org/wiki/Bat_bomb (read), https://www.airandspaceforces.com/article/1090bats/ (read)
+- The president's note passed the plan to the head of the OSS, who had it developed (background to sentence 3) — https://en.wikipedia.org/wiki/Bat_bomb (read: Roosevelt passed the letter to William J. Donovan with the cover letter; Donovan had R&D pursue the designs), https://taskandpurpose.com/history/bat-bombs-burned-base/ (read: "Roosevelt was interested")
 - Dramatised: the dentist packing the bomb with his own hands (a team did it); the general parking his car to watch (his car did burn; why it was there is not recorded); the thermometer on the case (the bats were kept cold; the gauge is our way to show it); "a thousand roofs, a thousand fires" is the plan as pitched, not a measured result; "sleeps like a teenager" is our comparison for hibernation; "like a backpack worn backwards" is our comparison for a box on the chest; "nobody has to aim, the bats do that" is the plan as pitched (they find the roofs themselves); "to see what a dentist can do" is our reason for the general being there. None of this changes what happened.
 
 ## Plant and payoff
@@ -44,13 +45,13 @@ Sources marked (read) were opened and read here on 2026-12-15. Sources marked (s
 - Rule 2 planted in sentence 5: at dawn a bat crawls under the nearest roof (one bat, one roof, shown). Paid off in sentence 15: the nearest roofs are the base's own.
 - Mockery early (sentences 2 and 3, the president's "perfectly wild idea") and again just before the twist (sentence 11, the general parks his car "to see what a dentist can do"). The ending answers both: the plan "works perfectly" (the word from the note), and the general's car is one of the roofs.
 - Two open questions from the hook: "why pack a bomb with bats?" (closed in sentences 7 to 10) and "what happens when they try it?" (closed in the last sentence).
-- Dry jokes (about every 10 s at 240 wpm): eggs in a carton (0 s), counts as a yes (7 s), sleeps like a teenager (9 s), a backpack worn backwards (17 s), the bats do the aiming (25 s), what a dentist can do (27 s), and so does the needle (31 s), the general's car (39 s), the plan works perfectly (41 s).
+- Dry jokes (about every 10 s at 240 wpm): eggs in a carton (0 s), two million dollars on bats (8 s), sleeps like a teenager (9 s), a backpack worn backwards (17 s), the bats do the aiming (25 s), what a dentist can do (27 s), and so does the needle (31 s), the general's car (39 s), the plan works perfectly (41 s).
 - Twist: sentence 13.
 
 ## Voice
 - Pauses: 0.3 s before sentence 4, 0.25 s before sentence 13, 0.2 s before sentence 16.
 - Slower hook: no.
-- Numbers spoken as: one, a thousand (written out in the text).
+- Numbers spoken as: two million dollars, one, a thousand (written out in the text). On screen: a cheque or a stack of cash stamped "$2,000,000" on "dollars"; the counter on "thousand".
 
 ## Lint
 - Result in STATUS.md (python3 tools/lint.py episodes/bat-bomb/script.md).

@@ -26,7 +26,7 @@ Mocked, then right, turned on its maker: the president calls it "a perfectly wil
 |---|---|---|
 | 1 | the bomb case, a live bat in every slot, like eggs in a carton | 1 |
 | 2 | mockery 1: the president's note, "a perfectly wild idea" | 2 |
-| 3 | dry joke: from a president, that counts as a yes | 3 |
+| 3 | stakes: the military bets two million dollars on bats (a cheque stamped $2,000,000 slides under the trays) | 3 |
 | 4 | rule 1 (plant): frost and a thermometer, cold = asleep | 4 |
 | 5 | rule 2 (plant): at dawn a bat crawls under the nearest roof | 5 |
 | 6 | micro-hook 1: why bats in a roof? | 6 |
@@ -40,7 +40,7 @@ Mocked, then right, turned on its maker: the president calls it "a perfectly wil
 | 14 | micro-hook 2: on the ground, armed | 14 |
 | 15 | rule 2 paid off: the nearest roofs, ending on the general's car (fire in the picture) | 15 |
 | 16 | payoff: "the plan works perfectly" + cause and effect in the story's words | 16 |
-Estimated length: 45.2 s at 240 wpm (181 words; the user asked for 45 s). Twist at 75 %. Payoff sentence 4.5 s, ends on the last word; after it only the loop to frame 0.
+Estimated length: 45.5 s at 240 wpm (182 words; the user asked for 45 s). Twist at 75 %. Payoff sentence 4.5 s, ends on the last word; after it only the loop to frame 0.
 
 ## 5. Visual world
 - Hub: the desert air base (states: blinding noon heat; then fire and smoke; ending at dusk with the burnt tower).
@@ -54,7 +54,7 @@ Estimated length: 45.2 s at 240 wpm (181 words; the user asked for 45 s). Twist 
 | beat | place, light | who and how big | event → word | camera idea |
 |---|---|---|---|---|
 | hook (1) | cold room, blue | dentist medium, case open, trays of bats | a bat placed in a slot → "carton" | inside the case, pull back through the trays |
-| mockery 1 (2–3) | the president's desk | hands, the note | pen stops → "nut"; the note slides into an out-tray → "yes" | top-down on the note |
+| mockery 1 (2–3) | the president's desk | hands, the note | pen stops → "nut"; a cheque stamped $2,000,000 lands on the note → "dollars" | top-down on the note |
 | rule 1 (4) | cold room, ice cube trays in racks | the case's thermometer, frost on its glass, one bat asleep | needle low, blue → "ice" | slide along the case to the thermometer |
 | rule 2 (5) | model city on a table, dawn light | one bat crawls under a paper roof | → "roof" | low along the roofs |
 | why (6–8) | cold room, then model city | one bat close, the box on its chest; the paper houses | the box on the chest → "firebomb"; paper roofs → "paper" | push in to the bat's chest, then cut to the city |
