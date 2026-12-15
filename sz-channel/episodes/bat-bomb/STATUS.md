@@ -22,4 +22,7 @@
 - Gate A round 5 (script v5) shown. User: "it opens with an action and then action is happening and then it goes back to president writes why?" (the cut back in time after the hook).
 - Script v6 (2026-12-15): sentence 2 now stays in the hook's moment: "Pinned above him, the president's note: ..." (the note on the cold-room wall, camera tilts up from the case; dramatised placement written in Facts). The story now runs forward only: cold room → the plan → test day → fire. "So" dropped in sentence 9. 184 words, 46.0 s.
 - Lint v6: all 11 checks OK, no warnings. Twist at sentence 13 (76 %).
-- Gate A: shown (script v6). Waiting for the user's notes or OK. Nothing paid before Gate A.
+- Gate A round 6 (script v6) shown. User: "it should be something like....he is packign bats and someone is mocking him.......but someone in authority still bets".
+- Script v7 (2026-12-15): sentence 2 is mockery in the hook's own scene: "The soldiers snigger. A dentist. Building a bomb. Out of bats." (dramatised, written in Facts). Sentence 3 is authority betting anyway: "But the president writes: "This man is not a nut," and the military bets two million dollars on him." The general (sentence 11) mocks again just before the twist; the payoff "the plan works perfectly" answers both. 186 words, 46.5 s.
+- Lint v7: all 11 checks OK, no warnings. Twist at sentence 13 (76 %).
+- Gate A: shown (script v7). Waiting for the user's notes or OK. Nothing paid before Gate A.
