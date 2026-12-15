@@ -1,37 +1,48 @@
 # Design: The bat bomb (bat-bomb)
 
 ## 1. Core
-- The trick in one sentence: a dentist builds a bomb that carries a thousand sleeping bats with tiny firebombs, kept asleep by cold, and on its first test the desert heat wakes them early and they burn their own air base.
+- The trick in one sentence: a bomb that carries a thousand sleeping bats with tiny firebombs works on two rules (cold keeps them asleep, at dawn they take the nearest roof), and on test day the desert heat wakes them early, so the nearest roofs are their own base.
 - Why someone watches twice: the rule (cold = asleep, at dawn every bat takes the nearest roof) is shown in the first third, and the second viewing sees the thermometer and the roofs coming.
 
 ## 2. Type
-System paradox turned on its maker: the weapon works exactly as designed, on the wrong side. Second line: mocked, then (half) right ("This man is not a nut").
+Mocked, then right, turned on its maker: the President calls it "a perfectly wild idea", a general comes to watch, and the weapon works exactly as promised, on its own side.
+
+## The five questions (all yes)
+1. A person deliberately does something strange: a dentist packs a bomb with live bats.
+2. One sentence with an object you can draw: the bomb case with a sleeping bat in every slot, in frame 0.
+3. It touches death and home: fire in cities of wood and paper; a base burns.
+4. The twist cannot be guessed from the first sentence: a bomb full of bats points to a weird weapon, not to it burning its makers' own base.
+5. The mechanism is true and has an everyday comparison: cold puts a bat to sleep ("like a stone"); at dawn every bat crawls under the nearest roof.
 
 ## 3. Openings
 | # | type | text | verdict |
 |---|---|---|---|
-| A | strange deliberate act | "A dentist is packing a bomb with sleeping bats, one in every slot, like eggs in a carton." | chosen: a role, an odd act and the hero object in frame 0; "like eggs in a carton" makes the picture instant |
-| B | crime in progress | "A bomber drops a bomb over the desert. Halfway down, it opens, and a thousand bats fly out." | rejected: shows the mechanism first, and the bomb that opens in the air never happened at the fire |
-| C | quote / mockery | "'This man is not a nut,' the President writes. 'It sounds like a perfectly wild idea.'" | rejected: no drawable object in frame 0; kept as the mockery line in sentence 7 |
+| A | strange deliberate act | "A dentist is packing a bomb with live bats, one in every slot, like eggs in a carton." | chosen: role, odd act and the hero object in frame 0; opens two questions (why bats in a bomb? what happens?) and gives away neither the firebombs nor the fire |
+| B | crime in progress | "A bomber drops a bomb over the desert. Halfway down, it opens, and a thousand bats fly out." | rejected: shows the mechanism first, and the falling bomb is not what burned the base |
+| C | system paradox | "The weapon worked perfectly. That was the problem." | rejected: no drawable object in frame 0, and it announces the twist |
 
 ## 4. Beats → length
 | beat | new information or picture | sentence(s) |
 |---|---|---|
-| hook | the bomb case open, trays of sleeping bats, the dentist loading | 1 |
-| weapon | a tiny firebomb with a timer clipped to a bat | 2 |
-| rule 1 (plant) | frost and a thermometer: cold = asleep, warm = awake | 3 |
-| why | the cave mouth at dusk, millions of bats | 4 |
-| rule 2 (plant) | a city of wood and paper; at dawn a bat crawls under a roof | 5 |
-| escalation | one bomb, a thousand bats, a thousand roofs, a thousand fires | 6 |
-| mockery | the President's note | 7 |
-| scale | ice cube trays stacked in a cold room | 8 |
-| plan | the bomb falls cold, opens low, warm air wakes the bats | 9 |
-| test | a new desert air base under a hot sun | 10, 11 |
-| twist | the thermometer climbs; the bats wake on the ground, armed | 12 |
-| rule paid off | they take the nearest roofs: tower, hangar, barracks, a general's car | 13, 14 |
-| fire | timers run out; the base burns behind locked gates | 15, 16 |
-| payoff | cause and effect in the words of the story | 17 |
-Estimated length: 61.0 s at 240 wpm (244 words). Twist at about 72 %. Seconds after the payoff: about 1.3 (proof: the burning tower, then the empty bomb case, loop to frame 0).
+| 1 | the bomb case, a live bat in every slot | 1 |
+| 2 | mockery 1: the President's note | 2 |
+| 3 | rule 1 (plant): frost and a thermometer, cold = asleep | 3 |
+| 4 | rule 2 (plant): at dawn a bat crawls under the nearest roof | 4 |
+| 5 | micro-hook: why bats in a roof? | 5 |
+| 6 | a tiny box with a timer on each bat | 6 |
+| 7 | inside: a firebomb | 7 |
+| 8 | cities of wood and paper | 8 |
+| 9 | rule of three: a thousand bats, roofs, fires | 9 |
+| 10 | scale: ice cube trays of sleeping bats | 10 |
+| 11 | test day; mockery 2: a general parks his car to watch | 11 |
+| 12 | the sun; the thermometer climbs (rule 1 paid off) | 12 |
+| 13 | twist: the bats wake up early | 13 |
+| 14 | on the ground, armed | 14 |
+| 15 | rule 2 paid off: the nearest roofs | 15 |
+| 16 | tower, hangar, barracks, the general's car | 16 |
+| 17 | the timers run out: fire | 17 |
+| 18 | payoff: cause and effect in the story's own words | 18 |
+Estimated length: 58.0 s at 240 wpm (232 words). Twist at 75 %. Seconds after the payoff: about 1.3 (the empty case in front of the smoke, loop to frame 0).
 
 ## 5. Visual world
 - Hub: the desert air base (states: blinding noon heat; then fire and smoke; ending at dusk with the burnt tower).
