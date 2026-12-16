@@ -27,4 +27,6 @@ Sizes: heads ≤ 18 % of the frame height except the deliberate close details (b
 Cuts: none (one continuous camera). The change of place at s11 is carried by the move through the cold-room window into the sky and down onto the base.
 No DOF: none.
 
+Changes in the hook animatic (2026-12-16): s2 the soldiers stand by the bench at the back (as in the approved look frame), not in a doorway; s3 the note and cheque hang on a cork board from the hook rail behind the dentist (two hanging bats removed there); s4 the camera goes from the star bat (close) out around the case door to the dial (close).
+
 Checks planned: `render.mjs --camcheck` (0 standing spans, 0 unlisted cuts, DOF on everywhere), stills at key words (w3, w13, w16, w34, w58, w67, w83, w106, w119, w140, w145, w167, w185), guides 10/90 %, caption band clear, hook growth ≥ 1.15 at 1.0 s, frame 0 vs. the last frame side by side for the loop.
