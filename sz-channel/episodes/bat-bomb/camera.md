@@ -39,3 +39,9 @@ Hook animatic round 4 (2026-12-16, look check and framing): the bounce light (4)
 
 
 Round 5 (2026-12-16, rebuilt room, case and light): the plan above (rows s1–s4). Checks: framecheck pass (186 samples); camcheck: no standing camera, no cuts, DOF on in 100 % of samples, never closer than 1 m to a character; warnings: the swing to the bat turns at 62°/s (limit ~60), and s2 (3.75–6.5 s) reads as nearly locked off. Look check passes on 8 stills, one per shot (median .305, clipped 0.2 %, sat .439, local .074; anchor .316 / .357 / .103). --holes: no see-through after the case and the bucket were made double-sided; the open doorway is marked for review and is meant to be open.
+Animatic round 1 (2026-12-16, after the independent check of the first hook animatic):
+- s2 rises 0.45 m (it no longer drifts right), so the dentist and the soldiers stay inside the frame.
+- s3 cranes right before it moves in. The dentist leaves the frame on the left and never crosses the letter; he is lower left, finger up, as in K12. The board shots now come from the front right.
+- While the camera is on the board, the dentist walks off to the left of the case (8.6–10.6 s, out of frame).
+- s4 turns from the cheque about 20° and then tilts down onto the top tray from the front right. This replaces the 60°/s swing past the bench.
+- The trays are flat tan card (refs/K10), not dark speckled rings.
