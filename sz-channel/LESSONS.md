@@ -26,3 +26,5 @@
 - 2026-12-16 bat-bomb: points aimed toward the camera or behind a character don't read, because the figures' faces and hands are drawn front-on → rule: pick gestures that read front-on (a finger circling at the temple, a "boom" with both hands up, a thumb over the shoulder), or put the camera side-on to the point.
 - 2026-12-16 bat-bomb: blending the look target from one subject to another passed through the character standing between them, so his face filled the frame → rule: when the camera turns between subjects, keep every head more than 1.5 m from the lens and check a still in the middle of each move, not only at the keys.
 - 2026-12-16 bat-bomb: forced alignment gave "dollars" zero length (t0 = t1), so its caption never appeared → rule: after alignment, list every word with t1 - t0 < 0.05 s and fix it from the voice's loudness before blocking.
+- Run the look check at the final render size: at s=.6 local contrast reads about .01 lower than at full size.
+- A camera key's look target must be a vector, not the array LW() returns; a lerp with an array gives NaN and the render dies in the costume shading.
