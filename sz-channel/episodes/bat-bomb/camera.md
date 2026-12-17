@@ -58,3 +58,9 @@ Animatic round 2 (2026-12-17): the crane on "But the president writes" now runs 
 - Built a turntable view (?tt=1&nocast=1, 8 angles round the case) and compared it with the M01 model sheet.
 - Trays: 8 separate planks (was 10 thin rings), light tan top lip, dark underside, dark tops and a dark brown inner wall, so they read as planks with dark gaps (M01 open view); icicles under three trays.
 - Checked in the hook shots at 2.0 and 5.5 s. Waiting for the user's yes before freezing the case.
+- Case FROZEN (user yes, 2026-12-17). No more changes to props/bomb_case.js.
+
+## Animatic round 4 (hands and arm)
+- Dentist gloves a little bigger (handL .15, handW .105, within G), fingers turned to the camera: open white mittens on the rim (refs/K10).
+- "Ah, but" finger raised with the left hand, above his head: the arm no longer crosses his face at 7.4-8.4 s (tested 6 positions).
+- Framecheck pass. Light preview: s=.45, 12 fps.
