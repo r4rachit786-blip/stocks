@@ -64,3 +64,9 @@ Animatic round 2 (2026-12-17): the crane on "But the president writes" now runs 
 - Dentist gloves a little bigger (handL .15, handW .105, within G), fingers turned to the camera: open white mittens on the rim (refs/K10).
 - "Ah, but" finger raised with the left hand, above his head: the arm no longer crosses his face at 7.4-8.4 s (tested 6 positions).
 - Framecheck pass. Light preview: s=.45, 12 fps.
+
+## Open points fixed (before the hook in final quality)
+- Static stretch 1.75-6.5 s: a bolder push, an arc and a push toward the soldiers (keys T16, T24+.2, 7.1, 8.1); fov widened to 43-47 so no head passes 18 % of the frame; the lamp no longer sits in front of the soldiers.
+- "You see" pass now goes over the vials tray beside the case; the doorway shows sky, clouds and sand.
+- Cheque shows "$2,000,000" (kit/letter.js, Georgia bold).
+- Checks: framecheck pass (186 samples, 27 key-subject checks); camcheck (hook) max 2.47 m/s, no standing camera, no cuts, turn speed max 57°/s at 11.6 s, no static window, never closer than 1 m; lookcheck pass (local .072).
