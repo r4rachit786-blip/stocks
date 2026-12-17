@@ -1,0 +1,1 @@
+- Bat bomb hook animatic round 3: hands and case fixes, lookcheck pass, sent for notes.

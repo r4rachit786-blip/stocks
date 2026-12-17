@@ -46,3 +46,10 @@ Animatic round 1 (2026-12-16, after the independent check of the first hook anim
 - s4 turns from the cheque about 20° and then tilts down onto the top tray from the front right. This replaces the 60°/s swing past the bench.
 - The trays are flat tan card (refs/K10), not dark speckled rings.
 Animatic round 2 (2026-12-17): the crane on "But the president writes" now runs over 6.5–9.4 s, and the drop from the bats to the dial over 13.5–14.6 s. Camcheck: peak speed 2.3 m/s (was 4.3), no standing camera, no cuts. Framecheck: pass. Lookcheck on full-quality stills: pass (local .078).
+
+## Animatic round 3
+- Hands: dentist open mittens on the rim; soldiers hand over mouth (snigger) then chin rest.
+- Case: doors open .35, trays brown with dark outline bands in a straight column.
+- Paint-overs round 2 (6 credits) used as targets for the case and the hands.
+- Framecheck pass; lookcheck pass (local .072 on s=1 stills, anchor .103).
+- Open: tray stack still reads as rings, not separate slab trays; dentist's arm crosses his face at 7.4-8.4 s; camcheck turn speed not measured.
