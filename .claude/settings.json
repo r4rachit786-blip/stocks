@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__Higgsfield__balance",
+      "mcp__Higgsfield__get_memory",
+      "mcp__Higgsfield__gpu_explore",
+      "mcp__Higgsfield__gpu_list_gpus",
+      "mcp__Higgsfield__gpu_my",
+      "mcp__Higgsfield__gpu_rental",
+      "mcp__Higgsfield__gpu_rental_exec",
+      "mcp__Higgsfield__gpu_rental_logs",
+      "mcp__Higgsfield__gpu_rental_prepare",
+      "mcp__Higgsfield__gpu_rental_stop",
+      "mcp__Higgsfield__media_upload",
+      "mcp__Higgsfield__media_confirm",
+      "mcp__Higgsfield__media_import_url",
+      "mcp__Higgsfield__show_medias",
+      "mcp__Higgsfield__jobs_wait",
+      "mcp__Higgsfield__search_sound_effects",
+      "mcp__Higgsfield__preview_sound_effect",
+      "mcp__Higgsfield__download_sound_effect",
+      "mcp__vidIQ__vidiq_sound_effect_search",
+      "mcp__vidIQ__vidiq_balance",
+      "mcp__vidIQ__vidiq_job_poll"
+    ]
+  }
+}
