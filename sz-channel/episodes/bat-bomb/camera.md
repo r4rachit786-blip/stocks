@@ -45,3 +45,4 @@ Animatic round 1 (2026-12-16, after the independent check of the first hook anim
 - While the camera is on the board, the dentist walks off to the left of the case (8.6–10.6 s, out of frame).
 - s4 turns from the cheque about 20° and then tilts down onto the top tray from the front right. This replaces the 60°/s swing past the bench.
 - The trays are flat tan card (refs/K10), not dark speckled rings.
+Animatic round 2 (2026-12-17): the crane on "But the president writes" now runs over 6.5–9.4 s, and the drop from the bats to the dial over 13.5–14.6 s. Camcheck: peak speed 2.3 m/s (was 4.3), no standing camera, no cuts. Framecheck: pass. Lookcheck on full-quality stills: pass (local .078).
