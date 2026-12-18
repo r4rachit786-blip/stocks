@@ -25,6 +25,7 @@ Sizes: heads ≤ 18 % of the frame height except the deliberate close details (b
 | s16 w168–185 | air base, light falling to dusk over the sentence | the burnt tower, the burnt car with the general's cap on the ground, then the empty case | smoke on "perfectly" w171; bats hang under the scorched eaves "early" w178; the camera lands on the empty trays on "own" w185 | slow pull back from the burnt car across the apron, descending to the empty case on its cart; the end framing mirrors frame 0 (low, the top tray in the lower third), so the video loops | the car → pull to the empty case on w180 | doors open, trays empty, needle in the red, no frost | quiet crackle; a final tiny snore from under an eave on w185 |
 
 Cuts: none (one continuous camera). The change of place at s11 is carried by the move through the cold-room window into the sky and down onto the base.
+Update (part 2 build): one listed cut at s11 (~30.33 s): the change of place sits on the full-white frame of the window flash (kit/transitions.js flash), listed in the film's cuts; the camera turn into the flash is hidden by white frames from 30.20 s.
 No DOF: none.
 
 Changes in the hook animatic (2026-12-16): s2 the soldiers stand by the bench at the back (as in the approved look frame), not in a doorway; s3 the note and cheque hang on a cork board from the hook rail behind the dentist (two hanging bats removed there); s4 the camera goes from the star bat (close) out around the case door to the dial (close).
