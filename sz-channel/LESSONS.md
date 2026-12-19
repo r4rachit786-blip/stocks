@@ -42,3 +42,5 @@
 - 2026-12-19 bat-bomb: a tilt down from the bats to the case swept the case up through the caption band → rule: frame the payoff object above the band before the last move and push in to it; don't tilt down onto it.
 
 - 2026-12-19 bat-bomb: small subjects high on a far roof (sleeping bats under the eaves) stayed tiny in a pull-back → rule: to make a far, high subject read, drop the camera low near a foreground object and use a longer lens looking up, instead of pulling back.
+- 2026-12-19 bat-bomb: an effect hidden below a size threshold popped off in one frame → rule: fade an effect's size to zero before hiding it; never hide it while it is still visible.
+- 2026-12-19 bat-bomb: strip labels stamped after the 6 fps pick showed the grid time, not the frame's own time (0.13 s off) → rule: stamp the time on every frame first, then pick frames.
