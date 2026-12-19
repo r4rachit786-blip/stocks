@@ -44,3 +44,5 @@
 - 2026-12-19 bat-bomb: small subjects high on a far roof (sleeping bats under the eaves) stayed tiny in a pull-back → rule: to make a far, high subject read, drop the camera low near a foreground object and use a longer lens looking up, instead of pulling back.
 - 2026-12-19 bat-bomb: an effect hidden below a size threshold popped off in one frame → rule: fade an effect's size to zero before hiding it; never hide it while it is still visible.
 - 2026-12-19 bat-bomb: strip labels stamped after the 6 fps pick showed the grid time, not the frame's own time (0.13 s off) → rule: stamp the time on every frame first, then pick frames.
+- 2026-12-19 bat-bomb: two camera keys 0.07 s apart squeezed a 44° zoom into a few frames and camcheck read it as a hard cut → rule: after moving a key, print the sorted key times and keep keys at least ~0.3 s apart around a lens change.
+- 2026-12-19 bat-bomb: a long-lens close-up on a dark wall dropped the dusk frames to half the key frame's brightness → rule: when a new framing fills the frame with one dark surface, add a motivated fill light on it and re-run the look check before the animatic.
