@@ -23,4 +23,7 @@
 - 2026-12-20 user: "yes voice is good, start the visuals". Voice approved; "digs in turns" accepted as is.
 - Look targets route: C (Higgsfield, the channel's route; Nano Banana 2.1 at 2K, 2 credits an image).
 - Look targets round 1 (2026-12-20): 3 cast sheets (C01 rat-hole miner, C02 trapped worker, C03 engineer; character check pass) and 3 style anchor candidates for frame 0 (A01_anchor_a/b/c). 6 images, 12 Higgsfield credits. Uploaded 3 look-pack images to the user's Higgsfield library as style references (char_06_lineup_rail, world_01_mountain_line, world_06_night_mountain). Notes in refs/REVIEW.md. Waiting for the user's pick of the anchor.
-- Spent so far: vidIQ 28 (voice); Higgsfield 12 (images).
+- Look targets round 2 (2026-12-20): M01 auger model sheet, P01 tunnel cut-away, key frames K02 trapped, K03 rat hole, K04 mid-roll, K05 end. 6 images, 12 credits. Notes in refs/REVIEW.md.
+- Spent so far: vidIQ 28 (voice); Higgsfield 24 (12 images).
+- Style anchor: refs/A01_anchor.png (= A01_anchor_b, approved 2026-12-20; the user left the choice to me: "Whichever is better for you to make it").
+- Gate (tools/gate.mjs) 2026-12-20: open. Engine copied (node tools/new-episode.mjs silkyara --with sets/fort_tunnel.js,sets/portal.js,props/war_kit.js,props/war_fx.js,props/lantern.js); the example hook renders (qc/silkyara/r0, render ok).
