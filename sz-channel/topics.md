@@ -7,6 +7,10 @@
 | mincemeat | The briefcase on the dead man (Operation Mincemeat, 1943) | proposed 2026-12-15 |
 | handkerchief | The bloody handkerchief (Danish fishermen, 1943) | proposed 2026-12-15 |
 | bat-bomb | The bat bomb (Project X-Ray, 1943) | final ready 2026-12-20, upload by the user pending |
-| eiffel-sale | The man who sold the Eiffel Tower (Victor Lustig, 1925) | proposed 2026-12-20 (recommended) |
-| mechanical-turk | The chess machine that beat Napoleon (the Mechanical Turk, 1770–1854) | proposed 2026-12-20 |
-| pigeon-missile | The missile steered by pigeons (Project Pigeon, 1943) | proposed 2026-12-20 |
+| eiffel-sale | The man who sold the Eiffel Tower (Victor Lustig, 1925) | proposed 2026-12-20, user: no (wants something new) |
+| mechanical-turk | The chess machine that beat Napoleon (the Mechanical Turk, 1770–1854) | proposed 2026-12-20, user: no |
+| pigeon-missile | The missile steered by pigeons (Project Pigeon, 1943) | proposed 2026-12-20, user: no |
+| tree-op | 813 soldiers and B-52s to cut down one tree (Operation Paul Bunyan, Korea, 1976) | proposed 2026-12-20 (recommended) |
+| white-coke | Coca-Cola disguised as vodka for a Soviet marshal (Zhukov, 1940s) | proposed 2026-12-20 |
+| bad-chocolate | The army chocolate that had to taste bad (Ration D bar, 1937) | proposed 2026-12-20 |
+| panic-party | The ship whose crew was trained to panic (Q-ships, WW1) | proposed 2026-12-20 |
