@@ -1,15 +1,15 @@
 # Design: The banned diggers (silkyara)
 
 ## 1. Core
-- The trick in one sentence: the best drilling machine money can buy pushes a man-wide steel pipe most of the way to 41 trapped men and breaks about twelve metres short; that pipe is exactly a rat hole, so the rescue is finished in about a day by rat-hole miners, diggers whose method is banned as unscientific.
-- Why someone watches twice: the pipe's width ("just wide enough for one man to crawl") is shown in the first third, and on the second viewing it is clearly a rat hole from the start.
+- The trick in one sentence: a man crawls into a rescue pipe with a hammer after the best machine money can buy has broken twelve metres short; the pipe is exactly a rat hole, and he is a rat-hole miner, so the banned, "unscientific" hand method finishes in about a day what machines could not in two weeks.
+- Why someone watches twice: the pipe's width ("just wide enough for one man to crawl") is shown in the first third, and on the second viewing the man with the hammer in frame 0 is obviously the right man for it.
 
 ## 2. Type
 Mocked, then right: prestige (an expert from the other side of the world, the best machine money can buy) against the banned, "unscientific" hand diggers, who finish what the machine could not.
 
 ## The five questions (all yes)
-1. A person deliberately does something strange: rescuers send dinner in bottles through a pipe, and then send banned hand diggers into the rescue pipe.
-2. One sentence with an object you can draw: the pipe through the rubble, with a bottle of hot food rolling out of it, in frame 0.
+1. A person deliberately does something strange: a man crawls into a steel pipe under a mountain with a hammer and a short shovel to dig out 41 men.
+2. One sentence with an object you can draw: the man with his hammer at the mouth of the pipe, in frame 0.
 3. It touches death, work and family: 41 workers trapped for 17 days.
 4. The twist cannot be guessed from the first sentence: a modern rescue with machines and experts does not point to banned hand miners.
 5. The mechanism is true and has an everyday comparison: a rat hole is a tunnel just wide enough for one body; the pipe is exactly that wide ("room service through a drainpipe"; "a very expensive cork").
@@ -17,34 +17,32 @@ Mocked, then right: prestige (an expert from the other side of the world, the be
 ## 3. Openings
 | # | type | text | verdict |
 |---|---|---|---|
-| A | strange deliberate act | "Forty-one men trapped in a mountain tunnel are getting hot dinner, delivered in bottles, through a pipe." | chosen: a strange act with the hero object (the pipe) in frame 0; opens "how do they get out?" and "who saves them?" and gives away neither the machine nor the miners |
-| B | contrarian claim | "The men who saved them were doing a job that's banned." | rejected: tells the twist in the first line |
-| C | crime in progress | "A giant drilling machine is pushing a steel pipe through a mountain of rubble, and twelve metres from the end, it breaks." | rejected: starts with a machine, no people at stake in frame 0, and spends the threat at once |
+| A | strange deliberate act | "A man crawls into a steel pipe under a mountain, with a hammer and a short shovel, to dig out forty-one trapped men." | chosen: the hero (role, not name), the odd act and the object (pipe, hammer) in frame 0; opens "why a hammer?" and "does it work?" and does not say who he is |
+| B | strange deliberate act (v1) | "Forty-one men trapped in a mountain tunnel are getting hot dinner, delivered in bottles, through a pipe." | rejected (Gate A round 1): the men are passive, nobody does the strange act, and the hero is not in frame 0 |
+| C | contrarian claim | "The men who saved them were doing a job that's banned." | rejected: tells the twist in the first line |
 
 ## 4. Beats → length
 | beat | new information or picture | sentence(s) |
 |---|---|---|
-| 1 | 41 men, hot dinner in bottles through a pipe | 1–2 |
-| 2 | life inside: walks and yoga, nowhere to go | 3 |
-| 3 | threat: sixty metres of rubble | 4 |
-| 4 | prestige 1: an expert from the other side of the world | 5 |
-| 5 | plant: the machine pushes a man-wide steel pipe | 6 |
-| 6 | escalation: too weak, a bigger machine flown in | 7 |
-| 7 | the pipe creeps in; micro-hook "how far can it go?" | 8 |
-| 8 | threat 2: twelve metres short, buried steel, it breaks | 9 |
-| 9 | dry joke: the most expensive cork | 10 |
-| 10 | "the machine is finished" | 11 |
-| 11 | the team nobody wanted to call | 12 |
-| 12 | twist: rat-hole miners | 13 |
-| 13 | micro-hook "Wait. Rat-hole?" | 14 |
-| 14 | rule of the world: dig lying flat in a hole one body wide | 15 |
-| 15 | banned as unscientific | 16 |
-| 16 | payoff of the plant: the pipe is exactly that wide | 17 |
-| 17 | two at a time, hammers and short shovels | 18 |
-| 18 | two weeks against about a day | 19 |
-| 19 | all 41 roll out on wheeled stretchers | 20 |
-| 20 | payoff: the machine built the perfect rat hole | 21 |
-Estimated length: 59.8 s at 240 wpm (239 words). Twist at 60 %. Payoff 4.2 s, ends on the last word; after it only the loop to frame 0 (a bottle rolling out of the pipe → a man rolling out of the pipe).
+| 1 | a man crawls into a pipe with a hammer to dig out 41 men | 1 |
+| 2 | mockery 1: the engineers watch, a hammer against a mountain | 2 |
+| 3 | "You see,": tunnel workers trapped two weeks behind rubble | 3 |
+| 4 | dinner in bottles through a thin pipe (joke) | 4 |
+| 5 | plant: the best machine pushed this pipe, one man wide | 5 |
+| 6 | twelve metres short, buried steel, it breaks | 6 |
+| 7 | blades jammed: the most expensive cork (joke) | 7 |
+| 8 | threat: "the machine is finished" | 8 |
+| 9 | micro-hook 1: why a man with a hammer? | 9 |
+| 10 | his job: digging lying flat in one-body holes | 10 |
+| 11 | mockery 2: banned as unscientific | 11 |
+| 12 | micro-hook 2: who is he? | 12 |
+| 13 | twist: a rat-hole miner | 13 |
+| 14 | payoff of the plant: the machine built him the perfect rat hole | 14 |
+| 15 | turns in the pipe, rubble out on a trolley | 15 |
+| 16 | two weeks against about a day | 16 |
+| 17 | all 41 roll out on stretchers | 17 |
+| 18 | payoff: the hammer and the rat hole, cause and effect | 18 |
+Estimated length: 58.0 s at 240 wpm (232 words). Twist at 69 %. Payoff 4.8 s, ends on the last word; after it only the loop to frame 0 (the man at the pipe mouth).
 
 ## 5. Visual world
 - Hub: the tunnel mouth in the mountains (states: grey morning with dust; floodlit night; dawn with the crowd and ambulances). The giant drilling machine on its platform, the steel pipe running into the rubble wall.
@@ -52,20 +50,17 @@ Estimated length: 59.8 s at 240 wpm (239 words). Twist at 60 %. Payoff 4.2 s, en
 - Carrier object: the steel pipe. It runs from the hub through the rubble to the trapped men; food bottles, the camera, the miners and finally the men on stretchers all travel through it.
 - From packs: nothing ready (packs/ is empty); the bat-bomb and wooden-horse episodes have figures, a cart, sky states and rock that can be copied as a start. To build: the drilling machine with the pipe (hero), the rubble wall with the pipe through it, the tunnel interior, the rat-hole miners (helmets, head torches, short shovels), a wheeled stretcher.
 - Things that must work: bottles roll out of the pipe; the pipe slides forward section by section; the machine's blades jam and the machine stops with a puff of smoke; a miner crawls inside the pipe; the trolley rides out; men roll out on stretchers; a crowd and ambulances react.
-- One camera idea for the whole film: the camera lives in the pipe. Every place is seen from the pipe's mouth or from inside it: frame 0 looks out of the pipe at the trapped men as a bottle rolls out; the machine is seen down the pipe; the miners crawl toward the camera; the last shot looks out of the pipe at dawn as a man rolls out.
+- One camera idea for the whole film: the camera lives in the pipe. Every place is seen from the pipe's mouth or from inside it: frame 0 looks out of the pipe at the man kneeling at its mouth with his hammer; the trapped men and the bottles are seen down the thin food pipe; the machine is seen down the big pipe; the miner crawls toward the camera; the last shot looks out of the pipe as a man rolls out on a stretcher and the miner stands beside it.
 
 ## 6. Shots by beat
 | beat | place, light | who and how big | event → word | camera idea |
 |---|---|---|---|---|
-| 1 (1–2) | inside, work lamps | 41 men medium, the pipe mouth in the rubble | a bottle rolls out → "bottles"; a counter 41 → "Forty-one" | from inside the pipe looking out |
-| 2 (3) | inside | men walking, two doing yoga | yoga pose → "yoga" | slow track along the tunnel |
-| 3 (4) | the rubble wall, cut-away | rubble and the men behind it | a metre scale → "sixty metres" | side cut-away through the mountain |
-| 4–6 (5–7) | tunnel mouth, morning | the expert, the machine, the pipe | the expert arrives → "world"; pipe shoulder-wide → "crawl"; a crane lowers the bigger machine → "flown in" | down the pipe toward the machine |
-| 7–10 (8–11) | the pipe, cut-away | pipe creeping into the rubble | sections push in → "creeps"; steel bar, blades jam, smoke → "breaks"; a cork pops visual → "cork" | cut-away following the pipe's nose |
-| 11–13 (12–14) | tunnel mouth, night | a small team with helmets and short shovels | they step out of a van → "miners" | the pipe mouth, low |
-| 14–16 (15–17) | coal hillside (rule), then the pipe | one man flat in a coal hole; the same body in the pipe | "one body" → match cut hole to pipe → "that wide" | match cut: coal hole → pipe |
-| 17–18 (18–19) | inside the pipe | two miners crawling, a trolley | hammer → "hammers"; trolley out | inside the pipe, the miners coming toward camera |
-| 19–20 (20–21) | tunnel mouth, dawn | a man on a wheeled stretcher, the crowd, ambulances | stretcher rolls out → "stretchers"; the miners in the crowd → "finish it" | the last shot from inside the pipe, loop to frame 0 |
+| 1–2 (1–2) | tunnel mouth, floodlit night | the miner full figure at the pipe mouth; engineers behind in hard hats | he ducks in → "crawls"; hammer raised → "hammer"; engineers' raised eyebrows → "mountain" | from inside the pipe looking out |
+| 3–4 (3–4) | inside the trapped stretch, work lamps | 41 small figures; the thin food pipe in the rubble | counter 41 → "forty-one"; a bottle rolls out → "bottles" | side cut-away through the mountain, then down the food pipe |
+| 5–8 (5–8) | the big pipe, cut-away; tunnel mouth by day | the machine, the pipe, a ruler across its mouth | ruler shows one body → "crawl"; steel bar, sparks → "broke"; blades stuck, smoke → "cork"; the expert's thumbs down → "finished" | down the pipe toward the machine, then following its nose |
+| 9–13 (9–13) | coal hillside (the rule), back to the pipe | one man flat in a coal hole; a court stamp BANNED | match cut coal hole ↔ pipe → "one body"; stamp → "unscientific"; helmet torch on → "rat-hole miner" | match cut: coal hole → pipe |
+| 14–16 (14–16) | inside the pipe | the miner and a teammate, the trolley | ruler again → "perfect rat hole"; trolley out → "trolley"; calendar vs clock → "two weeks" / "a day" | inside the pipe, the miner coming toward camera |
+| 17–18 (17–18) | tunnel mouth, dawn | a man on a wheeled stretcher, crowd, ambulances; the miner with his hammer | stretcher out → "stretchers"; the miner lifts his hammer → "finished it" | the last shot from inside the pipe, loop to frame 0 |
 
 ## 7. Ending
-Payoff type: consequence, said as cause and effect in the story's words (machine, rat hole, rat-hole miners). The final picture looks out of the pipe at dawn as the last man rolls out, matching frame 0 (the bottle rolling out), so the film loops.
+Payoff type: returns to the hook ("a hammer against a mountain") and says the cause and effect in the story's words (machine, rat hole, rat-hole miner). The final picture looks out of the pipe at the miner with his hammer at its mouth, matching frame 0, so the film loops.
