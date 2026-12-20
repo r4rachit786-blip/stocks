@@ -1,4 +1,4 @@
-# The banned diggers (script v3, 2026-12-20)
+# The banned diggers (script v4, 2026-12-20)
 
 ## Text (voice) — plain text, no tags
 1. A man crawls into a steel pipe under a mountain, with a hammer and a short shovel, to dig out forty-one trapped men.
@@ -9,7 +9,7 @@
 6. About twelve metres short, it hit buried steel, and broke.
 7. Its blades jammed inside the pipe. The most expensive cork in the mountains.
 8. An expert says it plainly: "The machine is finished."
-9. True story. Subscribe for more. Now, back to it.
+9. This really happened, by the way. Subscribe for more true stories like this. Now, back to the tunnel.
 10. But why send in a man with a hammer?
 11. Because he digs for a living lying flat, in holes just wide enough for one body.
 12. For coal, a court banned that kind of digging, and called it unscientific.
@@ -49,7 +49,13 @@ The story: the Silkyara Bend–Barkot tunnel on the Char Dham highway, Uttarkash
 - Micro-hooks: "But why send in a man with a hammer?" (10), "Wait. Then who is he?" (13).
 - Payoff returns to the hook in words ("a hammer against a mountain") and in the picture (the man and the pipe), and ends on the last word.
 - Logic test: could the machine have finished it? No: its blades were stuck in the pipe and it was declared finished; only a body that fits the pipe could go on.
-- Mid-roll line (sentence 9, about 3 s, the user's request 2026-12-20): "True story. Subscribe for more. Now, back to it." Placed on the cliffhanger after "The machine is finished.", where the open question holds the viewer; in the picture a small subscribe card over the stopped machine. The pack has no rule on a spoken subscribe line (it only keeps "like and subscribe" out of the pinned comment); watch the retention graph at that second after publishing.
+- Mid-roll line (sentence 9, about 4.5 s, the user's request 2026-12-20): "This really happened, by the way. Subscribe for more true stories like this. Now, back to the tunnel." Placed on the cliffhanger after "The machine is finished.", where the open question holds the viewer. The pack has no rule on a spoken subscribe line (it keeps "like and subscribe" out of the pinned comment only); watch the retention graph at that second after publishing.
+- Picture for sentence 9 (planned with the film, not added in post): the film pauses on the broken machine.
+  - "This really happened, by the way." The picture freezes: smoke stops in the air, a spark hangs still, the colours drop a little. A paper card slaps onto the frame like a site notice, "TRUE STORY · Silkyara tunnel, India · November 2023", with a rubber stamp thud (names and date are allowed in the picture after the first 3 s).
+  - "Subscribe for more true stories like this." A red steel sign shaped like a tunnel safety sign swings down on two chains in front of the frozen machine: "SUBSCRIBE". The hero's hand with the hammer comes into frame and taps it; it flips to grey "SUBSCRIBED" with a bell ding. The sign sits in the safe zone (at least 110 px from the sides, above y 1650, clear of the right-hand buttons).
+  - "Now, back to the tunnel." The sign swings away, the smoke starts moving again and the camera dives into the pipe mouth with a whoosh, straight into the next shot (the man with the hammer, sentence 10).
+  - Sound: the music dips under the freeze and comes back on "tunnel"; stamp thud on "happened", bell on "Subscribe…this", whoosh on "tunnel".
+  - Captions keep running in the caption band; the card and sign stay above it.
 - Twist: sentence 14
 
 ## Voice
