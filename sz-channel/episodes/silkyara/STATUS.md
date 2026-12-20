@@ -16,3 +16,4 @@
 - Script v4 (2026-12-20): sentence 9 = "This really happened, by the way. Subscribe for more true stories like this. Now, back to the tunnel." (17 words, about 4.5 s). Its picture planned in script.md and design.md: the film freezes on the broken machine, a TRUE STORY site notice (place and date) is stamped on, a red SUBSCRIBE safety sign swings down on chains, the hero's hammer taps it and it flips to SUBSCRIBED, then the sign swings away and the camera dives back into the pipe; sounds: stamp, bell, whoosh, music dip. 19 sentences, 250 words, 62.5 s at 240 wpm, twist at 72 %. Lint: all 11 checks OK.
 - Gate A round 4 (script v4) shown.
 - 2026-12-20 user: "Approved". Gate A: approved (script v4, 2026-12-20)
+- lines.json written from script v4 (19 lines). Voice quote (vidIQ, standard voice, 1,350 characters): 28 credits, nothing charged; account has 2,786 vidIQ credits. Waiting for the budget cap and the OK for one take with Liam.
