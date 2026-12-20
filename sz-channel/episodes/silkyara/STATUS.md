@@ -27,3 +27,4 @@
 - Spent so far: vidIQ 28 (voice); Higgsfield 24 (12 images).
 - Style anchor: refs/A01_anchor.png (= A01_anchor_b, approved 2026-12-20; the user left the choice to me: "Whichever is better for you to make it").
 - Gate (tools/gate.mjs) 2026-12-20: open. Engine copied (node tools/new-episode.mjs silkyara --with sets/fort_tunnel.js,sets/portal.js,props/war_kit.js,props/war_fx.js,props/lantern.js); the example hook renders (qc/silkyara/r0, render ok).
+- Timeline fixes (2026-12-20): "Machines" (w203) had zero length; set 50.70–51.06 s from the voice's loudness (onset 50.70, dip 51.10), "tried" from 51.08; "A" (w28) from 7.50. film_dur 62.45 (last word 61.08 + 1.35 s end card).
