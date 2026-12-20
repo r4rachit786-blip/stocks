@@ -14,3 +14,7 @@
 | white-coke | Coca-Cola disguised as vodka for a Soviet marshal (Zhukov, 1940s) | proposed 2026-12-20 |
 | bad-chocolate | The army chocolate that had to taste bad (Ration D bar, 1937) | proposed 2026-12-20 |
 | panic-party | The ship whose crew was trained to panic (Q-ships, WW1) | proposed 2026-12-20 |
+| fake-vermeer | The forger who had to prove he was a forger (Han van Meegeren, 1945) | proposed 2026-12-20 (recommended) |
+| agloe | The fake town on the map that became real (Agloe, New York, 1930s) | proposed 2026-12-20 |
+| pepsi-navy | Pepsi paid in Soviet warships (PepsiCo, 1989) | proposed 2026-12-20 |
+| egress | 'This way to the egress' (P. T. Barnum's museum sign; check it is not a legend) | proposed 2026-12-20 |
