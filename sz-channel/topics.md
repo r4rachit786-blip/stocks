@@ -18,7 +18,7 @@
 | agloe | The fake town on the map that became real (Agloe, New York, 1930s) | proposed 2026-12-20 |
 | pepsi-navy | Pepsi paid in Soviet warships (PepsiCo, 1989) | proposed 2026-12-20 |
 | egress | 'This way to the egress' (P. T. Barnum's museum sign; check it is not a legend) | proposed 2026-12-20 |
-| silkyara | The banned diggers who finished the rescue (Silkyara tunnel, India, 2023) | proposed 2026-12-20 |
+| silkyara | The banned diggers who finished the rescue (Silkyara tunnel, India, 2023) | chosen 2026-12-20, script v1 at Gate A |
 | quecreek | The air bubble that held back a flood (Quecreek mine rescue, Pennsylvania, 2002) | proposed 2026-12-20 (recommended) |
 | canary | The canary with its own oxygen tank (mine canary resuscitator, UK) | proposed 2026-12-20 |
 | davy-lamp | The safety lamp that made mines more dangerous (Davy lamp, 1815) | proposed 2026-12-20 |
