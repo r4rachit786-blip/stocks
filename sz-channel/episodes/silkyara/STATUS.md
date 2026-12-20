@@ -14,4 +14,5 @@
 - Script v3 (2026-12-20): sentence 9 = "True story. Subscribe for more. Now, back to it." (9 words, about 2.3 s), on the cliffhanger after "The machine is finished."; the pack has no rule on a spoken subscribe line (it keeps "like and subscribe" out of the pinned comment only). 19 sentences, 241 words, 60.2 s at 240 wpm, twist at sentence 14 (71 %). Lint: all 11 checks OK.
 - Gate A round 3 (script v3) shown. User: "Visual on 9 should be planned to and say a little bit more".
 - Script v4 (2026-12-20): sentence 9 = "This really happened, by the way. Subscribe for more true stories like this. Now, back to the tunnel." (17 words, about 4.5 s). Its picture planned in script.md and design.md: the film freezes on the broken machine, a TRUE STORY site notice (place and date) is stamped on, a red SUBSCRIBE safety sign swings down on chains, the hero's hammer taps it and it flips to SUBSCRIBED, then the sign swings away and the camera dives back into the pipe; sounds: stamp, bell, whoosh, music dip. 19 sentences, 250 words, 62.5 s at 240 wpm, twist at 72 %. Lint: all 11 checks OK.
-- Gate A round 4 (script v4): shown 2026-12-20, waiting for the user.
+- Gate A round 4 (script v4) shown.
+- 2026-12-20 user: "Approved". Gate A: approved (script v4, 2026-12-20)
