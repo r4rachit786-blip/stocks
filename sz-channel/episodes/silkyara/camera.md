@@ -29,7 +29,13 @@ Places (one set, sets/silkyara_tunnel.js): **P** the rescue platform at the rubb
 
 Cuts (v2, 2026-12-21, hook animatic): `Cut at s3 w33 "You see" (T(33) + 0.36 s): the camera rises into the tunnel crown and a 0.4 s dip into dark rock covers the jump to the mountain cut-away; the rock face then opens (a clipping plane sweeps from 14 m to the tunnel's middle) to show the plug and the trapped stretch.` The cut-away keeps one camera from there into the trapped stretch (s4).
 Changes in the hook animatic (v2): the drill rig of the anchor replaces the horizontal auger; the s3 wide is a high diagonal over the trapped stretch (the rubble plug on the left, the trapped men on the right; the platform end is out of frame); the count of 41 and the calendar ride with the camera in the top third (inside the safe zone, above the captions); s4 bottles at "bottles" (w51) and "drainpipe" (w60); the catcher hands the first bottle on (w55–w57).
-Earlier note: no other cuts planned. The match at s11 (pipe → coal hole) is a move through the dark of the pipe's end, not a cut; if the move cannot carry it, it is listed as `Cut at s11 w148 "lying": the pipe's dark end becomes the coal hole (match cut)`.
+Cuts (v3, 2026-12-21, whole-film animatic; every one sits in a pause or under a cover, and is listed in film.js):
+- s8 (28.2 s): a dip into dark rock closes the cut-away and opens on the platform, by the expert.
+- s10 "But why" (34.5 s): the dive toward the pipe ends in its dark mouth, then inside the pipe looking out.
+- s11 "lying flat" (37.3 s): match through the dark, the miner crawls toward the lens, then lies in the rat hole on the coal hillside.
+- s14 (44.7 s): the miner's lamp flashes white, then the pipe mouth (the twist).
+- s18 "Then" (53.6 s): inside the pipe behind the stretcher, looking out toward the light.
+Changes against v1: s5 stays in the cut-away (screw and pipe in the rubble) instead of going back to P; s16-s17 fly down the pipe behind the team, the breakthrough light comes on "a day"; the end drifts back to the frame-0 position with the rescued man on the stretcher and the engineers clapping (loop). The match at s11 (pipe → coal hole) is a move through the dark of the pipe's end, not a cut; if the move cannot carry it, it is listed as `Cut at s11 w148 "lying": the pipe's dark end becomes the coal hole (match cut)`.
 No DOF: none.
 
 Checks planned: `render.mjs --camcheck` (0 standing spans, 0 unlisted cuts, DOF on everywhere), framecheck (heads ≤ 18 %, out of the caption band 62–76 %), stills at key words, guides 10/90 %.
