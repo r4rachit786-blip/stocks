@@ -56,4 +56,8 @@
 - Before/after sheet qc/silkyara/audit/props_before_after.jpg sent 2026-12-22 (its first two "after" stills still show the rig before its colour went from red back to orange).
 - Checks after the rebuild: framecheck pass (146 key checks). Camcheck: 9 jumps, no standing camera; its depth-of-field part timed out, so depth of field was last measured on r2.
 - Spent so far: vidIQ 28 (voice); Higgsfield 38 (19 images).
-- Whole-film animatic r5 (all new props) is rendering.
+- Whole-film animatic r5 (all new props) sent 2026-12-22. Independent checker on r5: not ready, 8 must-fix points. Depth of field: on through the whole film.
+- r6 fixes all 8: miner lies on his belly in the rat hole; the diggers pass instead of merging; the hammer hits the rock and the sparks start at the hit; the auger's last turn snaps off at the beam; the breakthrough opens on the cheering trapped men before the fade; the sign hangs on fixed chains with the miner whole; solid pipe cradle; mud strip under the rocks in the pipe. Also: 12 m seen as the whole gap from a new angle, orange pipe sled, shorter flash, stamps higher.
+- Checks on r6: framecheck pass (146 key checks), no standing camera, 9 listed jumps. Depth of field measured on r5, not on the new r6 cameras (12 m, rat-hole wide, breakthrough). The checker has not seen r6; own look in motion at 21.6-25.2, 48.5-50 and 52.1-53.9 s.
+- Whole-film animatic r6 (qc/silkyara/anim/animatic_full_r6.mp4, 62.46 s, half resolution, voice only) sent 2026-12-22.
+- STOP (animatic stop): waiting for the user's notes on r6. Next: hook in final quality with sound (Gate B).
