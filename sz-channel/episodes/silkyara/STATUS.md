@@ -48,4 +48,8 @@
 - Whole-film animatic r4 (qc/silkyara/anim/animatic_full_r4.mp4, 62.46 s, half resolution, 24 fps, voice only) sent 2026-12-21. Fixed after r3: the hammer covered his face in the rat hole, the raised hammer at the end was edge-on. Framecheck: pass (146 checks). Camcheck (run on r3 cameras, unchanged since): 9 jumps, all listed, no standing camera. Depth of field was measured on r2 (on everywhere) and not again after the s5 and s16 cameras changed.
 - Open points: long rubble stretch 19.6-28 s; surface detail of the rubble, coal hill and trapped stretch; the independent checker has seen r2, not r4.
 - STOP (animatic stop): waiting for the user's notes on the whole film.
+- 2026-12-22 user on the whole-film animatic r4: "Hammer and shovel looks so basic. It's not even close to the segment zero videos". Cause: both tools were still the box-and-stick stand-ins from the first look frame, and the approved cast sheet C01 (claw hammer, D-handle spade, checked towel in two ends, maroon half sleeves) had not been matched.
+- Tools rebuilt as hero props: model sheet refs/T01_tools_sheet.png (route C, 1 image, 2 credits), props/hand_tools.js built part by part against it (forged head with split claw, bell, eye and wedge; waisted ash handle; dished blade with ridge, rolled shoulders, riveted socket, yoke and D-grip; worn edges, rust, mud), held with the rig's real grip in every shot. Costume brought back to C01: towel ends, half sleeves (cast/figure.js def.sleeve). Sheet: qc/silkyara/tools/tools_before_after.jpg.
+- Spent so far: vidIQ 28 (voice); Higgsfield 32 (16 images).
+- The film video has not been rendered again yet with the new tools (r4 still shows the old ones); waiting for the user's look at the sheet.
 
